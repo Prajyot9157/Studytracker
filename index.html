@@ -2,73 +2,81 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060a0f">
 <title>HSC 2027 Study Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#070b16;--text:#e6ebf5;--text-dim:#93a0bd;--text-faint:#5f6b86;
-  --glass:rgba(255,255,255,0.06);--glass-2:rgba(255,255,255,0.09);
-  --border:rgba(255,255,255,0.09);--border-2:rgba(255,255,255,0.16);
-  --shadow:0 6px 18px rgba(0,0,0,0.28);
-  --panel:#0d1526;
-  --accent:#6c8cff;--accent-2:#a78bfa;--green:#4fd1a5;--red:#ff6b6b;--yellow:#fbbf24;
-  --topbar:rgba(7,11,22,0.96);--sidebar-bg:rgba(8,13,24,0.97);
-  --radius:18px;--radius-sm:12px;--sidebar-w:252px;
+  --bg:#060a0f;--bg-2:#0b1219;--panel:#0f1720;--surface:#141d28;
+  --text:#e6edf4;--text-dim:#93a1b5;--text-faint:#62718a;
+  --glass:rgba(255,255,255,0.045);--glass-2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);--border-2:rgba(255,255,255,0.16);
+  --shadow:0 8px 24px rgba(0,0,0,0.32);
+  --primary:#2dd4bf;--primary-2:#34d399;--primary-hover:#14b8a6;
+  --accent:#fbbf24;--accent-2:#fb923c;
+  --purple:#a78bfa;--red:#f87171;--green:#4ade80;--yellow:#fbbf24;
+  --topbar:rgba(6,10,15,0.94);--sidebar-bg:rgba(8,13,20,0.97);
+  --radius:16px;--radius-sm:12px;--sidebar-w:252px;
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
 [data-theme="light"]{
-  --bg:#eef2fb;--text:#121a2b;--text-dim:#4c5876;--text-faint:#7d88a4;
-  --glass:rgba(255,255,255,0.80);--glass-2:rgba(255,255,255,0.92);
-  --border:rgba(20,35,70,0.08);--border-2:rgba(20,35,70,0.16);
-  --shadow:0 6px 18px rgba(30,50,100,0.08);
-  --panel:#ffffff;
-  --topbar:rgba(238,242,251,0.96);--sidebar-bg:rgba(248,250,255,0.97);
+  --bg:#f2f6fa;--bg-2:#e8eef6;--panel:#ffffff;--surface:#f8fafc;
+  --text:#0f172a;--text-dim:#475569;--text-faint:#94a3b8;
+  --glass:rgba(255,255,255,0.75);--glass-2:rgba(255,255,255,0.92);
+  --border:rgba(15,23,42,0.08);--border-2:rgba(15,23,42,0.16);
+  --shadow:0 8px 24px rgba(15,23,42,0.08);
+  --topbar:rgba(242,246,250,0.94);--sidebar-bg:rgba(250,252,255,0.97);
 }
 html{scroll-behavior:smooth;background-color:var(--bg)}
 body{font-family:var(--font);color:var(--text);min-height:100vh;
-  -webkit-font-smoothing:antialiased;line-height:1.5}
-/* Fixed gradient layer — painted once by the compositor, no repaint on scroll */
+  -webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:var(--safe-b)}
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:
-    radial-gradient(900px 500px at 8% -8%, rgba(108,140,255,0.20), transparent 60%),
-    radial-gradient(800px 500px at 100% 0%, rgba(167,139,250,0.18), transparent 55%),
-    radial-gradient(900px 600px at 60% 110%, rgba(79,209,165,0.14), transparent 60%);
+    radial-gradient(900px 500px at 8% -8%, rgba(45,212,191,0.14), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(251,191,36,0.10), transparent 55%),
+    radial-gradient(900px 600px at 60% 110%, rgba(167,139,250,0.09), transparent 60%);
 }
 [data-theme="light"] body::before{
   background-image:
-    radial-gradient(900px 500px at 8% -8%, rgba(108,140,255,0.18), transparent 60%),
-    radial-gradient(800px 500px at 100% 0%, rgba(167,139,250,0.16), transparent 55%),
-    radial-gradient(900px 600px at 60% 110%, rgba(79,209,165,0.14), transparent 60%);
+    radial-gradient(900px 500px at 8% -8%, rgba(45,212,191,0.16), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(251,191,36,0.12), transparent 55%),
+    radial-gradient(900px 600px at 60% 110%, rgba(167,139,250,0.10), transparent 60%);
 }
 button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
 button{cursor:pointer;background:none;border:none}
-a{color:var(--accent);text-decoration:none}
+a{color:var(--primary);text-decoration:none}
 ::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px}
 
-body.logged-out .sidebar,body.logged-out .main,body.logged-out .scrim{display:none !important}
+body.logged-out .sidebar,
+body.logged-out .main,
+body.logged-out .scrim,
+body.logged-out .bottom-nav,
+body.logged-out .toast{display:none !important}
 body:not(.logged-out) .login-screen{display:none !important}
 
-/* ---------- LOGIN SCREEN ---------- */
+/* ---------- LOGIN ---------- */
 .login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .login-card{width:100%;max-width:480px;background:var(--panel);
   border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);
   animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 .login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:38px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 12px 32px rgba(108,140,255,0.42);
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(45,212,191,0.42);
   animation:pulse 3s ease-in-out infinite}
-/* transform/opacity only — GPU composited, no repaint */
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.94}}
 .login-title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px}
 .login-sub{font-size:13px;color:var(--text-dim);margin-bottom:22px}
@@ -88,16 +96,15 @@ body:not(.logged-out) .login-screen{display:none !important}
 .user-card-meta{font-size:10.5px;color:var(--text-faint);font-weight:500}
 .login-add-btn{width:100%;margin-top:6px;padding:12px 16px}
 .login-msg{font-size:12px;color:var(--text-faint);padding:14px;text-align:center;line-height:1.6;border-radius:12px}
-.login-msg.error{color:var(--red);background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);text-align:left}
-.login-msg.warning{color:var(--yellow);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);text-align:left;font-size:12px}
-.login-msg button{margin-top:10px;color:var(--accent);font-weight:700;font-size:12px;text-decoration:underline}
-.login-msg .help-link{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--accent);text-decoration:underline}
+.login-msg.error{color:var(--red);background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);text-align:left}
+.login-msg.warning{color:var(--accent);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);text-align:left;font-size:12px}
+.login-msg button{margin-top:10px;color:var(--primary);font-weight:700;font-size:12px;text-decoration:underline}
 .login-msg code{background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--text)}
 .login-skeleton{height:112px;border-radius:16px;background:var(--glass-2);animation:shimmer 1.2s ease-in-out infinite}
 @keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
-.offline-banner{background:rgba(108,140,255,0.12);border:1px solid rgba(108,140,255,0.28);border-radius:12px;
+.offline-banner{background:rgba(45,212,191,0.10);border:1px solid rgba(45,212,191,0.28);border-radius:12px;
   padding:10px 14px;font-size:12px;color:var(--text-dim);margin-bottom:16px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
-.offline-banner button{color:var(--accent);font-weight:700;font-size:11.5px;text-decoration:underline}
+.offline-banner button{color:var(--primary);font-weight:700;font-size:11.5px;text-decoration:underline}
 
 /* ---------- MODAL ---------- */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);
@@ -114,6 +121,53 @@ body:not(.logged-out) .login-screen{display:none !important}
 .modal-error{font-size:12px;color:var(--red);min-height:16px;margin-bottom:12px;font-weight:600}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end}
 
+/* ---------- ACHIEVEMENT CELEBRATION ---------- */
+.ach-celebration{background:var(--panel);border:1px solid var(--border-2);border-radius:24px;
+  padding:42px 32px 32px;text-align:center;max-width:380px;width:100%;position:relative;overflow:hidden;
+  animation:achPop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes achPop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+.ach-glow{position:absolute;inset:-40%;pointer-events:none;
+  background:radial-gradient(circle at 50% 40%, rgba(45,212,191,0.30), rgba(251,191,36,0.14) 40%, transparent 65%);
+  animation:achGlow 2.4s ease-in-out infinite}
+@keyframes achGlow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.ach-icon-big{font-size:76px;line-height:1;margin-bottom:16px;position:relative;
+  filter:drop-shadow(0 8px 24px rgba(251,191,36,0.45));
+  animation:achBounce .7s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes achBounce{0%{transform:scale(0) rotate(-45deg);opacity:0}60%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.ach-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--accent);background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.3);
+  padding:5px 12px;border-radius:20px;margin-bottom:12px;position:relative}
+.ach-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;position:relative}
+.ach-desc{font-size:13.5px;color:var(--text-dim);position:relative}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:55;
+  background:var(--topbar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);padding:6px 8px calc(6px + var(--safe-b));
+  justify-content:space-around;align-items:center}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 6px;border-radius:12px;flex:1;color:var(--text-faint);font-size:10.5px;font-weight:600;
+  transition:color .18s,background .18s;min-width:0}
+.bn-item .bn-ico{font-size:20px;line-height:1}
+.bn-item.active{color:var(--primary);background:rgba(45,212,191,0.10)}
+.bn-item:active{transform:scale(.94)}
+
+/* ---------- SUBJECT SHEET ---------- */
+.sheet-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:620;
+  align-items:flex-end;justify-content:center}
+.sheet-backdrop.show{display:flex;animation:modalIn .2s ease}
+.sheet{background:var(--panel);border-radius:24px 24px 0 0;padding:12px 20px calc(24px + var(--safe-b));
+  width:100%;max-width:520px;border-top:1px solid var(--border-2);animation:slideUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:42px;height:5px;background:var(--border-2);border-radius:3px;margin:0 auto 18px}
+.sheet h3{font-size:16px;font-weight:800;margin-bottom:14px;text-align:center}
+.sheet-subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-subjects button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;
+  background:var(--glass-2);border:1px solid var(--border);border-radius:14px;
+  font-size:13.5px;font-weight:700;transition:transform .15s,border-color .15s;color:var(--text)}
+.sheet-subjects button:hover{border-color:var(--border-2);transform:translateY(-2px)}
+.sheet-subjects button span{font-size:28px}
+
 /* ---------- SIDEBAR ---------- */
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--sidebar-bg);
   border-right:1px solid var(--border);
@@ -127,13 +181,14 @@ body:not(.logged-out) .login-screen{display:none !important}
 .brand-info{flex:1;min-width:0}
 .brand-title{font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-sub{font-size:10.5px;color:var(--text-faint);margin-top:1px}
-.nav{display:flex;flex-direction:column;gap:3px;flex:1}
-.nav-section{font-size:10.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-faint);font-weight:700;margin:14px 10px 6px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-faint);font-weight:700;margin:14px 10px 6px}
+.nav-section:first-child{margin-top:0}
 .nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);
   font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s}
 .nav-item:hover{background:var(--glass-2);color:var(--text)}
-.nav-item.active{background:linear-gradient(135deg,rgba(108,140,255,0.22),rgba(167,139,250,0.14));color:var(--text);font-weight:700;
-  box-shadow:inset 0 0 0 1px rgba(108,140,255,0.28)}
+.nav-item.active{background:linear-gradient(135deg,rgba(45,212,191,0.20),rgba(52,211,153,0.12));color:var(--text);font-weight:700;
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,0.30)}
 .nav-ico{width:20px;text-align:center;font-size:15px;flex-shrink:0}
 .sidebar-foot{padding-top:12px;margin-top:10px;border-top:1px solid var(--border)}
 .sync-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;
@@ -141,12 +196,10 @@ body:not(.logged-out) .login-screen{display:none !important}
   margin-bottom:12px;transition:background .2s}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);
   transition:background .3s,box-shadow .3s;flex-shrink:0}
-.sync-status.saving .sync-dot{background:var(--yellow);box-shadow:0 0 8px var(--yellow);animation:syncPulse 1s infinite}
-.sync-status.saving .sync-text{color:var(--yellow)}
-.sync-status.error .sync-dot{background:var(--red);box-shadow:0 0 8px var(--red)}
-.sync-status.error .sync-text{color:var(--red)}
-.sync-status.saved .sync-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
-.sync-status.saved .sync-text{color:var(--green)}
+.sync-status.saving .sync-dot{background:var(--accent);box-shadow:0 0 8px var(--accent);animation:syncPulse 1s infinite}
+.sync-status.saving .sync-text{color:var(--accent)}
+.sync-status.error .sync-dot{background:var(--text-faint);box-shadow:none}
+.sync-status.error .sync-text{color:var(--text-dim)}
 .sync-status.offline .sync-dot{background:var(--text-faint);box-shadow:none}
 @keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.4}}
 .side-progress-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-dim);margin-bottom:7px;font-weight:600}
@@ -155,7 +208,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 /* ---------- MAIN ---------- */
 .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 26px;
-  background:var(--topbar);border-bottom:1px solid var(--border)}
+  background:var(--topbar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .topbar-title{font-size:17px;font-weight:800;letter-spacing:-.3px}
 .topbar-actions{margin-left:auto;display:flex;gap:9px}
 .hamburger{display:none;width:38px;height:38px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);font-size:17px;place-items:center}
@@ -163,8 +216,8 @@ body:not(.logged-out) .login-screen{display:none !important}
   font-size:16px;transition:background .18s,transform .18s}
 .icon-btn:hover{background:var(--glass);transform:translateY(-1px)}
 .icon-btn.sm{width:30px;height:30px;font-size:13px;border-radius:8px}
-.icon-btn.danger:hover{background:rgba(255,107,107,0.14);color:var(--red)}
-.view{padding:24px 28px 70px;width:100%;max-width:1420px;margin:0 auto}
+.icon-btn.danger:hover{background:rgba(248,113,113,0.14);color:var(--red)}
+.view{padding:24px 28px 90px;width:100%;max-width:1420px;margin:0 auto}
 .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
 body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 
@@ -184,40 +237,63 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 .btn:hover{background:var(--glass);transform:translateY(-1px)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;
-  box-shadow:0 8px 20px rgba(108,140,255,0.32)}
-.btn.danger{color:var(--red);border-color:rgba(255,107,107,0.3);background:rgba(255,107,107,0.1)}
+.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#031712;border-color:transparent;
+  box-shadow:0 8px 20px rgba(45,212,191,0.30)}
+.btn.danger{color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.1)}
 .input{background:var(--glass-2);border:1px solid var(--border);border-radius:11px;padding:10px 13px;color:var(--text);
   outline:none;transition:border-color .18s,box-shadow .18s;width:100%}
-.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,140,255,0.16)}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(45,212,191,0.16)}
 textarea.input{resize:vertical;min-height:70px;line-height:1.55}
 select.input{cursor:pointer}
+
+/* ---------- PLAN CARD ---------- */
+.plan-card{background:linear-gradient(135deg,rgba(45,212,191,0.10),rgba(251,191,36,0.06));
+  border:1px solid rgba(45,212,191,0.28);padding:20px 20px 18px;margin-bottom:18px;
+  border-radius:var(--radius);position:relative;overflow:hidden}
+.plan-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--primary),var(--accent))}
+.plan-card.plan-done{border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.10);font-weight:600}
+.plan-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--primary);margin-bottom:6px}
+.plan-subject{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.plan-reason{font-size:12.5px;color:var(--text-dim);margin-bottom:14px;font-weight:500}
+.plan-start{padding:10px 18px;font-size:13px}
 
 /* ---------- STAT ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-bottom:18px}
 .stat-card{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
   padding:15px 15px 13px;overflow:hidden;transition:transform .18s,border-color .18s}
 .stat-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.85}
+  background:linear-gradient(90deg,var(--primary),var(--accent));opacity:.85}
 .stat-card:hover{transform:translateY(-3px);border-color:var(--border-2)}
 .stat-icon{font-size:20px;margin-bottom:7px}
 .stat-value{font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.15;word-break:break-word}
 .stat-label{font-size:12px;color:var(--text-dim);margin-top:3px;font-weight:500}
 .stat-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
 
+/* ---------- STATS DETAILS ---------- */
+.stats-details{margin-bottom:16px}
+.stats-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text-dim);
+  padding:10px 14px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;gap:8px;list-style:none;transition:background .18s}
+.stats-details summary::-webkit-details-marker{display:none}
+.stats-details summary:hover{background:var(--glass);color:var(--text)}
+.stats-details summary::after{content:"▼";font-size:10px;margin-left:4px;transition:transform .2s}
+.stats-details[open] summary::after{transform:rotate(180deg)}
+.stats-details[open] summary{margin-bottom:14px}
+
 /* ---------- PROGRESS ---------- */
 .progress-track{height:9px;background:var(--glass-2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+.progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--primary-2));
   transition:width .35s cubic-bezier(.2,.8,.2,1)}
 
-/* ---------- MISC PAGES ---------- */
+/* ---------- FOCUS / QUOTE ---------- */
 .focus-list{display:flex;flex-direction:column;gap:8px}
 .focus-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
   background:var(--glass-2);border:1px solid var(--border);font-size:13px}
 .quote-card{margin-top:16px;padding:18px 22px;border-radius:var(--radius);
-  background:linear-gradient(135deg,rgba(108,140,255,0.14),rgba(167,139,250,0.10));
-  border:1px solid rgba(108,140,255,0.22);font-size:14.5px;font-style:italic;color:var(--text);line-height:1.6}
-.quote-card::before{content:"“";font-size:34px;line-height:0;vertical-align:-14px;margin-right:4px;color:var(--accent-2);font-style:normal}
+  background:linear-gradient(135deg,rgba(45,212,191,0.10),rgba(167,139,250,0.08));
+  border:1px solid rgba(45,212,191,0.20);font-size:14.5px;font-style:italic;color:var(--text);line-height:1.6}
+.quote-card::before{content:"“";font-size:34px;line-height:0;vertical-align:-14px;margin-right:4px;color:var(--primary);font-style:normal}
 
 /* ---------- SUBJECT ---------- */
 .subject-summary{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:16px}
@@ -231,6 +307,8 @@ select.input{cursor:pointer}
 .toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .toolbar .search{flex:1;min-width:180px}
 .toolbar .filter{width:auto;min-width:160px}
+.rev-hint{font-size:11px;color:var(--text-faint);margin-bottom:12px;padding:7px 12px;
+  background:var(--glass-2);border:1px solid var(--border);border-radius:9px;display:inline-block}
 .chapter{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;
   transition:border-color .18s}
 .chapter:hover{border-color:var(--border-2)}
@@ -244,7 +322,7 @@ select.input{cursor:pointer}
 .rev{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-dim);cursor:pointer;padding:4px 9px;border-radius:8px;
   background:var(--glass-2);border:1px solid var(--border);font-weight:600;transition:border-color .15s}
 .rev:hover{border-color:var(--border-2)}
-.rev input{accent-color:var(--accent);width:13px;height:13px;cursor:pointer;margin:0}
+.rev input{accent-color:var(--primary);width:13px;height:13px;cursor:pointer;margin:0}
 .notes-btn{margin-left:auto;font-size:11.5px;color:var(--text-dim);padding:5px 11px;border-radius:8px;
   background:var(--glass-2);border:1px solid var(--border);font-weight:600}
 .notes-btn:hover{color:var(--text)}
@@ -262,13 +340,13 @@ select.input{cursor:pointer}
 .goal.done{opacity:.6}
 .goal.done .goal-text{text-decoration:line-through}
 .goal-check{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--border-2);display:grid;place-items:center;
-  font-size:12px;font-weight:800;color:#fff;flex-shrink:0;transition:background .18s,border-color .18s}
-.goal.done .goal-check{background:linear-gradient(135deg,var(--green),#3cb98f);border-color:transparent}
-.goal-check:hover{border-color:var(--accent)}
+  font-size:12px;font-weight:800;color:#031712;flex-shrink:0;transition:background .18s,border-color .18s}
+.goal.done .goal-check{background:linear-gradient(135deg,var(--green),#22c55e);border-color:transparent}
+.goal-check:hover{border-color:var(--primary)}
 .goal-text{flex:1;font-size:13.5px;font-weight:500;min-width:0;word-break:break-word}
 .goal-edit{padding:6px 10px;font-size:13px}
 
-/* ---------- REVISION / STREAK / LOGS / TABLE ---------- */
+/* ---------- REVISION / TABLE ---------- */
 .rev-subject{margin-bottom:14px}
 .rev-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;
   border-bottom:1px solid var(--border);flex-wrap:wrap}
@@ -277,13 +355,13 @@ select.input{cursor:pointer}
 .rev-checks{display:flex;gap:6px;flex-wrap:wrap}
 .rev-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-dim);
   padding:3px 8px;border-radius:7px;background:var(--glass-2);border:1px solid var(--border);cursor:pointer;font-weight:600}
-.rev-checks input{accent-color:var(--accent);width:12px;height:12px;cursor:pointer;margin:0}
+.rev-checks input{accent-color:var(--primary);width:12px;height:12px;cursor:pointer;margin:0}
 .heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:6px}
 .heat-cell{aspect-ratio:1/1;border-radius:7px;background:var(--glass-2);border:1px solid var(--border)}
-.heat-cell.l1{background:rgba(108,140,255,0.28);border-color:rgba(108,140,255,0.3)}
-.heat-cell.l2{background:rgba(108,140,255,0.5);border-color:rgba(108,140,255,0.45)}
-.heat-cell.l3{background:rgba(108,140,255,0.72);border-color:rgba(108,140,255,0.6)}
-.heat-cell.l4{background:rgba(108,140,255,0.95);border-color:rgba(108,140,255,0.8)}
+.heat-cell.l1{background:rgba(45,212,191,0.28);border-color:rgba(45,212,191,0.3)}
+.heat-cell.l2{background:rgba(45,212,191,0.5);border-color:rgba(45,212,191,0.45)}
+.heat-cell.l3{background:rgba(45,212,191,0.72);border-color:rgba(45,212,191,0.6)}
+.heat-cell.l4{background:rgba(45,212,191,0.95);border-color:rgba(45,212,191,0.8)}
 .heat-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);margin-top:12px}
 .heat-legend .heat-cell{width:14px;height:14px;aspect-ratio:auto;border-radius:4px}
 .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
@@ -304,8 +382,8 @@ select.input{cursor:pointer}
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .ach{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;
   text-align:center;transition:border-color .2s;opacity:.55}
-.ach.unlocked{opacity:1;border-color:rgba(108,140,255,0.35);
-  box-shadow:0 0 0 1px rgba(108,140,255,0.15)}
+.ach.unlocked{opacity:1;border-color:rgba(45,212,191,0.35);
+  box-shadow:0 0 0 1px rgba(45,212,191,0.15)}
 .ach-icon{font-size:32px;margin-bottom:10px}
 .ach-name{font-size:13.5px;font-weight:700;margin-bottom:4px}
 .ach-desc{font-size:11.5px;color:var(--text-faint);line-height:1.4}
@@ -331,8 +409,14 @@ select.input{cursor:pointer}
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%)}
   body.sidebar-open .sidebar{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}
-  .main{margin-left:0}.hamburger{display:grid}.scrim{display:block}
-  .view{padding:18px 16px 60px}.topbar{padding:12px 16px}.page-title{font-size:20px}
+  .main{margin-left:0}
+  .hamburger{display:grid}
+  .scrim{display:block}
+  .bottom-nav{display:flex}
+  .view{padding:18px 16px 100px}
+  .topbar{padding:12px 16px}
+  .page-title{font-size:20px}
+  .toast{bottom:90px}
 }
 @media(max-width:560px){
   .stat-grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -345,8 +429,8 @@ select.input{cursor:pointer}
   .user-grid{grid-template-columns:1fr 1fr}
   .login-card{padding:28px 20px 22px}.login-title{font-size:21px}
   .login-logo{width:64px;height:64px;font-size:32px}
+  .plan-subject{font-size:18px}
 }
-/* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
@@ -388,7 +472,45 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- PAYWALL MODAL -->
+<div class="modal-backdrop" id="paywallModal">
+  <div class="modal" style="text-align:center;">
+    <div class="login-logo" style="margin: 0 auto 16px;">🚀</div>
+    <h3>Unlock HSC 2027 Study Tracker</h3>
+    <p>Get full access to tracking, analytics, and revision tools.</p>
+    <div style="font-size: 24px; font-weight: 800; margin: 20px 0;">₹11 <span style="font-size: 14px; color: var(--text-dim); font-weight: 500;">/ month</span></div>
+    <button class="btn primary" id="subscribeBtn" style="width: 100%; margin-bottom: 10px;">Subscribe & Auto-pay</button>
+    <div id="paywallError" style="color: var(--red); font-size: 12px; margin-top: 10px; font-weight:600; min-height:16px;"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT MODAL -->
+<div class="modal-backdrop" id="achModal">
+  <div class="ach-celebration">
+    <div class="ach-glow"></div>
+    <div class="ach-icon-big" id="achModalIcon">🏆</div>
+    <div class="ach-badge">Achievement Unlocked</div>
+    <div class="ach-title" id="achModalName">First Step</div>
+    <div class="ach-desc" id="achModalDesc">Complete your first chapter</div>
+    <button class="btn primary" id="achModalContinue" style="margin-top: 22px; width: 100%;">Continue</button>
+  </div>
+</div>
+
+<!-- SUBJECT SHEET (mobile) -->
+<div class="sheet-backdrop" id="subjectSheet">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3>Choose a subject</h3>
+    <div class="sheet-subjects">
+      <button data-subject="physics"><span>⚛️</span><b>Physics</b></button>
+      <button data-subject="chemistry"><span>🧪</span><b>Chemistry</b></button>
+      <button data-subject="maths"><span>📐</span><b>Mathematics</b></button>
+      <button data-subject="biology"><span>🌱</span><b>Biology</b></button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <div class="user-avatar" id="userAvatar">?</div>
@@ -401,13 +523,15 @@ select.input{cursor:pointer}
   <nav class="nav" id="nav"></nav>
   <div class="sidebar-foot">
     <div class="sync-status saved" id="syncStatus">
-      <span class="sync-dot"></span><span class="sync-text">Synced</span>
+      <span class="sync-dot"></span><span class="sync-text">☁️ Synced</span>
     </div>
     <div class="side-progress-label"><span>Overall Progress</span><b id="side-pct">0%</b></div>
     <div class="progress-track"><div class="progress-fill" id="side-fill" style="width:0%"></div></div>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
+
+<!-- MAIN -->
 <main class="main">
   <header class="topbar">
     <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
@@ -416,6 +540,16 @@ select.input{cursor:pointer}
   </header>
   <div class="view" id="view"></div>
 </main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bn-item" data-page="dashboard"><span class="bn-ico">🏠</span><span>Home</span></button>
+  <button class="bn-item" data-page="subjects"><span class="bn-ico">📚</span><span>Subjects</span></button>
+  <button class="bn-item" data-page="goals"><span class="bn-ico">✅</span><span>Goals</span></button>
+  <button class="bn-item" data-page="analytics"><span class="bn-ico">📊</span><span>Stats</span></button>
+  <button class="bn-item" data-page="more"><span class="bn-ico">⋯</span><span>More</span></button>
+</nav>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -423,7 +557,7 @@ select.input{cursor:pointer}
 'use strict';
 
 /* ============================================================
-   FIREBASE INIT (with safe fallback)
+   FIREBASE INIT
 ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyB8UW8JfbHH_V6oSeg5yucNk-3cba0MomE",
@@ -434,12 +568,14 @@ const firebaseConfig = {
   appId: "1:94320838512:web:042610acf445be896971b5"
 };
 
-let db = null;
+let db = null, auth = null, functions = null;
 let firebaseReady = false;
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
+    auth = firebase.auth();
+    functions = firebase.functions();
     firebaseReady = true;
   }
 } catch (e) {
@@ -459,14 +595,14 @@ const TARGET = new Date(2027, 0, 15);
 const EXAM = new Date(2027, 1, 8);
 
 const SUBJECTS = [
-  { id:'physics', name:'Physics', icon:'⚛️', color:'#4f8cff', chapters:[
+  { id:'physics', name:'Physics', icon:'⚛️', color:'#38bdf8', chapters:[
     'Rotational Dynamics','Mechanical Properties of Fluids','Kinetic Theory of Gases and Radiation',
     'Thermodynamics','Oscillations','Superposition of Waves','Wave Optics','Electrostatics',
     'Current Electricity','Magnetic Fields due to Electric Current','Magnetic Materials',
     'Electromagnetic Induction','AC Circuits','Dual Nature of Radiation and Matter',
     'Structure of Atoms and Nuclei','Semiconductor Devices'
   ]},
-  { id:'chemistry', name:'Chemistry', icon:'🧪', color:'#ff9f43', chapters:[
+  { id:'chemistry', name:'Chemistry', icon:'🧪', color:'#fb923c', chapters:[
     'Solid State','Solutions','Ionic Equilibria','Chemical Thermodynamics','Electrochemistry',
     'Chemical Kinetics','Elements of Groups 16, 17 and 18','Transition and Inner Transition Elements',
     'Coordination Compounds','Halogen Derivatives','Alcohols, Phenols and Ethers',
@@ -479,7 +615,7 @@ const SUBJECTS = [
     'Indefinite Integration','Definite Integration','Application of Definite Integration',
     'Differential Equations','Probability Distributions','Binomial Distribution'
   ]},
-  { id:'biology', name:'Biology', icon:'🌱', color:'#4fd1a5', chapters:[
+  { id:'biology', name:'Biology', icon:'🌱', color:'#4ade80', chapters:[
     'Reproduction in Lower and Higher Plants','Reproduction in Lower and Higher Animals',
     'Inheritance and Variation','Molecular Basis of Inheritance','Origin and Evolution of Life',
     'Plant Water Relations and Mineral Nutrition','Plant Growth and Development',
@@ -492,24 +628,39 @@ const SUBJECTS = [
 const STATUS = [
   { v:0, label:'Not Started', icon:'⚪', color:'#94a3b8' },
   { v:1, label:'In Progress', icon:'🟡', color:'#fbbf24' },
-  { v:2, label:'Completed',   icon:'🟢', color:'#4fd1a5' },
+  { v:2, label:'Completed',   icon:'🟢', color:'#4ade80' },
   { v:3, label:'Mastered',    icon:'⭐', color:'#a78bfa' }
 ];
 
-const NAV = [
-  { id:'dashboard', icon:'🏠', label:'Dashboard' },
-  { id:'physics', icon:'⚛️', label:'Physics' },
-  { id:'chemistry', icon:'🧪', label:'Chemistry' },
-  { id:'maths', icon:'📐', label:'Mathematics' },
-  { id:'biology', icon:'🌱', label:'Biology' },
-  { id:'goals', icon:'✅', label:'Daily Goals' },
-  { id:'revision', icon:'📚', label:'Revision Tracker' },
-  { id:'streak', icon:'🔥', label:'Study Streak' },
-  { id:'logs', icon:'📝', label:'Study Logs' },
-  { id:'analytics', icon:'📊', label:'Analytics' },
-  { id:'achievements', icon:'🏆', label:'Achievements' },
-  { id:'backup', icon:'💾', label:'Backup & Restore' },
-  { id:'settings', icon:'⚙️', label:'Settings' }
+const REV_LABELS = [
+  { short:'R1',  title:'Revision 1 — First pass' },
+  { short:'R2',  title:'Revision 2 — Second pass' },
+  { short:'R3',  title:'Revision 3 — Third pass' },
+  { short:'PYQ', title:'PYQ — Previous Year Questions' }
+];
+
+const NAV_SECTIONS = [
+  { title:'Overview', items:[
+    { id:'dashboard', icon:'🏠', label:'Dashboard' },
+    { id:'goals',     icon:'✅', label:'Daily Goals' },
+    { id:'revision',  icon:'📚', label:'Revision' },
+    { id:'streak',    icon:'🔥', label:'Streak' }
+  ]},
+  { title:'Subjects', items:[
+    { id:'physics',   icon:'⚛️', label:'Physics' },
+    { id:'chemistry', icon:'🧪', label:'Chemistry' },
+    { id:'maths',     icon:'📐', label:'Mathematics' },
+    { id:'biology',   icon:'🌱', label:'Biology' }
+  ]},
+  { title:'Insights', items:[
+    { id:'analytics',    icon:'📊', label:'Analytics' },
+    { id:'logs',         icon:'📝', label:'Study Logs' },
+    { id:'achievements', icon:'🏆', label:'Achievements' }
+  ]},
+  { title:'System', items:[
+    { id:'backup',   icon:'💾', label:'Backup' },
+    { id:'settings', icon:'⚙️', label:'Settings' }
+  ]}
 ];
 
 const ACHIEVEMENTS = [
@@ -560,30 +711,18 @@ function nameToColor(name){ let h=0; for(let i=0;i<name.length;i++) h = name.cha
 function initials(name){ const p=String(name).trim().split(/\s+/); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return (name||'?').substring(0,2).toUpperCase(); }
 function setText(id, val){ const el = $(id); if(el) el.textContent = val; }
 
-/* -------- Firebase error formatter -------- */
 function formatFirebaseError(e){
   if(!e) return 'Unknown error';
   const code = e.code || '';
   const msg  = (e.message || String(e)).toLowerCase();
-
-  if (code === 'permission-denied' || msg.includes('permission') || msg.includes('insufficient')) {
-    return 'Permission denied. Your Firestore security rules are blocking access. In Firebase Console → Firestore → Rules, set: allow read, write: if true; (test only).';
-  }
-  if (code === 'not-found' || msg.includes('not-found')) {
-    return 'Firestore database not found. Open the Firebase Console → Firestore Database → Create database.';
-  }
-  if (code === 'unavailable' || msg.includes('unavailable') || msg.includes('network') || msg.includes('failed to fetch') || msg.includes('could not reach')) {
-    return 'Cannot reach Firestore. Two likely causes: (1) Firestore Database hasn\'t been created in your Firebase Console yet, or (2) you\'re offline.';
-  }
-  if (code === 'failed-precondition') {
-    return 'Firestore is not ready. Open the Firebase Console → Firestore Database → Create database.';
-  }
-  if (code === 'resource-exhausted') {
-    return 'Firestore quota exceeded. Try again later.';
-  }
-  if (code === 'unauthenticated') {
-    return 'Firestore requires auth. In the Firebase Console set Rules to: allow read, write: if true;';
-  }
+  if (code === 'permission-denied' || msg.includes('permission') || msg.includes('insufficient'))
+    return 'Permission denied by Firestore security rules.';
+  if (code === 'not-found' || msg.includes('not-found'))
+    return 'Firestore database not found. Create it in Firebase Console.';
+  if (code === 'unavailable' || msg.includes('unavailable') || msg.includes('network') || msg.includes('failed to fetch'))
+    return 'Cannot reach Firestore. Check your connection or Firestore setup.';
+  if (code === 'failed-precondition')
+    return 'Firestore is not ready. Create the database in Firebase Console.';
   return (e.code ? '['+e.code+'] ' : '') + (e.message || 'Connection error');
 }
 
@@ -592,27 +731,42 @@ function formatFirebaseError(e){
 ============================================================ */
 function defaultState(){
   return { chapters:{}, goals:[], logs:[], quickNotes:'', theme:'dark',
-           startDate: todayStr(), achievements:[] };
+           startDate: todayStr(), achievements:[], lastModified:0 };
 }
 
 let currentUser = null;
 let state = defaultState();
 let currentPage = 'dashboard';
 let goalDate = todayStr();
+let showAllStats = false;
 const ui = { search:{}, filter:{} };
 const charts = {};
 let saveTimer = null;
 let firestoreSaveTimer = null;
+let achievementQueue = [];
+let achievementShowing = false;
 
 /* ============================================================
    SAVE / SYNC
 ============================================================ */
-function setSyncStatus(status, text){
+function setSyncStatus(status){
   const el = $('syncStatus');
   if(!el) return;
   el.className = 'sync-status ' + status;
-  const texts = { saved:'Synced', saving:'Saving…', error:'Sync Error', offline:'Local only' };
-  el.querySelector('.sync-text').textContent = text || texts[status] || 'Synced';
+  const labels = {
+    saved: '☁️ Synced',
+    saving: '⏳ Saving…',
+    error: '💾 Saved locally',
+    offline: '📴 Local only'
+  };
+  el.querySelector('.sync-text').textContent = labels[status] || '☁️ Synced';
+  el.title = status === 'error'
+    ? 'Cloud sync failed — your data is safe on this device.'
+    : status === 'offline'
+    ? 'Local mode enabled — data stays on this device.'
+    : status === 'saving'
+    ? 'Writing to cloud…'
+    : 'All changes are backed up.';
 }
 
 function queueFirestoreSave(){
@@ -628,21 +782,30 @@ function queueFirestoreSave(){
       setSyncStatus('saved');
     }catch(e){
       console.warn('Firestore save failed:', e);
-      setSyncStatus('error', 'Sync failed');
+      setSyncStatus('error');
     }
   }, 1200);
 }
 
 function save(){
   if(!currentUser) return;
+  state.lastModified = Date.now();
   try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }
   catch(e){ console.warn('Local save failed', e); }
   queueFirestoreSave();
 }
 function saveDebounced(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
 
+// Flush on tab close / background
+function flushPending(){
+  if(!currentUser) return;
+  try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }catch(e){}
+}
+window.addEventListener('beforeunload', flushPending);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') flushPending(); });
+
 /* ============================================================
-   TOPIC HELPERS
+   STATE HELPERS
 ============================================================ */
 function chKey(sid,i){ return sid+':'+i; }
 function getCh(sid,i){
@@ -761,7 +924,7 @@ function predict(stats){
   if(rate <= 0) return { unknown:true };
   const daysNeeded = remaining / rate;
   const predDate = new Date(now.getTime() + daysNeeded*86400000);
-  return { date: predDate, daysAhead: daysBetween(predDate, TARGET), rate, requiredRate: remaining/Math.max(1, daysBetween(now,TARGET)) };
+  return { date: predDate, daysAhead: daysBetween(predDate, TARGET), rate };
 }
 
 function checkAchievements(stats, study, streaks){
@@ -807,11 +970,25 @@ function updateUserBadge(){
   if(nm) nm.textContent = currentUser.name;
 }
 
-/* ============================================================
-   LIVE (NO-RE-RENDER) STAT REFRESH
-   Keeps the UI in sync after a checkbox / select change without
-   rebuilding the whole page. This is what removes the jank.
-============================================================ */
+/* --- Achievement celebration modal --- */
+function showAchievementModal(a){
+  achievementQueue.push(a);
+  if(!achievementShowing) processAchievementQueue();
+}
+function processAchievementQueue(){
+  if(!achievementQueue.length){ achievementShowing = false; return; }
+  achievementShowing = true;
+  const a = achievementQueue.shift();
+  setText('achModalIcon', a.icon);
+  setText('achModalName', a.name);
+  setText('achModalDesc', a.desc);
+  $('achModal').classList.add('show');
+}
+function closeAchievementModal(){
+  $('achModal').classList.remove('show');
+  setTimeout(processAchievementQueue, 220);
+}
+
 function refreshLiveStats(sid){
   const stats = getStats();
   const study = getStudy();
@@ -845,8 +1022,7 @@ function refreshLiveStats(sid){
     });
   }
 
-  const newly = checkAchievements(stats, study, streaks);
-  newly.forEach(a => showToast(a.icon+' Achievement unlocked: '+a.name));
+  checkAchievements(stats, study, streaks).forEach(a => showAchievementModal(a));
 }
 
 /* ============================================================
@@ -858,15 +1034,15 @@ function setOfflineMode(enabled){
     if(offlineMode) localStorage.setItem(OFFLINE_MODE_KEY, '1');
     else localStorage.removeItem(OFFLINE_MODE_KEY);
   }catch(e){}
-  showToast(offlineMode ? '📴 Local mode enabled — data stays in this browser' : '☁️ Cloud sync enabled');
+  showToast(offlineMode ? '📴 Local mode enabled' : '☁️ Cloud sync enabled');
   if(currentUser) setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
 }
 
 /* ============================================================
-   LOGIN / USER MANAGEMENT (local-first, Firebase-optional)
+   LOGIN / USER MANAGEMENT
 ============================================================ */
 async function fetchUsers(){
-  const result = { users: [], firebaseError: null, source: 'firebase' };
+  const result = { users: [], firebaseError: null };
 
   if (!offlineMode && firebaseReady && db) {
     try {
@@ -878,14 +1054,9 @@ async function fetchUsers(){
     } catch(e){
       console.warn('Firestore fetch failed, falling back to cache:', e);
       result.firebaseError = formatFirebaseError(e);
-      result.rawError = e;
-      result.source = 'cache';
     }
   } else if (!offlineMode && !firebaseReady) {
     result.firebaseError = 'Firebase SDK not loaded. Check your internet connection.';
-    result.source = 'cache';
-  } else if (offlineMode) {
-    result.source = 'offline';
   }
 
   try {
@@ -907,11 +1078,9 @@ function renderUserGrid(users, firebaseError){
     msg.style.display = 'block';
     msg.className = 'login-msg warning';
     msg.innerHTML =
-      '⚠ <b>Cloud sync unavailable</b><br>' +
-      esc(firebaseError) +
+      '⚠ <b>Cloud sync unavailable</b><br>' + esc(firebaseError) +
       '<br><br><small style="opacity:.85">You can still create and use profiles — data will be saved in this browser.</small>' +
-      '<br><a class="help-link" href="https://console.firebase.google.com/project/study-tracker-12560/firestore" target="_blank" rel="noopener">🔗 Open Firebase Console to fix</a>' +
-      ' &nbsp;•&nbsp; <button id="enableLocalBtn">Use Local Mode</button>';
+      '<br><button id="enableLocalBtn">Use Local Mode</button>';
     const btn = $('enableLocalBtn');
     if (btn) btn.addEventListener('click', ()=>{ setOfflineMode(true); initLogin(); });
   } else {
@@ -932,8 +1101,7 @@ function renderUserGrid(users, firebaseError){
 
   if (!users.length) {
     grid.innerHTML = '<div style="grid-column:1/-1;padding:22px 12px;text-align:center;color:var(--text-faint);font-size:13px;line-height:1.7">' +
-      'No profiles yet.<br>Create the first one below!' +
-      '</div>';
+      'No profiles yet.<br>Create the first one below!</div>';
     return;
   }
 
@@ -942,8 +1110,7 @@ function renderUserGrid(users, firebaseError){
     return '<button class="user-card" data-user-id="'+esc(u.id)+'">' +
       '<div class="user-avatar-big" style="background:'+color+'">'+esc(initials(u.name))+'</div>' +
       '<div class="user-card-name">'+esc(u.name)+'</div>' +
-      '<div class="user-card-meta">Tap to continue</div>' +
-    '</button>';
+      '<div class="user-card-meta">Tap to continue</div></button>';
   }).join('');
 }
 
@@ -953,8 +1120,7 @@ function renderLoginError(err){
   grid.innerHTML = '';
   msg.style.display = 'block';
   msg.className = 'login-msg error';
-  msg.innerHTML = '⚠ <b>Could not load profiles</b><br>' +
-    esc(formatFirebaseError(err)) +
+  msg.innerHTML = '⚠ <b>Could not load profiles</b><br>' + esc(formatFirebaseError(err)) +
     '<br><br><button id="retryLogin">🔄 Retry</button> &nbsp;•&nbsp; <button id="useLocalLogin">Use Local Mode</button>';
   const r1 = $('retryLogin'), r2 = $('useLocalLogin');
   if (r1) r1.addEventListener('click', initLogin);
@@ -962,7 +1128,50 @@ function renderLoginError(err){
   console.error(err);
 }
 
-async function loginUser(userId){
+/* --- SILENT SESSION RESTORE (the fix) --- */
+async function silentRestore(){
+  let savedId = null;
+  try { savedId = localStorage.getItem(LAST_USER_KEY); } catch(e){}
+  if(!savedId) return false;
+
+  try {
+    // Load cached profile metadata
+    let profile = null;
+    try {
+      const usersCache = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
+      profile = usersCache.find(u => u.id === savedId);
+    } catch(e){}
+
+    // Load state
+    const raw = localStorage.getItem(getStorageKey(savedId));
+    if(!raw) return false;
+
+    const parsed = JSON.parse(raw);
+    if(!parsed || typeof parsed !== 'object') return false;
+
+    currentUser = { id: savedId, name: (profile && profile.name) || savedId };
+    state = Object.assign(defaultState(), parsed);
+    goalDate = todayStr();
+
+    // Best-effort re-auth (frontend only — no extra backend call)
+    if(!offlineMode && firebaseReady && auth){
+      try {
+        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        if(!auth.currentUser){
+          await auth.signInAnonymously();
+        }
+      } catch(e){ console.warn('Silent re-auth failed:', e); }
+    }
+
+    finishLogin();
+    return true;
+  } catch(e){
+    console.warn('Silent restore failed:', e);
+    return false;
+  }
+}
+
+async function loginUser(userId) {
   const grid = $('userGrid');
   if(grid) grid.querySelectorAll('.user-card').forEach(c=>{
     if(c.dataset.userId === userId) c.classList.add('loading');
@@ -970,21 +1179,25 @@ async function loginUser(userId){
 
   let data = null, name = null;
 
-  if (!offlineMode && firebaseReady && db) {
-    try {
-      const doc = await db.collection('users').doc(userId).get();
-      if (doc.exists) {
-        data = doc.data();
-        name = data.name || userId;
+  try {
+    if (!offlineMode && firebaseReady && auth) {
+      const userCred = await auth.signInAnonymously();
+      const authUid = userCred.user.uid;
+      if (db) {
+        const doc = await db.collection('users').doc(userId).get();
+        if (doc.exists) {
+          data = doc.data();
+          name = data.name || userId;
+          if (!data.authUid) {
+            await db.collection('users').doc(userId).update({ authUid: authUid });
+          } else if (data.authUid !== authUid) {
+            throw new Error("Profile locked to another device/browser.");
+          }
+        }
       }
-    } catch(e) {
-      console.warn('Firestore load failed, will use local cache:', e);
-      showToast('⚠ Cloud offline — using local data');
     }
-  }
 
-  if (!data) {
-    try {
+    if (!data) {
       const raw = localStorage.getItem(getStorageKey(userId));
       if (raw) {
         data = { state: JSON.parse(raw) };
@@ -995,19 +1208,48 @@ async function loginUser(userId){
         } catch(e){}
         name = name || userId;
       }
-    } catch(e){}
-  }
+    }
 
-  if (!data) {
-    showToast('Could not load profile');
+    if (!data) throw new Error("Could not load profile data.");
+
+    currentUser = { id: userId, name: name || userId };
+    state = Object.assign(defaultState(), data.state || {});
+    try{ localStorage.setItem(LAST_USER_KEY, userId); }catch(e){}
+
+    await verifySubscription(currentUser.id);
+  } catch (error) {
+    console.error(error);
+    showToast(error.message);
     if(grid) grid.querySelectorAll('.user-card').forEach(c=>c.classList.remove('loading'));
+    if(auth) auth.signOut();
+  }
+}
+
+async function verifySubscription(userId) {
+  document.body.classList.add('logged-out');
+  if (offlineMode || !firebaseReady || !functions) {
+    finishLogin();
     return;
   }
+  showToast("Verifying subscription...");
+  try {
+    const checkSub = functions.httpsCallable('checkSubscription');
+    const result = await checkSub({ userId: userId });
+    if (result.data.active) {
+      finishLogin();
+    } else {
+      document.body.classList.remove('logged-out');
+      $('paywallModal').classList.add('show');
+      setupRazorpay(result.data.pendingSubscription);
+    }
+  } catch (error) {
+    console.error("Subscription check error:", error);
+    showToast("Error verifying subscription. Entering local mode.");
+    finishLogin();
+  }
+}
 
-  currentUser = { id: userId, name: name || userId };
-  state = Object.assign(defaultState(), data.state || {});
-  try{ localStorage.setItem(LAST_USER_KEY, userId); }catch(e){}
-
+function finishLogin() {
   document.body.classList.remove('logged-out');
   document.body.classList.remove('sidebar-open');
   buildNav();
@@ -1015,6 +1257,55 @@ async function loginUser(userId){
   updateUserBadge();
   setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
   render();
+}
+
+function setupRazorpay(pendingSub) {
+  const btn = $('subscribeBtn');
+  const err = $('paywallError');
+
+  btn.onclick = async () => {
+    btn.disabled = true;
+    btn.textContent = 'Processing...';
+    err.textContent = '';
+    try {
+      let subId = pendingSub?.id;
+      if (!subId) {
+        const createSub = functions.httpsCallable('createSubscription');
+        const res = await createSub({ userId: currentUser.id });
+        subId = res.data.subscriptionId;
+      }
+      const options = {
+        key: "rzp_live_U7GfPmMDtBDIYe",
+        subscription_id: subId,
+        name: "HSC 2027 Study Tracker",
+        description: "Monthly Subscription",
+        handler: function (response) {
+          showToast("Payment successful. Verifying...");
+          $('paywallModal').classList.remove('show');
+          setTimeout(() => verifySubscription(currentUser.id), 2000);
+        },
+        theme: { color: "#2dd4bf" },
+        modal: {
+          ondismiss: function() {
+            btn.disabled = false;
+            btn.textContent = 'Subscribe & Auto-pay';
+          }
+        }
+      };
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response){
+        err.textContent = response.error.description || "Payment failed.";
+        btn.disabled = false;
+        btn.textContent = 'Subscribe & Auto-pay';
+      });
+      rzp.open();
+    } catch (e) {
+      console.error(e);
+      err.textContent = e.message || "Failed to create subscription.";
+      btn.disabled = false;
+      btn.textContent = 'Subscribe & Auto-pay';
+    }
+  };
 }
 
 async function createNewUser(name){
@@ -1036,7 +1327,6 @@ async function createNewUser(name){
     users.sort((a,b) => (a.name||'').localeCompare(b.name||''));
     localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(users));
   } catch(e) {
-    console.warn('Local save failed', e);
     throw new Error('Could not save locally — browser storage may be full or blocked');
   }
 
@@ -1082,10 +1372,15 @@ function logout(){
     }
   }
 
+  // Clear the session marker — this is the only place that should force the login screen
+  try{ localStorage.removeItem(LAST_USER_KEY); }catch(e){}
+
   currentUser = null;
   state = defaultState();
   goalDate = todayStr();
   destroyCharts();
+  if(auth) auth.signOut().catch(e=>console.warn(e));
+  $('paywallModal').classList.remove('show');
   document.body.classList.add('logged-out');
   document.body.classList.remove('sidebar-open');
   initLogin();
@@ -1115,27 +1410,16 @@ async function handleCreateNewUser(){
   try{
     const result = await createNewUser(name);
     hideNewUserModal();
-
     try{
       const fresh = await fetchUsers();
       renderUserGrid(fresh.users, fresh.firebaseError);
     }catch(e){}
-
     await loginUser(result.id);
-
-    if (result.syncStatus === 'synced') {
-      showToast('✅ Profile created and synced to cloud');
-    } else if (result.syncStatus === 'existing') {
-      showToast('Profile already existed in cloud — using it');
-    } else if (result.syncStatus === 'local-only') {
-      const reason = result.syncError ? formatFirebaseError(result.syncError) : 'Firebase unavailable';
-      showToast('⚠ Profile created locally. Cloud sync unavailable.');
-      console.warn('Cloud sync failed:', reason);
-    } else if (result.syncStatus === 'offline') {
-      showToast('📴 Profile created in local mode');
-    } else {
-      showToast('Profile created ✓');
-    }
+    if (result.syncStatus === 'synced') showToast('✅ Profile created and synced to cloud');
+    else if (result.syncStatus === 'existing') showToast('Profile already existed in cloud — using it');
+    else if (result.syncStatus === 'local-only') showToast('⚠ Profile created locally. Cloud sync unavailable.');
+    else if (result.syncStatus === 'offline') showToast('📴 Profile created in local mode');
+    else showToast('Profile created ✓');
   } catch(e){
     errEl.style.color = 'var(--red)';
     errEl.textContent = e.message || 'Failed to create profile';
@@ -1147,6 +1431,11 @@ async function handleCreateNewUser(){
 
 async function initLogin(){
   document.body.classList.add('logged-out');
+
+  // ---- SILENT SESSION RESTORE (runs before any login UI) ----
+  if(await silentRestore()) return;
+
+  // ---- Otherwise show the login screen ----
   const grid = $('userGrid');
   if(grid) grid.innerHTML = '<div class="login-skeleton"></div><div class="login-skeleton"></div>';
   const msg = $('loginMsg');
@@ -1167,6 +1456,8 @@ async function initLogin(){
       if(card && card.dataset.userId && !card.classList.contains('loading')) loginUser(card.dataset.userId);
     });
     $('logoutBtn').addEventListener('click', logout);
+    $('achModalContinue').addEventListener('click', closeAchievementModal);
+    $('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
   }
 
   try{
@@ -1181,13 +1472,25 @@ async function initLogin(){
    NAV
 ============================================================ */
 function buildNav(){
-  $('nav').innerHTML = NAV.map(n =>
-    '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+n.icon+'</span> '+n.label+'</button>'
+  $('nav').innerHTML = NAV_SECTIONS.map(sec =>
+    '<div class="nav-section">'+sec.title+'</div>' +
+    sec.items.map(n =>
+      '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+n.icon+'</span> '+n.label+'</button>'
+    ).join('')
   ).join('');
 }
 function updateNav(){
   document.querySelectorAll('.nav-item').forEach(el => {
     el.classList.toggle('active', el.dataset.page === currentPage);
+  });
+  const isSubject = ['physics','chemistry','maths','biology'].includes(currentPage);
+  const isMore = ['revision','streak','logs','achievements','backup','settings'].includes(currentPage);
+  document.querySelectorAll('.bn-item').forEach(el => {
+    let active = false;
+    if(el.dataset.page === 'subjects') active = isSubject;
+    else if(el.dataset.page === 'more') active = isMore;
+    else active = el.dataset.page === currentPage;
+    el.classList.toggle('active', active);
   });
 }
 function navigate(page){
@@ -1200,6 +1503,38 @@ function navigate(page){
 /* ============================================================
    PAGE RENDERERS
 ============================================================ */
+function suggestedPlanCard(stats){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysLeft = Math.max(1, daysBetween(today, TARGET));
+
+  const perSubject = SUBJECTS.map(s => {
+    const p = stats.per[s.id];
+    const remaining = s.chapters.length - p.done;
+    return { s, p, remaining, rate: remaining / daysLeft };
+  }).filter(x => x.remaining > 0).sort((a,b) => b.rate - a.rate);
+
+  if(!perSubject.length){
+    return '<div class="plan-card plan-done">🎉 <b>Syllabus complete!</b> Focus on revision and previous year questions now.</div>';
+  }
+
+  const top = perSubject[0];
+  let nextChapter = null, nextIdx = -1;
+  top.s.chapters.forEach((c, i) => {
+    if(nextChapter === null && getCh(top.s.id, i).status === 0){ nextChapter = c; nextIdx = i; }
+  });
+
+  return '<div class="plan-card">' +
+    '<div class="plan-tag">🎯 Suggested focus</div>' +
+    '<div class="plan-subject">' + top.s.icon + ' ' + esc(top.s.name) + '</div>' +
+    '<div class="plan-reason">' + top.remaining + ' chapter' + (top.remaining===1?'':'s') + ' left · need ' +
+      top.rate.toFixed(2) + '/day to hit your target</div>' +
+    (nextChapter
+      ? '<button class="btn primary plan-start" data-action="goto-chapter" data-sid="' + top.s.id + '" data-idx="' + nextIdx + '">' +
+        'Start "' + esc(nextChapter) + '" →</button>'
+      : '') +
+  '</div>';
+}
+
 function dashboardHTML(stats, study, streaks){
   const today = new Date(); today.setHours(0,0,0,0);
   const daysTarget = Math.max(0, daysBetween(today, TARGET));
@@ -1225,36 +1560,45 @@ function dashboardHTML(stats, study, streaks){
   inProg.slice(0,3).forEach(x=> focus.push({ icon:x.s.icon, text:'Continue “'+x.c+'” ('+x.s.name+')' }));
   if(!focus.length) focus.push({ icon:'✨', text:'Nothing pending. Add goals or start a new chapter!' });
 
-  return '<div class="page-head"><div>' +
-    '<div class="page-title">Hi '+esc(currentUser ? currentUser.name : 'there')+' 👋</div>' +
-    '<div class="page-sub">'+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div>' +
-    '</div><div class="page-sub">Syllabus: <b>15 Jan 2027</b> • Boards: <b>8 Feb 2027</b></div></div>' +
+  const primary = 
+    statCard('⏳','Days to Target', daysTarget, '15 Jan 2027') +
+    statCard('📊','Overall Progress', stats.progressPct.toFixed(0)+'%', stats.doneChapters+' of '+stats.total+' chapters') +
+    statCard('⏱️','Today', study.today.toFixed(1)+'h', 'studied so far') +
+    statCard('🔥','Streak', streaks.current, 'days in a row');
 
-  '<div class="stat-grid">' +
-    statCard('⏳','Days to Syllabus Target', daysTarget, '15 Jan 2027') +
+  const secondary =
     statCard('📅','Days to Board Exam', daysExam, '8 Feb 2027') +
     statCard('✅','Chapters Completed', stats.doneChapters, 'of '+stats.total) +
     statCard('📖','Chapters Remaining', stats.total-stats.doneChapters, 'still to cover') +
-    statCard('📚','Total Chapters', stats.total, 'across 4 subjects') +
-    statCard('📊','Overall Progress', stats.progressPct.toFixed(1)+'%', 'weighted completion') +
-    statCard('🔥','Current Streak', streaks.current+' day'+(streaks.current===1?'':'s'), 'keep it alive!') +
     statCard('🏆','Best Streak', streaks.best+' day'+(streaks.best===1?'':'s'), 'personal record') +
-    statCard('⏱️','Total Study Hours', study.total.toFixed(1)+'h', 'all-time') +
     statCard('🗓️','Weekly Hours', study.week.toFixed(1)+'h', 'last 7 days') +
     statCard('📆','Monthly Hours', study.month.toFixed(1)+'h', 'last 30 days') +
     statCard('🎯',"Today's Goals", doneGoals+'/'+todayGoals.length, todayGoals.length ? Math.round(doneGoals/todayGoals.length*100)+'% done' : 'none set') +
     statCard('🔄','Revision Completion', stats.revPct.toFixed(1)+'%', stats.revDone+'/'+stats.revTotal+' checks') +
     statCard('🔮','Predicted Completion', predStr, predSub) +
     statCard('📈','Consistency Score', cons.toFixed(0)+'%', 'study days / last 30') +
-    statCard('⚡','Productivity Score', prod+'%', 'goals • revisions • consistency') +
-  '</div>' +
+    statCard('⚡','Productivity Score', prod+'%', 'goals • revisions • consistency');
+
+  return '<div class="page-head"><div>' +
+    '<div class="page-title">Hi '+esc(currentUser ? currentUser.name : 'there')+' 👋</div>' +
+    '<div class="page-sub">'+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div>' +
+    '</div><div class="page-sub">Syllabus: <b>15 Jan 2027</b> • Boards: <b>8 Feb 2027</b></div></div>' +
+
+  suggestedPlanCard(stats) +
+
+  '<div class="stat-grid">' + primary + '</div>' +
 
   '<div class="grid-2">' +
     '<div class="card"><div class="card-head"><h3>🎯 Today\'s Focus</h3><span class="muted">'+todayGoals.length+' goal'+(todayGoals.length===1?'':'s')+'</span></div>' +
-      '<div class="focus-list">'+focus.map(f=>'<div class="focus-item"><span class="fi-icon">'+f.icon+'</span><span>'+esc(f.text)+'</span></div>').join('')+'</div></div>' +
+      '<div class="focus-list">'+focus.map(f=>'<div class="focus-item"><span>'+f.icon+'</span><span>'+esc(f.text)+'</span></div>').join('')+'</div></div>' +
     '<div class="card"><div class="card-head"><h3>⚡ Quick Notes</h3></div>' +
       '<textarea class="input" data-action="quick-notes" rows="6" placeholder="Jot down formulas, doubts, reminders…">'+esc(state.quickNotes)+'</textarea></div>' +
   '</div>' +
+
+  '<details class="stats-details"'+(showAllStats?' open':'')+'>' +
+    '<summary>Show all stats</summary>' +
+    '<div class="stat-grid">' + secondary + '</div>' +
+  '</details>' +
 
   '<div class="quote-card">'+esc(quote)+'</div>';
 }
@@ -1262,7 +1606,6 @@ function dashboardHTML(stats, study, streaks){
 function chapterRow(subj, name, i){
   const d = getCh(subj.id, i);
   const st = STATUS[d.status];
-  const revLabels = ['R1','R2','R3','PYQ'];
   return '<div class="chapter" data-chapter="'+subj.id+':'+i+'"><div class="ch-top">' +
     '<div class="ch-num">'+pad(i+1)+'</div>' +
     '<div class="ch-name">'+esc(name)+'</div>' +
@@ -1271,7 +1614,7 @@ function chapterRow(subj, name, i){
       STATUS.map(s=>'<option value="'+s.v+'"'+(s.v===d.status?' selected':'')+'>'+s.icon+' '+s.label+'</option>').join('') +
     '</select></div>' +
     '<div class="ch-bottom">' +
-      revLabels.map((lbl,j)=> '<label class="rev"><input type="checkbox" data-action="ch-rev" data-sid="'+subj.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl+'</span></label>').join('') +
+      REV_LABELS.map((lbl,j)=> '<label class="rev" title="'+lbl.title+'"><input type="checkbox" data-action="ch-rev" data-sid="'+subj.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
       '<button type="button" class="notes-btn" data-action="toggle-notes">📝 Notes</button></div>' +
     '<div class="ch-notes" hidden><textarea class="input" data-action="ch-notes" data-sid="'+subj.id+'" data-idx="'+i+'" placeholder="Notes for this chapter…">'+esc(d.notes)+'</textarea></div></div>';
 }
@@ -1289,6 +1632,7 @@ function subjectHTML(subj, stats){
     '<div class="mini-stats"><div><span id="subj-done">'+p.done+'</span><small>Completed</small></div>' +
     '<div><span id="subj-rem">'+(subj.chapters.length-p.done)+'</span><small>Remaining</small></div>' +
     '<div><span id="subj-rev">'+p.revPct.toFixed(0)+'%</span><small>Revision</small></div></div></div>' +
+  '<div class="rev-hint">R1 / R2 / R3 = revisions · PYQ = previous year questions · hover a checkbox for details</div>' +
   '<div class="toolbar"><input class="input search" data-action="ch-search" data-sid="'+subj.id+'" placeholder="🔍 Search chapters…" value="'+esc(searchVal)+'">' +
     '<select class="input filter" data-action="ch-filter" data-sid="'+subj.id+'"><option value="all"'+(filterVal==='all'?' selected':'')+'>All Chapters</option>' +
       STATUS.map(s=>'<option value="'+s.v+'"'+(filterVal===String(s.v)?' selected':'')+'>'+s.icon+' '+s.label+'</option>').join('') +
@@ -1338,7 +1682,6 @@ function goalsHTML(){
 }
 
 function revisionHTML(stats){
-  const revLabels = ['R1','R2','R3','PYQ'];
   return '<div class="page-head"><div><div class="page-title">📚 Revision Tracker</div>' +
     '<div class="page-sub">Three revisions + PYQ for every chapter.</div></div></div>' +
   '<div class="stat-grid">' +
@@ -1352,7 +1695,7 @@ function revisionHTML(stats){
       s.chapters.map((c,i)=>{
         const d = getCh(s.id,i);
         return '<div class="rev-row"><span class="rev-name">'+esc(c)+'</span><div class="rev-checks">' +
-          revLabels.map((lbl,j)=> '<label><input type="checkbox" data-action="ch-rev" data-sid="'+s.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl+'</span></label>').join('') +
+          REV_LABELS.map((lbl,j)=> '<label title="'+lbl.title+'"><input type="checkbox" data-action="ch-rev" data-sid="'+s.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
           '</div></div>';
       }).join('') + '</div>';
   }).join('');
@@ -1437,14 +1780,14 @@ function afterAnalytics(stats, study){
   }
   destroyCharts();
   const isDark = document.documentElement.dataset.theme !== 'light';
-  Chart.defaults.color = isDark ? '#93a0bd' : '#4c5876';
-  Chart.defaults.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(20,35,70,0.08)';
+  Chart.defaults.color = isDark ? '#93a1b5' : '#475569';
+  Chart.defaults.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.08)';
   Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
   Chart.defaults.font.size = 11.5;
   Chart.defaults.animation = { duration: 450 };
   const labels = SUBJECTS.map(s=>s.name);
   const colors = SUBJECTS.map(s=>s.color);
-  const grid = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(20,35,70,0.08)';
+  const grid = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.08)';
 
   charts.sp = new Chart($('chart-subj-progress'), {
     type:'bar', data:{ labels, datasets:[{ data: SUBJECTS.map(s=>+stats.per[s.id].pct.toFixed(1)),
@@ -1461,8 +1804,8 @@ function afterAnalytics(stats, study){
     dData.push(+(study.byDate[dateStr(d)]||0).toFixed(2));
   }
   charts.daily = new Chart($('chart-daily'), {
-    type:'line', data:{ labels:dLabels, datasets:[{ data:dData, borderColor:'#4f8cff', backgroundColor:hexA('#4f8cff',0.18),
-      fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#4f8cff', borderWidth:2 }]},
+    type:'line', data:{ labels:dLabels, datasets:[{ data:dData, borderColor:'#2dd4bf', backgroundColor:hexA('#2dd4bf',0.18),
+      fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#2dd4bf', borderWidth:2 }]},
     options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
       scales:{ y:{ beginAtZero:true, ticks:{ callback:v=>v+'h' }, grid:{ color:grid } }, x:{ grid:{ display:false }, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:7 } } } }
   });
@@ -1495,7 +1838,7 @@ function afterAnalytics(stats, study){
     mData.push(+sum.toFixed(2));
   }
   charts.monthly = new Chart($('chart-monthly'), {
-    type:'bar', data:{ labels:mLabels, datasets:[{ data:mData, backgroundColor:hexA('#4fd1a5',0.7), borderColor:'#4fd1a5',
+    type:'bar', data:{ labels:mLabels, datasets:[{ data:mData, backgroundColor:hexA('#34d399',0.7), borderColor:'#34d399',
       borderWidth:1.5, borderRadius:8, barThickness:30 }]},
     options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
       scales:{ y:{ beginAtZero:true, ticks:{ callback:v=>v+'h' }, grid:{ color:grid } }, x:{ grid:{ display:false } } } }
@@ -1581,8 +1924,7 @@ function render(){
   const stats = getStats();
   const study = getStudy();
   const streaks = getStreaks();
-  const newly = checkAchievements(stats, study, streaks);
-  newly.forEach(a => showToast(a.icon+' Achievement unlocked: '+a.name));
+  checkAchievements(stats, study, streaks).forEach(a => showAchievementModal(a));
 
   let html = '', title = 'Dashboard';
   if(currentPage === 'dashboard'){ html = dashboardHTML(stats, study, streaks); title = 'Dashboard'; }
@@ -1616,6 +1958,12 @@ function render(){
 ============================================================ */
 const view = $('view');
 
+view.addEventListener('toggle', e => {
+  if(e.target.classList && e.target.classList.contains('stats-details')){
+    showAllStats = e.target.open;
+  }
+}, true);
+
 view.addEventListener('submit', e=>{
   const form = e.target;
   if(form.dataset.form === 'goal-add'){
@@ -1638,7 +1986,6 @@ view.addEventListener('submit', e=>{
 view.addEventListener('change', e=>{
   const t = e.target, action = t.dataset.action;
 
-  /* --- Chapter status: update in place, no re-render --- */
   if(action === 'ch-status'){
     const sid = t.dataset.sid, idx = Number(t.dataset.idx);
     getCh(sid, idx).status = Number(t.value);
@@ -1650,15 +1997,12 @@ view.addEventListener('change', e=>{
     if(ui.filter[sid] && ui.filter[sid] !== 'all') filterChapters(sid);
     return;
   }
-
-  /* --- Revision checkbox: update in place, no re-render --- */
   if(action === 'ch-rev'){
     getCh(t.dataset.sid, Number(t.dataset.idx)).rev[Number(t.dataset.rev)] = t.checked;
     save();
     refreshLiveStats(t.dataset.sid);
     return;
   }
-
   if(action === 'ch-filter'){ ui.filter[t.dataset.sid] = t.value; filterChapters(t.dataset.sid); return; }
   if(action === 'goal-date'){ goalDate = t.value || todayStr(); render(); return; }
   if(action === 'start-date'){ if(t.value){ state.startDate = t.value; save(); render(); } return; }
@@ -1693,6 +2037,15 @@ view.addEventListener('click', e=>{
   if(action === 'toggle-notes'){
     const ch = target.closest('.chapter');
     if(ch){ const n = ch.querySelector('.ch-notes'); if(n) n.hidden = !n.hidden; }
+    return;
+  }
+  if(action === 'goto-chapter'){
+    const sid = target.dataset.sid, idx = target.dataset.idx;
+    navigate(sid);
+    setTimeout(() => {
+      const ch = document.querySelector('[data-chapter="'+sid+':'+idx+'"]');
+      if(ch) ch.scrollIntoView({ behavior:'smooth', block:'center' });
+    }, 80);
     return;
   }
   if(action === 'goal-toggle'){
@@ -1764,6 +2117,8 @@ function applyTheme(){
   document.documentElement.dataset.theme = state.theme || 'dark';
   const btn = $('themeBtn');
   if(btn) btn.textContent = (state.theme === 'light') ? '☀️' : '🌙';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', state.theme === 'light' ? '#f2f6fa' : '#060a0f');
 }
 function toggleTheme(){
   state.theme = (state.theme === 'dark') ? 'light' : 'dark';
@@ -1782,10 +2137,34 @@ $('nav').addEventListener('click', e=>{
   if(btn && currentUser) navigate(btn.dataset.page);
 });
 
+// Bottom nav
+$('bottomNav').addEventListener('click', e=>{
+  const btn = e.target.closest('.bn-item');
+  if(!btn) return;
+  const page = btn.dataset.page;
+  if(page === 'subjects'){
+    $('subjectSheet').classList.add('show');
+  } else if(page === 'more'){
+    document.body.classList.add('sidebar-open');
+  } else {
+    navigate(page);
+  }
+});
+
+// Subject sheet
+$('subjectSheet').addEventListener('click', e=>{
+  if(e.target.id === 'subjectSheet'){ $('subjectSheet').classList.remove('show'); return; }
+  const btn = e.target.closest('[data-subject]');
+  if(btn){
+    $('subjectSheet').classList.remove('show');
+    navigate(btn.dataset.subject);
+  }
+});
+
 applyTheme();
 initLogin();
 
 })();
 </script>
 </body>
-</html>
+  </html>
