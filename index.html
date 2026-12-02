@@ -68,7 +68,6 @@ body.logged-out .bottom-nav,
 body.logged-out .toast{display:none !important}
 body:not(.logged-out) .login-screen{display:none !important}
 
-/* ---------- LOGIN ---------- */
 .login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .login-card{width:100%;max-width:480px;background:var(--panel);
   border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);
@@ -106,7 +105,6 @@ body:not(.logged-out) .login-screen{display:none !important}
   padding:10px 14px;font-size:12px;color:var(--text-dim);margin-bottom:16px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
 .offline-banner button{color:var(--primary);font-weight:700;font-size:11.5px;text-decoration:underline}
 
-/* ---------- MODAL ---------- */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);
   z-index:600;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.show{display:flex;animation:modalIn .2s ease}
@@ -121,7 +119,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .modal-error{font-size:12px;color:var(--red);min-height:16px;margin-bottom:12px;font-weight:600}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end}
 
-/* ---------- ACHIEVEMENT CELEBRATION ---------- */
 .ach-celebration{background:var(--panel);border:1px solid var(--border-2);border-radius:24px;
   padding:42px 32px 32px;text-align:center;max-width:380px;width:100%;position:relative;overflow:hidden;
   animation:achPop .45s cubic-bezier(.2,.8,.2,1)}
@@ -140,7 +137,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .ach-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;position:relative}
 .ach-desc{font-size:13.5px;color:var(--text-dim);position:relative}
 
-/* ---------- BOTTOM NAV ---------- */
 .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:55;
   background:var(--topbar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border-top:1px solid var(--border);padding:6px 8px calc(6px + var(--safe-b));
@@ -152,7 +148,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .bn-item.active{color:var(--primary);background:rgba(45,212,191,0.10)}
 .bn-item:active{transform:scale(.94)}
 
-/* ---------- SUBJECT SHEET ---------- */
 .sheet-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:620;
   align-items:flex-end;justify-content:center}
 .sheet-backdrop.show{display:flex;animation:modalIn .2s ease}
@@ -168,7 +163,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .sheet-subjects button:hover{border-color:var(--border-2);transform:translateY(-2px)}
 .sheet-subjects button span{font-size:28px}
 
-/* ---------- SIDEBAR ---------- */
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--sidebar-bg);
   border-right:1px solid var(--border);
   display:flex;flex-direction:column;padding:20px 14px;z-index:70;overflow-y:auto;
@@ -205,7 +199,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .side-progress-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-dim);margin-bottom:7px;font-weight:600}
 .side-progress-label b{color:var(--text)}
 
-/* ---------- MAIN ---------- */
 .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 26px;
   background:var(--topbar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
@@ -221,7 +214,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
 body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 
-/* ---------- COMMON ---------- */
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .page-title{font-size:24px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
 .page-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
@@ -246,7 +238,6 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 textarea.input{resize:vertical;min-height:70px;line-height:1.55}
 select.input{cursor:pointer}
 
-/* ---------- PLAN CARD ---------- */
 .plan-card{background:linear-gradient(135deg,rgba(45,212,191,0.10),rgba(251,191,36,0.06));
   border:1px solid rgba(45,212,191,0.28);padding:20px 20px 18px;margin-bottom:18px;
   border-radius:var(--radius);position:relative;overflow:hidden}
@@ -258,7 +249,6 @@ select.input{cursor:pointer}
 .plan-reason{font-size:12.5px;color:var(--text-dim);margin-bottom:14px;font-weight:500}
 .plan-start{padding:10px 18px;font-size:13px}
 
-/* ---------- STAT ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-bottom:18px}
 .stat-card{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
   padding:15px 15px 13px;overflow:hidden;transition:transform .18s,border-color .18s}
@@ -270,7 +260,6 @@ select.input{cursor:pointer}
 .stat-label{font-size:12px;color:var(--text-dim);margin-top:3px;font-weight:500}
 .stat-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
 
-/* ---------- STATS DETAILS ---------- */
 .stats-details{margin-bottom:16px}
 .stats-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text-dim);
   padding:10px 14px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);
@@ -281,12 +270,10 @@ select.input{cursor:pointer}
 .stats-details[open] summary::after{transform:rotate(180deg)}
 .stats-details[open] summary{margin-bottom:14px}
 
-/* ---------- PROGRESS ---------- */
 .progress-track{height:9px;background:var(--glass-2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--primary-2));
   transition:width .35s cubic-bezier(.2,.8,.2,1)}
 
-/* ---------- FOCUS / QUOTE ---------- */
 .focus-list{display:flex;flex-direction:column;gap:8px}
 .focus-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
   background:var(--glass-2);border:1px solid var(--border);font-size:13px}
@@ -295,7 +282,6 @@ select.input{cursor:pointer}
   border:1px solid rgba(45,212,191,0.20);font-size:14.5px;font-style:italic;color:var(--text);line-height:1.6}
 .quote-card::before{content:"“";font-size:34px;line-height:0;vertical-align:-14px;margin-right:4px;color:var(--primary);font-style:normal}
 
-/* ---------- SUBJECT ---------- */
 .subject-summary{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:16px}
 .subject-summary .progress-wrap{flex:1;min-width:200px}
 .subject-summary .progress-label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-dim);margin-bottom:8px;font-weight:600}
@@ -329,7 +315,6 @@ select.input{cursor:pointer}
 .ch-notes{margin-top:10px}
 .ch-notes textarea{min-height:70px;font-size:13px}
 
-/* ---------- GOALS ---------- */
 .goal-form{display:flex;gap:10px;flex-wrap:wrap}
 .goal-form .grow{flex:1;min-width:200px}
 .goal-form .input{width:auto}
@@ -346,7 +331,6 @@ select.input{cursor:pointer}
 .goal-text{flex:1;font-size:13.5px;font-weight:500;min-width:0;word-break:break-word}
 .goal-edit{padding:6px 10px;font-size:13px}
 
-/* ---------- REVISION / TABLE ---------- */
 .rev-subject{margin-bottom:14px}
 .rev-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;
   border-bottom:1px solid var(--border);flex-wrap:wrap}
@@ -374,11 +358,9 @@ select.input{cursor:pointer}
 .table tbody tr:hover{background:var(--glass-2)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
 
-/* ---------- CHARTS ---------- */
 .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
 .chart-box{position:relative;height:255px;width:100%}
 
-/* ---------- ACHIEVEMENTS ---------- */
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .ach{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;
   text-align:center;transition:border-color .2s;opacity:.55}
@@ -388,7 +370,6 @@ select.input{cursor:pointer}
 .ach-name{font-size:13.5px;font-weight:700;margin-bottom:4px}
 .ach-desc{font-size:11.5px;color:var(--text-faint);line-height:1.4}
 
-/* ---------- SETTINGS ---------- */
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;
   border-bottom:1px solid var(--border);flex-wrap:wrap}
 .setting-row:last-child{border-bottom:none}
@@ -396,7 +377,6 @@ select.input{cursor:pointer}
 .setting-row p{font-size:12px;color:var(--text-faint);margin-top:2px;max-width:520px}
 .setting-row .input{width:auto;min-width:160px}
 
-/* ---------- TOAST ---------- */
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);
   background:var(--panel);border:1px solid var(--border-2);color:var(--text);padding:12px 22px;border-radius:13px;
   font-size:13.5px;font-weight:600;box-shadow:var(--shadow);
@@ -404,7 +384,6 @@ select.input{cursor:pointer}
   max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-/* ---------- RESPONSIVE ---------- */
 @media(max-width:1000px){.grid-2{grid-template-columns:1fr}}
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%)}
@@ -438,7 +417,6 @@ select.input{cursor:pointer}
 </head>
 <body class="logged-out">
 
-<!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-logo">🎓</div>
@@ -458,7 +436,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- NEW USER MODAL -->
 <div class="modal-backdrop" id="newUserModal">
   <div class="modal">
     <h3>Create New Profile</h3>
@@ -472,7 +449,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- PAYWALL MODAL -->
 <div class="modal-backdrop" id="paywallModal">
   <div class="modal" style="text-align:center;">
     <div class="login-logo" style="margin: 0 auto 16px;">🚀</div>
@@ -480,11 +456,11 @@ select.input{cursor:pointer}
     <p>Get full access to tracking, analytics, and revision tools.</p>
     <div style="font-size: 24px; font-weight: 800; margin: 20px 0;">₹11 <span style="font-size: 14px; color: var(--text-dim); font-weight: 500;">/ month</span></div>
     <button class="btn primary" id="subscribeBtn" style="width: 100%; margin-bottom: 10px;">Subscribe & Auto-pay</button>
+    <button class="btn" id="paywallSkipBtn" style="width: 100%; margin-bottom: 10px;">Continue in Local Mode</button>
     <div id="paywallError" style="color: var(--red); font-size: 12px; margin-top: 10px; font-weight:600; min-height:16px;"></div>
   </div>
 </div>
 
-<!-- ACHIEVEMENT MODAL -->
 <div class="modal-backdrop" id="achModal">
   <div class="ach-celebration">
     <div class="ach-glow"></div>
@@ -496,7 +472,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- SUBJECT SHEET (mobile) -->
 <div class="sheet-backdrop" id="subjectSheet">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -510,7 +485,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <div class="user-avatar" id="userAvatar">?</div>
@@ -531,7 +505,6 @@ select.input{cursor:pointer}
 </aside>
 <div class="scrim" id="scrim"></div>
 
-<!-- MAIN -->
 <main class="main">
   <header class="topbar">
     <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
@@ -541,7 +514,6 @@ select.input{cursor:pointer}
   <div class="view" id="view"></div>
 </main>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottomNav">
   <button class="bn-item" data-page="dashboard"><span class="bn-ico">🏠</span><span>Home</span></button>
   <button class="bn-item" data-page="subjects"><span class="bn-ico">📚</span><span>Subjects</span></button>
@@ -557,7 +529,7 @@ select.input{cursor:pointer}
 'use strict';
 
 /* ============================================================
-   FIREBASE INIT
+   FIREBASE INIT — each step isolated so one failure doesn't kill all
 ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyB8UW8JfbHH_V6oSeg5yucNk-3cba0MomE",
@@ -573,10 +545,10 @@ let firebaseReady = false;
 try {
   if (typeof firebase !== 'undefined' && firebase.initializeApp) {
     firebase.initializeApp(firebaseConfig);
-    db = firebase.firestore();
-    auth = firebase.auth();
-    functions = firebase.functions();
-    firebaseReady = true;
+    try { db = firebase.firestore(); } catch(e){ console.warn('Firestore init failed:', e); }
+    try { auth = firebase.auth(); } catch(e){ console.warn('Auth init failed:', e); }
+    try { functions = firebase.functions(); } catch(e){ console.warn('Functions init failed:', e); }
+    firebaseReady = !!(db || auth || functions);
   }
 } catch (e) {
   console.warn('Firebase init failed:', e);
@@ -711,6 +683,13 @@ function nameToColor(name){ let h=0; for(let i=0;i<name.length;i++) h = name.cha
 function initials(name){ const p=String(name).trim().split(/\s+/); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return (name||'?').substring(0,2).toUpperCase(); }
 function setText(id, val){ const el = $(id); if(el) el.textContent = val; }
 
+function withTimeout(promise, ms, label){
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error((label||'Operation') + ' timed out')), ms))
+  ]);
+}
+
 function formatFirebaseError(e){
   if(!e) return 'Unknown error';
   const code = e.code || '';
@@ -723,6 +702,8 @@ function formatFirebaseError(e){
     return 'Cannot reach Firestore. Check your connection or Firestore setup.';
   if (code === 'failed-precondition')
     return 'Firestore is not ready. Create the database in Firebase Console.';
+  if (msg.includes('timed out'))
+    return 'Firestore did not respond in time. Check your connection.';
   return (e.code ? '['+e.code+'] ' : '') + (e.message || 'Connection error');
 }
 
@@ -777,21 +758,20 @@ async function queueFirestoreSave(){
   firestoreSaveTimer = setTimeout(async ()=>{
     setSyncStatus('saving');
     try{
-      await db.collection('users').doc(currentUser.id).update({
+      await withTimeout(db.collection('users').doc(currentUser.id).update({
         state: state,
         lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      }), 8000, 'Save');
       setSyncStatus('saved');
     }catch(e){
-      // Doc may not exist yet (profile created offline) — try a set fallback
-      if (e && e.code === 'not-found') {
+      if (e && (e.code === 'not-found' || (e.message || '').toLowerCase().includes('not-found'))) {
         try {
-          await db.collection('users').doc(currentUser.id).set({
+          await withTimeout(db.collection('users').doc(currentUser.id).set({
             name: currentUser.name || currentUser.id,
             state: state,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-          });
+          }), 8000, 'Save');
           setSyncStatus('saved');
           return;
         } catch(e2){
@@ -834,7 +814,7 @@ function startRealtimeSync(){
 
       const remoteMod = (data.state.lastModified) || 0;
       const localMod  = (state.lastModified) || 0;
-      if(remoteMod <= localMod) return;   // own write echoing back, or stale
+      if(remoteMod <= localMod) return;
 
       isApplyingRemote = true;
       try {
@@ -1030,7 +1010,6 @@ function updateUserBadge(){
   if(nm) nm.textContent = currentUser.name;
 }
 
-/* --- Achievement celebration modal --- */
 function showAchievementModal(a){
   achievementQueue.push(a);
   if(!achievementShowing) processAchievementQueue();
@@ -1110,7 +1089,7 @@ async function fetchUsers(){
 
   if (!offlineMode && firebaseReady && db) {
     try {
-      const snap = await db.collection('users').get();
+      const snap = await withTimeout(db.collection('users').get(), 4000, 'Fetch');
       result.users = snap.docs.map(d => ({ id: d.id, name: (d.data().name) || d.id }));
       result.users.sort((a,b) => (a.name||'').localeCompare(b.name||''));
       try{ localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(result.users)); }catch(e){}
@@ -1137,6 +1116,7 @@ async function fetchUsers(){
 function renderUserGrid(users, firebaseError){
   const grid = $('userGrid');
   const msg = $('loginMsg');
+  if(!grid) return;
 
   if (firebaseError) {
     msg.style.display = 'block';
@@ -1181,6 +1161,7 @@ function renderUserGrid(users, firebaseError){
 function renderLoginError(err){
   const grid = $('userGrid');
   const msg = $('loginMsg');
+  if(!grid || !msg) return;
   grid.innerHTML = '';
   msg.style.display = 'block';
   msg.className = 'login-msg error';
@@ -1192,7 +1173,7 @@ function renderLoginError(err){
   console.error(err);
 }
 
-/* --- SILENT SESSION RESTORE --- */
+/* --- SILENT SESSION RESTORE — never blocks on network --- */
 async function silentRestore(){
   let savedId = null;
   try { savedId = localStorage.getItem(LAST_USER_KEY); } catch(e){}
@@ -1215,16 +1196,19 @@ async function silentRestore(){
     state = Object.assign(defaultState(), parsed);
     goalDate = todayStr();
 
+    // Show the app immediately from local state
+    finishLogin();
+
+    // Background re-auth (fire-and-forget) — never blocks the UI
     if(!offlineMode && firebaseReady && auth){
-      try {
-        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-        if(!auth.currentUser){
-          await auth.signInAnonymously();
-        }
-      } catch(e){ console.warn('Silent re-auth failed:', e); }
+      (async () => {
+        try {
+          await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+          if(!auth.currentUser) await withTimeout(auth.signInAnonymously(), 8000, 'Auth');
+        } catch(e){ console.warn('Background re-auth failed:', e); }
+      })();
     }
 
-    finishLogin();
     return true;
   } catch(e){
     console.warn('Silent restore failed:', e);
@@ -1232,94 +1216,112 @@ async function silentRestore(){
   }
 }
 
+/* --- LOGIN — local-first, cloud-enhancing, never fails if local exists --- */
 async function loginUser(userId) {
   const grid = $('userGrid');
   if(grid) grid.querySelectorAll('.user-card').forEach(c=>{
     if(c.dataset.userId === userId) c.classList.add('loading');
   });
 
+  // 1. Local state (fast, always tried)
+  let localState = null;
   try {
-    let firestoreState = null, firestoreName = null;
+    const raw = localStorage.getItem(getStorageKey(userId));
+    if (raw) localState = JSON.parse(raw);
+  } catch(e){ console.warn('Local read failed:', e); }
 
-    // 1. Auth + read Firestore once
-    if (!offlineMode && firebaseReady && auth) {
-      const userCred = await auth.signInAnonymously();
-      const authUid = userCred.user.uid;
-      if (db) {
-        const doc = await db.collection('users').doc(userId).get();
+  // 2. Cloud state (each step isolated — one failure doesn't kill the flow)
+  let firestoreState = null, firestoreName = null;
+  let cloudError = null;
+
+  if (!offlineMode && firebaseReady) {
+    if (auth) {
+      try {
+        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        if(!auth.currentUser) await withTimeout(auth.signInAnonymously(), 8000, 'Auth');
+      } catch(e) {
+        console.warn('Auth failed (continuing locally):', e);
+        cloudError = e;
+      }
+    }
+    if (db) {
+      try {
+        const doc = await withTimeout(db.collection('users').doc(userId).get(), 5000, 'Read');
         if (doc.exists) {
           const d = doc.data();
           firestoreName = d.name || userId;
           firestoreState = d.state || null;
-          if (!d.authUid) {
-            await db.collection('users').doc(userId).update({ authUid });
-          } else if (d.authUid !== authUid) {
-            throw new Error("Profile locked to another device/browser.");
+          if (auth && auth.currentUser && !d.authUid) {
+            db.collection('users').doc(userId).update({ authUid: auth.currentUser.uid }).catch(()=>{});
           }
         }
+      } catch(e) {
+        console.warn('Firestore read failed (continuing locally):', e);
+        if (!cloudError) cloudError = e;
       }
     }
-
-    // 2. Read local
-    let localState = null;
-    try {
-      const raw = localStorage.getItem(getStorageKey(userId));
-      if (raw) localState = JSON.parse(raw);
-    } catch(e){}
-
-    if (!firestoreState && !localState) throw new Error("Could not load profile data.");
-
-    // 3. Newer-wins merge
-    const fireMod  = (firestoreState && firestoreState.lastModified) || 0;
-    const localMod = (localState && localState.lastModified) || 0;
-
-    let finalState, name = firestoreName;
-    if (localMod > fireMod) {
-      finalState = localState;
-      if (db && firestoreState) {
-        try {
-          await db.collection('users').doc(userId).update({
-            state: localState,
-            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-          });
-        } catch(e){ console.warn('Push-to-cloud failed:', e); }
-      }
-    } else {
-      finalState = firestoreState || localState;
-    }
-
-    if (!name) {
-      try {
-        const uc = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
-        const u = uc.find(x => x.id === userId);
-        if (u) name = u.name;
-      } catch(e){}
-      name = name || userId;
-    }
-
-    currentUser = { id: userId, name };
-    state = Object.assign(defaultState(), finalState || {});
-    try { localStorage.setItem(LAST_USER_KEY, userId); } catch(e){}
-
-    await verifySubscription(currentUser.id);
-  } catch (error) {
-    console.error(error);
-    showToast(error.message);
-    if(grid) grid.querySelectorAll('.user-card').forEach(c=>c.classList.remove('loading'));
-    if(auth) auth.signOut();
   }
+
+  // 3. Need at least one source
+  if (!firestoreState && !localState) {
+    showToast('Could not load this profile. Please retry or create a new one.');
+    if(grid) grid.querySelectorAll('.user-card').forEach(c=>c.classList.remove('loading'));
+    return;
+  }
+
+  // 4. Newer wins
+  const fireMod  = (firestoreState && firestoreState.lastModified) || 0;
+  const localMod = (localState && localState.lastModified) || 0;
+
+  let finalState, name = firestoreName;
+  if (localMod > fireMod) {
+    finalState = localState;
+    if (db && firestoreState) {
+      db.collection('users').doc(userId).update({
+        state: localState,
+        lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(e=>console.warn('Push failed:', e));
+    }
+  } else {
+    finalState = firestoreState || localState;
+  }
+
+  if (!name) {
+    try {
+      const uc = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
+      const u = uc.find(x => x.id === userId);
+      if (u) name = u.name;
+    } catch(e){}
+    name = name || userId;
+  }
+
+  currentUser = { id: userId, name };
+  state = Object.assign(defaultState(), finalState || {});
+  try { localStorage.setItem(LAST_USER_KEY, userId); } catch(e){}
+
+  if (cloudError && !offlineMode) {
+    showToast('📴 Logged in from local cache (cloud unavailable)');
+  }
+
+  await verifySubscription(currentUser.id);
 }
 
+/* --- SUBSCRIPTION CHECK — skip if cloud not reachable, never hang --- */
 async function verifySubscription(userId) {
   document.body.classList.add('logged-out');
   if (offlineMode || !firebaseReady || !functions) {
     finishLogin();
     return;
   }
+  // If auth never succeeded, skip the check
+  if (!auth || !auth.currentUser) {
+    finishLogin();
+    return;
+  }
   showToast("Verifying subscription...");
   try {
     const checkSub = functions.httpsCallable('checkSubscription');
-    const result = await checkSub({ userId: userId });
+    const result = await withTimeout(checkSub({ userId: userId }), 5000, 'Subscription');
     if (result.data.active) {
       finishLogin();
     } else {
@@ -1329,7 +1331,7 @@ async function verifySubscription(userId) {
     }
   } catch (error) {
     console.error("Subscription check error:", error);
-    showToast("Error verifying subscription. Entering local mode.");
+    showToast("Subscription check unavailable. Entering app.");
     finishLogin();
   }
 }
@@ -1348,6 +1350,7 @@ function finishLogin() {
 function setupRazorpay(pendingSub) {
   const btn = $('subscribeBtn');
   const err = $('paywallError');
+  if(!btn) return;
 
   btn.onclick = async () => {
     btn.disabled = true;
@@ -1357,7 +1360,7 @@ function setupRazorpay(pendingSub) {
       let subId = pendingSub?.id;
       if (!subId) {
         const createSub = functions.httpsCallable('createSubscription');
-        const res = await createSub({ userId: currentUser.id });
+        const res = await withTimeout(createSub({ userId: currentUser.id }), 8000, 'Subscription');
         subId = res.data.subscriptionId;
       }
       const options = {
@@ -1422,15 +1425,15 @@ async function createNewUser(name){
   if (!offlineMode && firebaseReady && db) {
     try {
       const ref = db.collection('users').doc(id);
-      const doc = await ref.get();
+      const doc = await withTimeout(ref.get(), 4000, 'Lookup');
       if (doc.exists) {
         syncStatus = 'existing';
       } else {
-        await ref.set({
+        await withTimeout(ref.set({
           name: trimmed,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           state: localState
-        });
+        }), 6000, 'Create');
         syncStatus = 'synced';
       }
     } catch(e) {
@@ -1519,10 +1522,11 @@ async function handleCreateNewUser(){
 async function initLogin(){
   document.body.classList.add('logged-out');
 
-  // ---- SILENT SESSION RESTORE ----
-  if(await silentRestore()) return;
+  // Silent restore first — never hangs
+  try {
+    if(await silentRestore()) return;
+  } catch(e){ console.warn('silentRestore threw, falling back:', e); }
 
-  // ---- Login screen ----
   const grid = $('userGrid');
   if(grid) grid.innerHTML = '<div class="login-skeleton"></div><div class="login-skeleton"></div>';
   const msg = $('loginMsg');
@@ -2159,11 +2163,11 @@ view.addEventListener('click', e=>{
   if(action === 'switch-user'){ logout(); return; }
   if(action === 'toggle-offline'){ setOfflineMode(!offlineMode); render(); return; }
   if(action === 'test-sync'){
-    if(!firebaseReady){ showToast('❌ Firebase SDK not available'); return; }
+    if(!firebaseReady || !db){ showToast('❌ Firebase not available'); return; }
     if(offlineMode){ showToast('📴 Local mode — enable cloud first'); return; }
     setSyncStatus('saving');
-    db.collection('users').doc(currentUser.id).get()
-      .then(()=>{ setSyncStatus('saved'); showToast('✅ Firestore reachable and rules allow access'); })
+    withTimeout(db.collection('users').doc(currentUser.id).get(), 5000, 'Test')
+      .then(()=>{ setSyncStatus('saved'); showToast('✅ Firestore reachable'); })
       .catch(err=>{ setSyncStatus('error'); showToast('❌ ' + formatFirebaseError(err).slice(0, 140)); });
     return;
   }
@@ -2216,21 +2220,21 @@ function toggleTheme(){
 $('hamburger').addEventListener('click', ()=>document.body.classList.toggle('sidebar-open'));
 $('scrim').addEventListener('click', ()=>document.body.classList.remove('sidebar-open'));
 $('themeBtn').addEventListener('click', toggleTheme);
-
-/* The three listeners below used to live inside initLogin._wired.
-   If silentRestore() succeeded, that block was skipped and the
-   Continue button never got a handler — which is why it stuck.
-   Moving them here guarantees they're always attached. */
 $('logoutBtn').addEventListener('click', logout);
 $('achModalContinue').addEventListener('click', closeAchievementModal);
 $('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
+
+// Paywall skip — escape hatch if Cloud Function is unreachable
+$('paywallSkipBtn').addEventListener('click', ()=>{
+  $('paywallModal').classList.remove('show');
+  finishLogin();
+});
 
 $('nav').addEventListener('click', e=>{
   const btn = e.target.closest('.nav-item');
   if(btn && currentUser) navigate(btn.dataset.page);
 });
 
-// Bottom nav
 $('bottomNav').addEventListener('click', e=>{
   const btn = e.target.closest('.bn-item');
   if(!btn) return;
@@ -2244,7 +2248,6 @@ $('bottomNav').addEventListener('click', e=>{
   }
 });
 
-// Subject sheet
 $('subjectSheet').addEventListener('click', e=>{
   if(e.target.id === 'subjectSheet'){ $('subjectSheet').classList.remove('show'); return; }
   const btn = e.target.closest('[data-subject]');
@@ -2260,4 +2263,4 @@ initLogin();
 })();
 </script>
 </body>
-      </html>
+  </html>
