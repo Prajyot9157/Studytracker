@@ -743,6 +743,8 @@ const ui = { search:{}, filter:{} };
 const charts = {};
 let saveTimer = null;
 let firestoreSaveTimer = null;
+let unsubscribeSnapshot = null;
+let isApplyingRemote = false;
 let achievementQueue = [];
 let achievementShowing = false;
 
@@ -769,7 +771,7 @@ function setSyncStatus(status){
     : 'All changes are backed up.';
 }
 
-function queueFirestoreSave(){
+async function queueFirestoreSave(){
   if(!currentUser || offlineMode || !firebaseReady || !db) return;
   clearTimeout(firestoreSaveTimer);
   firestoreSaveTimer = setTimeout(async ()=>{
@@ -781,6 +783,21 @@ function queueFirestoreSave(){
       });
       setSyncStatus('saved');
     }catch(e){
+      // Doc may not exist yet (profile created offline) — try a set fallback
+      if (e && e.code === 'not-found') {
+        try {
+          await db.collection('users').doc(currentUser.id).set({
+            name: currentUser.name || currentUser.id,
+            state: state,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          setSyncStatus('saved');
+          return;
+        } catch(e2){
+          console.warn('Set fallback failed:', e2);
+        }
+      }
       console.warn('Firestore save failed:', e);
       setSyncStatus('error');
     }
@@ -792,17 +809,60 @@ function save(){
   state.lastModified = Date.now();
   try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }
   catch(e){ console.warn('Local save failed', e); }
-  queueFirestoreSave();
+  if(!isApplyingRemote) queueFirestoreSave();
 }
 function saveDebounced(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
 
-// Flush on tab close / background
 function flushPending(){
   if(!currentUser) return;
   try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }catch(e){}
 }
 window.addEventListener('beforeunload', flushPending);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') flushPending(); });
+
+/* ============================================================
+   REAL-TIME SYNC
+============================================================ */
+function startRealtimeSync(){
+  stopRealtimeSync();
+  if(!currentUser || offlineMode || !firebaseReady || !db) return;
+  try {
+    unsubscribeSnapshot = db.collection('users').doc(currentUser.id).onSnapshot(doc => {
+      if(!doc.exists) return;
+      const data = doc.data();
+      if(!data || !data.state) return;
+
+      const remoteMod = (data.state.lastModified) || 0;
+      const localMod  = (state.lastModified) || 0;
+      if(remoteMod <= localMod) return;   // own write echoing back, or stale
+
+      isApplyingRemote = true;
+      try {
+        state = Object.assign(defaultState(), data.state);
+        try { localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); } catch(e){}
+        applyTheme();
+        updateUserBadge();
+        render();
+        showToast('🔄 Synced from another device');
+      } finally {
+        isApplyingRemote = false;
+        if ((state.lastModified || 0) > remoteMod) queueFirestoreSave();
+      }
+    }, err => {
+      console.warn('Realtime sync error:', err);
+      setSyncStatus('error');
+    });
+  } catch(e){
+    console.warn('Failed to start realtime sync:', e);
+  }
+}
+
+function stopRealtimeSync(){
+  if(unsubscribeSnapshot){
+    try { unsubscribeSnapshot(); } catch(e){}
+    unsubscribeSnapshot = null;
+  }
+}
 
 /* ============================================================
    STATE HELPERS
@@ -1035,7 +1095,11 @@ function setOfflineMode(enabled){
     else localStorage.removeItem(OFFLINE_MODE_KEY);
   }catch(e){}
   showToast(offlineMode ? '📴 Local mode enabled' : '☁️ Cloud sync enabled');
-  if(currentUser) setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
+  if(currentUser){
+    setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
+    if(offlineMode) stopRealtimeSync();
+    else startRealtimeSync();
+  }
 }
 
 /* ============================================================
@@ -1128,21 +1192,19 @@ function renderLoginError(err){
   console.error(err);
 }
 
-/* --- SILENT SESSION RESTORE (the fix) --- */
+/* --- SILENT SESSION RESTORE --- */
 async function silentRestore(){
   let savedId = null;
   try { savedId = localStorage.getItem(LAST_USER_KEY); } catch(e){}
   if(!savedId) return false;
 
   try {
-    // Load cached profile metadata
     let profile = null;
     try {
       const usersCache = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
       profile = usersCache.find(u => u.id === savedId);
     } catch(e){}
 
-    // Load state
     const raw = localStorage.getItem(getStorageKey(savedId));
     if(!raw) return false;
 
@@ -1153,7 +1215,6 @@ async function silentRestore(){
     state = Object.assign(defaultState(), parsed);
     goalDate = todayStr();
 
-    // Best-effort re-auth (frontend only — no extra backend call)
     if(!offlineMode && firebaseReady && auth){
       try {
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
@@ -1177,44 +1238,68 @@ async function loginUser(userId) {
     if(c.dataset.userId === userId) c.classList.add('loading');
   });
 
-  let data = null, name = null;
-
   try {
+    let firestoreState = null, firestoreName = null;
+
+    // 1. Auth + read Firestore once
     if (!offlineMode && firebaseReady && auth) {
       const userCred = await auth.signInAnonymously();
       const authUid = userCred.user.uid;
       if (db) {
         const doc = await db.collection('users').doc(userId).get();
         if (doc.exists) {
-          data = doc.data();
-          name = data.name || userId;
-          if (!data.authUid) {
-            await db.collection('users').doc(userId).update({ authUid: authUid });
-          } else if (data.authUid !== authUid) {
+          const d = doc.data();
+          firestoreName = d.name || userId;
+          firestoreState = d.state || null;
+          if (!d.authUid) {
+            await db.collection('users').doc(userId).update({ authUid });
+          } else if (d.authUid !== authUid) {
             throw new Error("Profile locked to another device/browser.");
           }
         }
       }
     }
 
-    if (!data) {
+    // 2. Read local
+    let localState = null;
+    try {
       const raw = localStorage.getItem(getStorageKey(userId));
-      if (raw) {
-        data = { state: JSON.parse(raw) };
+      if (raw) localState = JSON.parse(raw);
+    } catch(e){}
+
+    if (!firestoreState && !localState) throw new Error("Could not load profile data.");
+
+    // 3. Newer-wins merge
+    const fireMod  = (firestoreState && firestoreState.lastModified) || 0;
+    const localMod = (localState && localState.lastModified) || 0;
+
+    let finalState, name = firestoreName;
+    if (localMod > fireMod) {
+      finalState = localState;
+      if (db && firestoreState) {
         try {
-          const uc = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
-          const u = uc.find(x => x.id === userId);
-          if (u) name = u.name;
-        } catch(e){}
-        name = name || userId;
+          await db.collection('users').doc(userId).update({
+            state: localState,
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } catch(e){ console.warn('Push-to-cloud failed:', e); }
       }
+    } else {
+      finalState = firestoreState || localState;
     }
 
-    if (!data) throw new Error("Could not load profile data.");
+    if (!name) {
+      try {
+        const uc = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
+        const u = uc.find(x => x.id === userId);
+        if (u) name = u.name;
+      } catch(e){}
+      name = name || userId;
+    }
 
-    currentUser = { id: userId, name: name || userId };
-    state = Object.assign(defaultState(), data.state || {});
-    try{ localStorage.setItem(LAST_USER_KEY, userId); }catch(e){}
+    currentUser = { id: userId, name };
+    state = Object.assign(defaultState(), finalState || {});
+    try { localStorage.setItem(LAST_USER_KEY, userId); } catch(e){}
 
     await verifySubscription(currentUser.id);
   } catch (error) {
@@ -1257,6 +1342,7 @@ function finishLogin() {
   updateUserBadge();
   setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
   render();
+  startRealtimeSync();
 }
 
 function setupRazorpay(pendingSub) {
@@ -1362,6 +1448,8 @@ async function createNewUser(name){
 function logout(){
   if(!confirm('Switch to another profile? Your current progress is saved.')) return;
 
+  stopRealtimeSync();
+
   if(currentUser){
     try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }catch(e){}
     if(!offlineMode && firebaseReady && db){
@@ -1372,7 +1460,6 @@ function logout(){
     }
   }
 
-  // Clear the session marker — this is the only place that should force the login screen
   try{ localStorage.removeItem(LAST_USER_KEY); }catch(e){}
 
   currentUser = null;
@@ -1432,10 +1519,10 @@ async function handleCreateNewUser(){
 async function initLogin(){
   document.body.classList.add('logged-out');
 
-  // ---- SILENT SESSION RESTORE (runs before any login UI) ----
+  // ---- SILENT SESSION RESTORE ----
   if(await silentRestore()) return;
 
-  // ---- Otherwise show the login screen ----
+  // ---- Login screen ----
   const grid = $('userGrid');
   if(grid) grid.innerHTML = '<div class="login-skeleton"></div><div class="login-skeleton"></div>';
   const msg = $('loginMsg');
@@ -1455,9 +1542,6 @@ async function initLogin(){
       const card = e.target.closest('.user-card');
       if(card && card.dataset.userId && !card.classList.contains('loading')) loginUser(card.dataset.userId);
     });
-    $('logoutBtn').addEventListener('click', logout);
-    $('achModalContinue').addEventListener('click', closeAchievementModal);
-    $('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
   }
 
   try{
@@ -1560,7 +1644,7 @@ function dashboardHTML(stats, study, streaks){
   inProg.slice(0,3).forEach(x=> focus.push({ icon:x.s.icon, text:'Continue “'+x.c+'” ('+x.s.name+')' }));
   if(!focus.length) focus.push({ icon:'✨', text:'Nothing pending. Add goals or start a new chapter!' });
 
-  const primary = 
+  const primary =
     statCard('⏳','Days to Target', daysTarget, '15 Jan 2027') +
     statCard('📊','Overall Progress', stats.progressPct.toFixed(0)+'%', stats.doneChapters+' of '+stats.total+' chapters') +
     statCard('⏱️','Today', study.today.toFixed(1)+'h', 'studied so far') +
@@ -2132,6 +2216,15 @@ function toggleTheme(){
 $('hamburger').addEventListener('click', ()=>document.body.classList.toggle('sidebar-open'));
 $('scrim').addEventListener('click', ()=>document.body.classList.remove('sidebar-open'));
 $('themeBtn').addEventListener('click', toggleTheme);
+
+/* The three listeners below used to live inside initLogin._wired.
+   If silentRestore() succeeded, that block was skipped and the
+   Continue button never got a handler — which is why it stuck.
+   Moving them here guarantees they're always attached. */
+$('logoutBtn').addEventListener('click', logout);
+$('achModalContinue').addEventListener('click', closeAchievementModal);
+$('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
+
 $('nav').addEventListener('click', e=>{
   const btn = e.target.closest('.nav-item');
   if(btn && currentUser) navigate(btn.dataset.page);
@@ -2167,4 +2260,4 @@ initLogin();
 })();
 </script>
 </body>
-  </html>
+      </html>
