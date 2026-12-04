@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -68,7 +69,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 .login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .login-card{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 3s ease-in-out infinite}
+.login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.94}}
 .login-title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px}
 .login-sub{font-size:13px;color:var(--text-dim);margin-bottom:22px}
@@ -79,7 +80,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 .user-card:hover{transform:translateY(-3px);border-color:var(--border-2);background:var(--glass)}
 .user-card:active{transform:scale(.97)}
 .user-card.loading{pointer-events:none;opacity:.6}
-.user-avatar-big{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,0.3);transition:transform .25s;position:relative}
+.user-avatar-big{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,0.3);transition:transform .25s;position:relative}
 .user-card:hover .user-avatar-big{transform:scale(1.06)}
 .user-card-name{font-size:13.5px;font-weight:700;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user-card-meta{font-size:10.5px;color:var(--text-faint);font-weight:500}
@@ -109,7 +110,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 @keyframes achPop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
 .ach-glow{position:absolute;inset:-40%;pointer-events:none;background:radial-gradient(circle at 50% 40%, rgba(167,139,250,0.30), rgba(96,165,250,0.14) 40%, transparent 65%);animation:achGlow 2.4s ease-in-out infinite}
 @keyframes achGlow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
-.ach-icon-big{font-size:76px;line-height:1;margin-bottom:16px;position:relative;filter:drop-shadow(0 8px 24px rgba(167,139,250,0.45));animation:achBounce .7s cubic-bezier(.2,.9,.3,1.4)}
+.ach-icon-big{font-size:64px;line-height:1;margin-bottom:16px;position:relative;filter:drop-shadow(0 8px 24px rgba(167,139,250,0.45));animation:achBounce .7s cubic-bezier(.2,.9,.3,1.4);color:var(--primary)}
 @keyframes achBounce{0%{transform:scale(0) rotate(-45deg);opacity:0}60%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1) rotate(0);opacity:1}}
 .ach-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);background:rgba(45,212,191,0.14);border:1px solid rgba(45,212,191,0.3);padding:5px 12px;border-radius:20px;margin-bottom:12px;position:relative}
 .ach-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;position:relative}
@@ -117,7 +118,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 
 .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:55;background:var(--topbar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:6px 8px calc(6px + var(--safe-b));justify-content:space-around;align-items:center}
 .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:12px;flex:1;color:var(--text-faint);font-size:10.5px;font-weight:600;transition:color .18s,background .18s;min-width:0}
-.bn-item .bn-ico{font-size:20px;line-height:1}
+.bn-item .bn-ico{font-size:18px;line-height:1}
 .bn-item.active{color:var(--primary);background:rgba(167,139,250,0.10)}
 .bn-item:active{transform:scale(.94)}
 
@@ -130,11 +131,11 @@ body:not(.logged-out) .login-screen{display:none !important}
 .sheet-subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet-subjects button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;background:var(--glass-2);border:1px solid var(--border);border-radius:14px;font-size:13.5px;font-weight:700;transition:transform .15s,border-color .15s;color:var(--text)}
 .sheet-subjects button:hover{border-color:var(--border-2);transform:translateY(-2px)}
-.sheet-subjects button span{font-size:28px}
+.sheet-subjects button i{font-size:22px;color:var(--primary)}
 
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 14px;z-index:70;overflow-y:auto;transition:transform .28s ease;will-change:transform}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 6px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.user-avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,0.28);position:relative}
+.user-avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,0.28);position:relative}
 .user-avatar::after{content:"";position:absolute;bottom:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid var(--bg);box-shadow:0 0 6px var(--green)}
 .brand-info{flex:1;min-width:0}
 .brand-title{font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -145,7 +146,7 @@ body:not(.logged-out) .login-screen{display:none !important}
 .nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s}
 .nav-item:hover{background:var(--glass-2);color:var(--text)}
 .nav-item.active{background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1px rgba(167,139,250,0.30)}
-.nav-ico{width:20px;text-align:center;font-size:15px;flex-shrink:0}
+.nav-ico{width:20px;text-align:center;font-size:14px;flex-shrink:0}
 .sidebar-foot{padding-top:12px;margin-top:10px;border-top:1px solid var(--border)}
 .sync-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:12px;transition:background .2s}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);transition:background .3s,box-shadow .3s;flex-shrink:0}
@@ -162,10 +163,10 @@ body:not(.logged-out) .login-screen{display:none !important}
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 26px;background:var(--topbar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .topbar-title{font-size:17px;font-weight:800;letter-spacing:-.3px}
 .topbar-actions{margin-left:auto;display:flex;gap:9px}
-.hamburger{display:none;width:38px;height:38px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);font-size:17px;place-items:center}
-.icon-btn{width:38px;height:38px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);display:grid;place-items:center;font-size:16px;transition:background .18s,transform .18s}
+.hamburger{display:none;width:38px;height:38px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);font-size:16px;place-items:center}
+.icon-btn{width:38px;height:38px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);display:grid;place-items:center;font-size:15px;transition:background .18s,transform .18s}
 .icon-btn:hover{background:var(--glass);transform:translateY(-1px)}
-.icon-btn.sm{width:30px;height:30px;font-size:13px;border-radius:8px}
+.icon-btn.sm{width:30px;height:30px;font-size:12px;border-radius:8px}
 .icon-btn.danger:hover{background:rgba(248,113,113,0.14);color:var(--red)}
 .view{padding:24px 28px 90px;width:100%;max-width:1420px;margin:0 auto}
 .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
@@ -173,7 +174,7 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .page-title{font-size:24px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
-.page-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.page-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px}
 .page-sub{font-size:13px;color:var(--text-dim);margin-top:4px}
 .card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -192,19 +193,11 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 textarea.input{resize:vertical;min-height:70px;line-height:1.55}
 select.input{cursor:pointer}
 
-.plan-card{background:linear-gradient(135deg,rgba(167,139,250,0.10),rgba(45,212,191,0.06));border:1px solid rgba(167,139,250,0.28);padding:20px 20px 18px;margin-bottom:18px;border-radius:var(--radius);position:relative;overflow:hidden}
-.plan-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--primary),var(--accent))}
-.plan-card.plan-done{border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.10);font-weight:600}
-.plan-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--primary);margin-bottom:6px}
-.plan-subject{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
-.plan-reason{font-size:12.5px;color:var(--text-dim);margin-bottom:14px;font-weight:500}
-.plan-start{padding:10px 18px;font-size:13px}
-
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-bottom:18px}
 .stat-card{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:15px 15px 13px;overflow:hidden;transition:transform .18s,border-color .18s}
 .stat-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:.85}
 .stat-card:hover{transform:translateY(-3px);border-color:var(--border-2)}
-.stat-icon{font-size:20px;margin-bottom:7px}
+.stat-icon{font-size:18px;margin-bottom:7px;color:var(--primary)}
 .stat-value{font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.15;word-break:break-word}
 .stat-label{font-size:12px;color:var(--text-dim);margin-top:3px;font-weight:500}
 .stat-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
@@ -213,17 +206,12 @@ select.input{cursor:pointer}
 .stats-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text-dim);padding:10px 14px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);display:inline-flex;align-items:center;gap:8px;list-style:none;transition:background .18s}
 .stats-details summary::-webkit-details-marker{display:none}
 .stats-details summary:hover{background:var(--glass);color:var(--text)}
-.stats-details summary::after{content:"▼";font-size:10px;margin-left:4px;transition:transform .2s}
+.stats-details summary::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;font-size:10px;margin-left:4px;transition:transform .2s}
 .stats-details[open] summary::after{transform:rotate(180deg)}
 .stats-details[open] summary{margin-bottom:14px}
 
 .progress-track{height:9px;background:var(--glass-2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--primary-2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
-
-.focus-list{display:flex;flex-direction:column;gap:8px}
-.focus-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);font-size:13px}
-.quote-card{margin-top:16px;padding:18px 22px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(167,139,250,0.10),rgba(96,165,250,0.08));border:1px solid rgba(167,139,250,0.20);font-size:14.5px;font-style:italic;color:var(--text);line-height:1.6}
-.quote-card::before{content:"“";font-size:34px;line-height:0;vertical-align:-14px;margin-right:4px;color:var(--primary);font-style:normal}
 
 .subject-summary{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:16px}
 .subject-summary .progress-wrap{flex:1;min-width:200px}
@@ -251,6 +239,8 @@ select.input{cursor:pointer}
 .notes-btn:hover{color:var(--text)}
 .ch-notes{margin-top:10px}
 .ch-notes textarea{min-height:70px;font-size:13px}
+.open-hub-btn{font-size:11.5px;padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));border:1px solid rgba(167,139,250,0.35);color:var(--primary);font-weight:700}
+.open-hub-btn:hover{background:linear-gradient(135deg,rgba(167,139,250,0.30),rgba(96,165,250,0.20))}
 
 .goal-form{display:flex;gap:10px;flex-wrap:wrap}
 .goal-form .grow{flex:1;min-width:200px}
@@ -266,13 +256,6 @@ select.input{cursor:pointer}
 .goal-text{flex:1;font-size:13.5px;font-weight:500;min-width:0;word-break:break-word}
 .goal-edit{padding:6px 10px;font-size:13px}
 
-.rev-subject{margin-bottom:14px}
-.rev-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.rev-row:last-child{border-bottom:none}
-.rev-name{flex:1;font-size:13px;min-width:140px}
-.rev-checks{display:flex;gap:6px;flex-wrap:wrap}
-.rev-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-dim);padding:3px 8px;border-radius:7px;background:var(--glass-2);border:1px solid var(--border);cursor:pointer;font-weight:600}
-.rev-checks input{accent-color:var(--primary);width:12px;height:12px;cursor:pointer;margin:0}
 .heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:6px}
 .heat-cell{aspect-ratio:1/1;border-radius:7px;background:var(--glass-2);border:1px solid var(--border)}
 .heat-cell.l1{background:rgba(45,212,191,0.28);border-color:rgba(45,212,191,0.3)}
@@ -295,7 +278,7 @@ select.input{cursor:pointer}
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .ach{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;text-align:center;transition:border-color .2s;opacity:.55}
 .ach.unlocked{opacity:1;border-color:rgba(167,139,250,0.35);box-shadow:0 0 0 1px rgba(167,139,250,0.15)}
-.ach-icon{font-size:32px;margin-bottom:10px}
+.ach-icon{font-size:28px;margin-bottom:10px;color:var(--primary)}
 .ach-name{font-size:13.5px;font-weight:700;margin-bottom:4px}
 .ach-desc{font-size:11.5px;color:var(--text-faint);line-height:1.4}
 
@@ -308,17 +291,14 @@ select.input{cursor:pointer}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid var(--border-2);color:var(--text);padding:12px 22px;border-radius:13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;z-index:1000;max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-/* ============================================
-   DASHBOARD V2 — Premium Home Screen
-============================================ */
+/* DASHBOARD V2 */
 .dashboard{display:flex;flex-direction:column;gap:18px}
-
 .dash-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dash-hero-text h1{font-size:26px;font-weight:800;letter-spacing:-.6px;margin-bottom:3px;line-height:1.2}
 .dash-hero-text p{font-size:13px;color:var(--text-dim);font-weight:500}
-.dash-hero-avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.35);flex-shrink:0}
-
+.dash-hero-avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.35);flex-shrink:0}
 .dash-progress{background:linear-gradient(135deg,#252C3A 0%,#1B2130 100%);border:1px solid rgba(167,139,250,0.20);border-radius:22px;padding:22px 24px;position:relative;overflow:hidden}
+[data-theme="light"] .dash-progress{background:linear-gradient(135deg,#FFFFFF 0%,#EEF2FB 100%)}
 .dash-progress::before{content:"";position:absolute;top:-100px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(167,139,250,0.18) 0%,transparent 70%);pointer-events:none}
 .dash-progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px;position:relative}
 .dash-progress-title{font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
@@ -326,12 +306,13 @@ select.input{cursor:pointer}
 .dash-progress-time small{font-size:16px;font-weight:600;color:var(--text-faint);margin-left:4px;letter-spacing:0}
 .dash-progress-pct{font-size:26px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#A78BFA,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
 .dash-progress-bar{height:10px;border-radius:8px;background:rgba(255,255,255,0.06);overflow:hidden;margin-bottom:18px;position:relative}
+[data-theme="light"] .dash-progress-bar{background:rgba(16,19,27,0.08)}
 .dash-progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#A78BFA,#60A5FA);transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 16px rgba(167,139,250,0.5)}
 .dash-progress-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
 .dash-progress-meta > div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.05)}
+[data-theme="light"] .dash-progress-meta > div{background:rgba(16,19,27,0.03);border-color:rgba(16,19,27,0.06)}
 .dash-progress-meta strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px;margin-bottom:2px}
 .dash-progress-meta span{font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-
 .dash-quickstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .qstat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px 16px;transition:transform .2s,border-color .2s}
 .qstat:hover{transform:translateY(-2px);border-color:var(--border-2)}
@@ -343,16 +324,15 @@ select.input{cursor:pointer}
 .qstat-icon.green{background:rgba(74,222,128,0.14);color:#4ADE80}
 .qstat-value{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
 .qstat-label{font-size:11.5px;color:var(--text-faint);margin-top:3px;font-weight:600}
-
 .dash-plan{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:18px}
 .dash-plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .dash-plan-head h2{font-size:16px;font-weight:800;letter-spacing:-.3px}
 .dash-plan-tabs{display:inline-flex;gap:4px;padding:3px;background:var(--glass-2);border-radius:11px;border:1px solid var(--border)}
 .dash-tab{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;color:var(--text-dim);transition:all .15s;letter-spacing:.2px}
 .dash-tab.active{background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#fff;box-shadow:0 4px 12px rgba(167,139,250,0.35)}
-
 .session-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .session{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,0.025);border:1px solid var(--border);transition:border-color .15s}
+[data-theme="light"] .session{background:rgba(16,19,27,0.02)}
 .session:hover{border-color:var(--border-2)}
 .session.done{opacity:.55}
 .session.done .session-chapter{text-decoration:line-through}
@@ -361,34 +341,33 @@ select.input{cursor:pointer}
 .session-check:hover{border-color:var(--primary)}
 .session-body{flex:1;min-width:0}
 .session-top{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
-.session-subj{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.session-subj{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;display:inline-flex;align-items:center;gap:5px}
 .session-time{font-size:10.5px;font-weight:700;color:var(--text-faint);margin-left:auto;padding:2px 7px;background:var(--glass-2);border-radius:6px;white-space:nowrap}
 .session-chapter{font-size:13.5px;font-weight:600;word-break:break-word}
 .session-actions{display:flex;gap:4px;flex-shrink:0}
-.session-actions button{width:28px;height:28px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-size:12px;display:grid;place-items:center;color:var(--text-dim);transition:all .15s;padding:0}
+.session-actions button{width:28px;height:28px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-size:11px;display:grid;place-items:center;color:var(--text-dim);transition:all .15s;padding:0}
 .session-actions button:hover{background:var(--glass);color:var(--text)}
 .session-actions button.danger:hover{background:rgba(248,113,113,0.15);color:var(--red)}
 .session-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border:1.5px dashed var(--border-2);border-radius:13px;color:var(--text-dim);font-size:13px;font-weight:700;transition:all .15s}
 .session-add:hover{border-color:var(--primary);color:var(--primary);background:rgba(167,139,250,0.05)}
 .session-form{display:grid;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--border-2);border-radius:13px;margin-bottom:4px}
+[data-theme="light"] .session-form{background:rgba(16,19,27,0.02)}
 .session-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .session-form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
-
 .dash-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .dash-section-title h2{font-size:16px;font-weight:800;letter-spacing:-.3px}
 .dash-section-title .muted{font-size:11.5px}
-
 .dash-subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .subj-progress{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;text-align:left;width:100%}
 .subj-progress:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:0 12px 28px rgba(0,0,0,0.22)}
 .subj-progress-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.subj-progress-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.subj-progress-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex-shrink:0}
 .subj-progress-name{font-size:13.5px;font-weight:800;flex:1;letter-spacing:-.2px}
 .subj-progress-pct{font-size:15px;font-weight:800;letter-spacing:-.4px}
 .subj-progress-bar{height:6px;border-radius:4px;background:rgba(255,255,255,0.06);overflow:hidden;margin-bottom:8px}
+[data-theme="light"] .subj-progress-bar{background:rgba(16,19,27,0.08)}
 .subj-progress-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .subj-progress-meta{font-size:11px;color:var(--text-faint);font-weight:600}
-
 .dash-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .dash-weekly{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
 .week-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:150px;margin-bottom:12px;padding:0 4px}
@@ -401,16 +380,88 @@ select.input{cursor:pointer}
 .week-summary{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border)}
 .week-summary strong{font-size:16px;font-weight:800;letter-spacing:-.3px;display:block}
 .week-summary small{font-size:10px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-
 .dash-motivation{background:linear-gradient(135deg,rgba(167,139,250,0.10),rgba(96,165,250,0.06));border:1px solid rgba(167,139,250,0.22);border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center}
 .dash-motivation-quote{flex:1;font-size:14px;font-style:italic;line-height:1.55;color:var(--text)}
 .dash-motivation-quote::before{content:'"';font-size:26px;color:#A78BFA;font-style:normal;margin-right:2px}
 .countdown{text-align:center;flex-shrink:0;padding:12px 16px;background:rgba(0,0,0,0.2);border-radius:14px;border:1px solid rgba(167,139,250,0.22);min-width:88px}
+[data-theme="light"] .countdown{background:rgba(16,19,27,0.04)}
 .countdown-value{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
 .countdown-value small{font-size:13px;font-weight:700;color:var(--text-faint);margin-left:1px}
 .countdown-label{font-size:9.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.8px;font-weight:800;margin-top:4px}
 
-@media(max-width:1000px){.grid-2{grid-template-columns:1fr}}
+/* CHAPTER LEARNING HUB */
+.hub-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.hub-header .back-btn{flex-shrink:0}
+.hub-title-wrap{flex:1;min-width:200px}
+.hub-status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;margin-top:6px}
+.hub-progress-card{background:linear-gradient(135deg,rgba(167,139,250,0.10),rgba(96,165,250,0.06));border:1px solid rgba(167,139,250,0.24);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.hub-progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px}
+.hub-progress-title{font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--text-dim)}
+.hub-progress-pct{font-size:26px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#A78BFA,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-progress-bar{height:8px;border-radius:6px;background:rgba(255,255,255,0.07);overflow:hidden;margin-bottom:14px}
+[data-theme="light"] .hub-progress-bar{background:rgba(16,19,27,0.08)}
+.hub-progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#A78BFA,#60A5FA);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hub-progress-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px}
+.hub-stat{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:9px 11px;text-align:center}
+[data-theme="light"] .hub-stat{background:rgba(16,19,27,0.03);border-color:rgba(16,19,27,0.06)}
+.hub-stat strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px}
+.hub-stat span{font-size:9.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.hub-tabs{display:flex;gap:4px;padding:4px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.hub-tabs::-webkit-scrollbar{display:none}
+.hub-tab{padding:9px 14px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--text-dim);white-space:nowrap;transition:all .15s;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+.hub-tab.active{background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#fff;box-shadow:0 4px 12px rgba(167,139,250,0.35)}
+.hub-tab:not(.active):hover{color:var(--text);background:var(--glass)}
+.hub-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.hub-section-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.resource-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .15s}
+.resource-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
+.resource-card-top{display:flex;align-items:flex-start;gap:10px}
+.resource-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:14px;flex-shrink:0;background:rgba(167,139,250,0.14);color:#A78BFA}
+.resource-info{flex:1;min-width:0}
+.resource-title{font-size:13.5px;font-weight:700;margin-bottom:2px;word-break:break-word;line-height:1.3}
+.resource-cat{font-size:10px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.resource-desc{font-size:12px;color:var(--text-dim);line-height:1.5;word-break:break-word}
+.resource-date{font-size:10.5px;color:var(--text-faint);font-weight:600}
+.resource-actions{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.resource-actions .btn,.resource-actions a{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.cat-filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:6px;scrollbar-width:none;flex-wrap:wrap}
+.cat-filters::-webkit-scrollbar{display:none}
+.cat-filter{padding:6px 12px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:700;color:var(--text-dim);white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px}
+.cat-filter.active{background:rgba(167,139,250,0.16);border-color:rgba(167,139,250,0.4);color:var(--primary)}
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.check-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;transition:border-color .15s}
+.check-item:hover{border-color:var(--border-2)}
+.check-item.done .check-text{text-decoration:line-through;opacity:.55}
+.check-box{width:22px;height:22px;border-radius:6px;border:1.6px solid var(--border-2);background:none;display:grid;place-items:center;font-size:10px;color:transparent;cursor:pointer;flex-shrink:0;transition:all .15s;padding:0}
+.check-item.done .check-box{background:linear-gradient(135deg,#A78BFA,#60A5FA);border-color:transparent;color:#fff}
+.check-text{flex:1;font-size:13.5px;font-weight:500;word-break:break-word}
+.check-item .icon-btn{opacity:.55}
+.check-item .icon-btn:hover{opacity:1}
+.note-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.note-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.note-card-title{flex:1;font-size:14px;font-weight:700}
+.note-card-meta{font-size:10.5px;color:var(--text-faint);font-weight:600}
+.note-card-body{font-size:13px;color:var(--text-dim);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.note-editor{background:var(--glass);border:1px solid var(--border-2);border-radius:14px;padding:16px;margin-bottom:14px}
+.note-editor textarea{width:100%;min-height:120px;font-family:var(--font);font-size:13.5px;line-height:1.65}
+.test-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.test-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.test-score{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:14px;letter-spacing:-.4px;line-height:1.1;text-align:center}
+.test-body{flex:1;min-width:150px}
+.test-name{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.test-meta{font-size:11.5px;color:var(--text-faint);font-weight:600}
+.test-remarks{font-size:12px;color:var(--text-dim);margin-top:5px;font-style:italic}
+.rev-schedule{display:flex;flex-direction:column;gap:8px}
+.rev-sched-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;flex-wrap:wrap}
+.rev-sched-item.overdue{border-color:rgba(248,113,113,0.35);background:rgba(248,113,113,0.06)}
+.rev-sched-item.done{opacity:.55}
+.rev-sched-body{flex:1;min-width:150px}
+.rev-sched-date{font-size:13.5px;font-weight:700}
+.rev-sched-note{font-size:11.5px;color:var(--text-dim);margin-top:2px}
+.rev-sched-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+
+@media(max-width:1000px){.grid-2{grid-template-columns:1fr}.dash-grid-2{grid-template-columns:1fr}}
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%)}
   body.sidebar-open .sidebar{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}
@@ -424,11 +475,10 @@ select.input{cursor:pointer}
   .toast{bottom:90px}
   .dash-quickstats{grid-template-columns:repeat(2,1fr)}
   .dash-subjects{grid-template-columns:repeat(2,1fr)}
-  .dash-grid-2{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .stat-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .stat-value{font-size:19px}.stat-icon{font-size:17px}
+  .stat-value{font-size:19px}.stat-icon{font-size:16px}
   .ch-status{min-width:0;font-size:11px;padding:6px 8px}
   .ch-bottom{padding-left:0}
   .mini-stats{width:100%}.mini-stats > div{flex:1}
@@ -436,15 +486,13 @@ select.input{cursor:pointer}
   .card{padding:15px}
   .user-grid{grid-template-columns:1fr 1fr}
   .login-card{padding:28px 20px 22px}.login-title{font-size:21px}
-  .login-logo{width:64px;height:64px;font-size:32px}
-  .plan-subject{font-size:18px}
+  .login-logo{width:64px;height:64px;font-size:28px}
   .dash-hero-text h1{font-size:20px}
-  .dash-hero-avatar{width:48px;height:48px;border-radius:14px;font-size:18px}
+  .dash-hero-avatar{width:48px;height:48px;border-radius:14px;font-size:17px}
   .dash-progress{padding:18px;border-radius:18px}
   .dash-progress-time{font-size:30px}
   .dash-progress-pct{font-size:20px}
   .dash-progress-meta strong{font-size:15px}
-  .dash-quickstats{grid-template-columns:repeat(2,1fr);gap:10px}
   .qstat-value{font-size:20px}
   .dash-subjects{grid-template-columns:1fr}
   .dash-motivation{flex-direction:column;text-align:center}
@@ -452,6 +500,12 @@ select.input{cursor:pointer}
   .week-chart{height:120px}
   .session-form-row{grid-template-columns:1fr}
   .dash-plan-head h2{font-size:15px}
+  .hub-tabs{padding:3px}
+  .hub-tab{padding:8px 11px;font-size:12px}
+  .hub-progress-pct{font-size:22px}
+  .hub-stat strong{font-size:15px}
+  .resource-grid{grid-template-columns:1fr}
+  .hub-progress{padding:16px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -462,12 +516,12 @@ select.input{cursor:pointer}
 
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
-    <div class="login-logo">🎓</div>
+    <div class="login-logo"><i class="fas fa-graduation-cap"></i></div>
     <div class="login-title">HSC 2027 Study Tracker</div>
     <div class="login-sub">Maharashtra State Board • Science</div>
     <div class="login-divider"></div>
     <div class="offline-banner" id="offlineBanner" style="display:none">
-      📴 <span id="offlineText">Local mode — data stays in this browser</span>
+      <i class="fas fa-wifi"></i> <span id="offlineText">Local mode — data stays in this browser</span>
       <button id="toggleCloudBtn">Enable Cloud Sync</button>
     </div>
     <div class="login-prompt">Choose your profile</div>
@@ -475,7 +529,7 @@ select.input{cursor:pointer}
       <div class="login-skeleton"></div><div class="login-skeleton"></div>
     </div>
     <div class="login-msg" id="loginMsg" style="display:none"></div>
-    <button class="btn primary login-add-btn" id="addUserBtn">+ Add New Profile</button>
+    <button class="btn primary login-add-btn" id="addUserBtn"><i class="fas fa-plus"></i> Add New Profile</button>
   </div>
 </div>
 
@@ -494,7 +548,7 @@ select.input{cursor:pointer}
 
 <div class="modal-backdrop" id="paywallModal">
   <div class="modal" style="text-align:center;">
-    <div class="login-logo" style="margin: 0 auto 16px;">🚀</div>
+    <div class="login-logo" style="margin: 0 auto 16px;"><i class="fas fa-rocket"></i></div>
     <h3>Unlock HSC 2027 Study Tracker</h3>
     <p>Get full access to tracking, analytics, and revision tools.</p>
     <div style="font-size: 24px; font-weight: 800; margin: 20px 0;">₹11 <span style="font-size: 14px; color: var(--text-dim); font-weight: 500;">/ month</span></div>
@@ -507,7 +561,7 @@ select.input{cursor:pointer}
 <div class="modal-backdrop" id="achModal">
   <div class="ach-celebration">
     <div class="ach-glow"></div>
-    <div class="ach-icon-big" id="achModalIcon">🏆</div>
+    <div class="ach-icon-big"><i class="fas fa-trophy"></i></div>
     <div class="ach-badge">Achievement Unlocked</div>
     <div class="ach-title" id="achModalName">First Step</div>
     <div class="ach-desc" id="achModalDesc">Complete your first chapter</div>
@@ -520,10 +574,10 @@ select.input{cursor:pointer}
     <div class="sheet-handle"></div>
     <h3>Choose a subject</h3>
     <div class="sheet-subjects">
-      <button data-subject="physics"><span>⚛️</span><b>Physics</b></button>
-      <button data-subject="chemistry"><span>🧪</span><b>Chemistry</b></button>
-      <button data-subject="maths"><span>📐</span><b>Mathematics</b></button>
-      <button data-subject="biology"><span>🌱</span><b>Biology</b></button>
+      <button data-subject="physics"><i class="fas fa-atom"></i><b>Physics</b></button>
+      <button data-subject="chemistry"><i class="fas fa-flask"></i><b>Chemistry</b></button>
+      <button data-subject="maths"><i class="fas fa-square-root-variable"></i><b>Mathematics</b></button>
+      <button data-subject="biology"><i class="fas fa-leaf"></i><b>Biology</b></button>
     </div>
   </div>
 </div>
@@ -535,12 +589,12 @@ select.input{cursor:pointer}
       <div class="brand-title" id="userNameDisplay">Loading…</div>
       <div class="brand-sub">HSC 2027 • Science</div>
     </div>
-    <button class="icon-btn sm" id="logoutBtn" title="Switch Profile">↪</button>
+    <button class="icon-btn sm" id="logoutBtn" title="Switch Profile"><i class="fas fa-right-from-bracket"></i></button>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="sidebar-foot">
     <div class="sync-status saved" id="syncStatus">
-      <span class="sync-dot"></span><span class="sync-text">☁️ Synced</span>
+      <span class="sync-dot"></span><span class="sync-text">Synced</span>
     </div>
     <div class="side-progress-label"><span>Overall Progress</span><b id="side-pct">0%</b></div>
     <div class="progress-track"><div class="progress-fill" id="side-fill" style="width:0%"></div></div>
@@ -550,19 +604,19 @@ select.input{cursor:pointer}
 
 <main class="main">
   <header class="topbar">
-    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
     <div class="topbar-title" id="topbar-title">Dashboard</div>
-    <div class="topbar-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button></div>
+    <div class="topbar-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button></div>
   </header>
   <div class="view" id="view"></div>
 </main>
 
 <nav class="bottom-nav" id="bottomNav">
-  <button class="bn-item" data-page="dashboard"><span class="bn-ico">🏠</span><span>Home</span></button>
-  <button class="bn-item" data-page="subjects"><span class="bn-ico">📚</span><span>Subjects</span></button>
-  <button class="bn-item" data-page="goals"><span class="bn-ico">✅</span><span>Goals</span></button>
-  <button class="bn-item" data-page="analytics"><span class="bn-ico">📊</span><span>Stats</span></button>
-  <button class="bn-item" data-page="more"><span class="bn-ico">⋯</span><span>More</span></button>
+  <button class="bn-item" data-page="dashboard"><span class="bn-ico"><i class="fas fa-house"></i></span><span>Home</span></button>
+  <button class="bn-item" data-page="subjects"><span class="bn-ico"><i class="fas fa-book"></i></span><span>Subjects</span></button>
+  <button class="bn-item" data-page="goals"><span class="bn-ico"><i class="fas fa-check-circle"></i></span><span>Goals</span></button>
+  <button class="bn-item" data-page="analytics"><span class="bn-ico"><i class="fas fa-chart-line"></i></span><span>Stats</span></button>
+  <button class="bn-item" data-page="more"><span class="bn-ico"><i class="fas fa-ellipsis"></i></span><span>More</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -598,31 +652,32 @@ let offlineMode = (()=>{ try{ return localStorage.getItem(OFFLINE_MODE_KEY) === 
 const STORAGE_PREFIX = 'hsc2027_';
 const USERS_CACHE_KEY = 'hsc2027_users_cache';
 const LAST_USER_KEY = 'hsc2027_last_user';
+const THEME_KEY = 'hsc2027_theme';
 const TARGET = new Date(2027, 0, 15);
 const EXAM = new Date(2027, 1, 8);
 
 const SUBJECTS = [
-  { id:'physics', name:'Physics', icon:'⚛️', color:'#38bdf8', chapters:[
+  { id:'physics', name:'Physics', icon:'fa-atom', color:'#38bdf8', chapters:[
     'Rotational Dynamics','Mechanical Properties of Fluids','Kinetic Theory of Gases and Radiation',
     'Thermodynamics','Oscillations','Superposition of Waves','Wave Optics','Electrostatics',
     'Current Electricity','Magnetic Fields due to Electric Current','Magnetic Materials',
     'Electromagnetic Induction','AC Circuits','Dual Nature of Radiation and Matter',
     'Structure of Atoms and Nuclei','Semiconductor Devices'
   ]},
-  { id:'chemistry', name:'Chemistry', icon:'🧪', color:'#fb923c', chapters:[
+  { id:'chemistry', name:'Chemistry', icon:'fa-flask', color:'#fb923c', chapters:[
     'Solid State','Solutions','Ionic Equilibria','Chemical Thermodynamics','Electrochemistry',
     'Chemical Kinetics','Elements of Groups 16, 17 and 18','Transition and Inner Transition Elements',
     'Coordination Compounds','Halogen Derivatives','Alcohols, Phenols and Ethers',
     'Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules',
     'Introduction to Polymer Chemistry','Green Chemistry'
   ]},
-  { id:'maths', name:'Mathematics', icon:'📐', color:'#a78bfa', chapters:[
+  { id:'maths', name:'Mathematics', icon:'fa-square-root-variable', color:'#a78bfa', chapters:[
     'Mathematical Logic','Matrices','Trigonometric Functions','Pair of Straight Lines','Vectors',
     'Line and Plane','Linear Programming','Differentiation','Applications of Derivatives',
     'Indefinite Integration','Definite Integration','Application of Definite Integration',
     'Differential Equations','Probability Distributions','Binomial Distribution'
   ]},
-  { id:'biology', name:'Biology', icon:'🌱', color:'#4ade80', chapters:[
+  { id:'biology', name:'Biology', icon:'fa-leaf', color:'#4ade80', chapters:[
     'Reproduction in Lower and Higher Plants','Reproduction in Lower and Higher Animals',
     'Inheritance and Variation','Molecular Basis of Inheritance','Origin and Evolution of Life',
     'Plant Water Relations and Mineral Nutrition','Plant Growth and Development',
@@ -633,10 +688,10 @@ const SUBJECTS = [
 ];
 
 const STATUS = [
-  { v:0, label:'Not Started', icon:'⚪', color:'#94a3b8' },
-  { v:1, label:'In Progress', icon:'🟡', color:'#fbbf24' },
-  { v:2, label:'Completed',   icon:'🟢', color:'#4ade80' },
-  { v:3, label:'Mastered',    icon:'⭐', color:'#a78bfa' }
+  { v:0, label:'Not Started', icon:'fa-circle', color:'#94a3b8' },
+  { v:1, label:'In Progress', icon:'fa-circle-half-stroke', color:'#fbbf24' },
+  { v:2, label:'Completed',   icon:'fa-circle-check', color:'#4ade80' },
+  { v:3, label:'Mastered',    icon:'fa-star', color:'#a78bfa' }
 ];
 
 const REV_LABELS = [
@@ -646,45 +701,63 @@ const REV_LABELS = [
   { short:'PYQ', title:'PYQ — Previous Year Questions' }
 ];
 
+const RESOURCE_CATEGORIES = [
+  { id:'notes',     name:'Notes / PDF',           icon:'fa-file-pdf' },
+  { id:'video',     name:'Lecture Videos',        icon:'fa-video' },
+  { id:'pyq',       name:'Previous Year Questions', icon:'fa-file-lines' },
+  { id:'formula',   name:'Formula Sheets',        icon:'fa-square-root-variable' },
+  { id:'important', name:'Important Questions',   icon:'fa-star' },
+  { id:'solutions', name:'Textbook Solutions',    icon:'fa-book-open' },
+  { id:'reference', name:'Reference Books',       icon:'fa-book' },
+  { id:'practice',  name:'Practice Questions',    icon:'fa-pen-to-square' },
+  { id:'mock',      name:'Mock Tests',            icon:'fa-file-pen' },
+  { id:'other',     name:'Other Resources',       icon:'fa-folder' }
+];
+
+const DEFAULT_CHECKLIST = [
+  'Watch lectures','Read notes','Understand concepts','Complete textbook exercises',
+  'Practice PYQs','Revise formulas','Solve important questions','Take chapter test'
+];
+
 const NAV_SECTIONS = [
   { title:'Overview', items:[
-    { id:'dashboard', icon:'🏠', label:'Dashboard' },
-    { id:'goals',     icon:'✅', label:'Daily Goals' },
-    { id:'revision',  icon:'📚', label:'Revision' },
-    { id:'streak',    icon:'🔥', label:'Streak' }
+    { id:'dashboard', icon:'fa-house', label:'Dashboard' },
+    { id:'goals',     icon:'fa-check-circle', label:'Daily Goals' },
+    { id:'revision',  icon:'fa-book-open', label:'Revision' },
+    { id:'streak',    icon:'fa-fire', label:'Streak' }
   ]},
   { title:'Subjects', items:[
-    { id:'physics',   icon:'⚛️', label:'Physics' },
-    { id:'chemistry', icon:'🧪', label:'Chemistry' },
-    { id:'maths',     icon:'📐', label:'Mathematics' },
-    { id:'biology',   icon:'🌱', label:'Biology' }
+    { id:'physics',   icon:'fa-atom', label:'Physics' },
+    { id:'chemistry', icon:'fa-flask', label:'Chemistry' },
+    { id:'maths',     icon:'fa-square-root-variable', label:'Mathematics' },
+    { id:'biology',   icon:'fa-leaf', label:'Biology' }
   ]},
   { title:'Insights', items:[
-    { id:'analytics',    icon:'📊', label:'Analytics' },
-    { id:'logs',         icon:'📝', label:'Study Logs' },
-    { id:'achievements', icon:'🏆', label:'Achievements' }
+    { id:'analytics',    icon:'fa-chart-line', label:'Analytics' },
+    { id:'logs',         icon:'fa-pen-to-square', label:'Study Logs' },
+    { id:'achievements', icon:'fa-trophy', label:'Achievements' }
   ]},
   { title:'System', items:[
-    { id:'backup',   icon:'💾', label:'Backup' },
-    { id:'settings', icon:'⚙️', label:'Settings' }
+    { id:'backup',   icon:'fa-database', label:'Backup' },
+    { id:'settings', icon:'fa-gear', label:'Settings' }
   ]}
 ];
 
 const ACHIEVEMENTS = [
-  { id:'first', icon:'🏅', name:'First Step', desc:'Complete your first chapter', check:s=>s.stats.doneChapters>=1 },
-  { id:'five', icon:'🏅', name:'Momentum', desc:'Complete 5 chapters', check:s=>s.stats.doneChapters>=5 },
-  { id:'ten', icon:'🏅', name:'Getting Serious', desc:'Complete 10 chapters', check:s=>s.stats.doneChapters>=10 },
-  { id:'pct25', icon:'🥉', name:'Quarter Way', desc:'Reach 25% of the syllabus', check:s=>s.stats.progressPct>=25 },
-  { id:'pct50', icon:'🥈', name:'Halfway There', desc:'Reach 50% of the syllabus', check:s=>s.stats.progressPct>=50 },
-  { id:'pct75', icon:'🥇', name:'Home Stretch', desc:'Reach 75% of the syllabus', check:s=>s.stats.progressPct>=75 },
-  { id:'pct100', icon:'👑', name:'Syllabus Complete', desc:'Reach 100% of the syllabus', check:s=>s.stats.progressPct>=100 },
-  { id:'streak7', icon:'🔥', name:'Week Warrior', desc:'Achieve a 7-day study streak', check:s=>s.streaks.best>=7 },
-  { id:'streak30', icon:'🔥', name:'Monthly Machine', desc:'Achieve a 30-day study streak', check:s=>s.streaks.best>=30 },
-  { id:'streak100', icon:'🔥', name:'Centurion', desc:'Achieve a 100-day study streak', check:s=>s.streaks.best>=100 },
-  { id:'hours100', icon:'📚', name:'Bookworm', desc:'Reach 100 total study hours', check:s=>s.study.total>=100 },
-  { id:'hours500', icon:'📚', name:'Scholar', desc:'Reach 500 total study hours', check:s=>s.study.total>=500 },
-  { id:'master10', icon:'⭐', name:'Mastery', desc:'Master 10 chapters', check:s=>s.stats.mastered>=10 },
-  { id:'rev50', icon:'🔄', name:'Reviser', desc:'Complete 50% of all revisions', check:s=>s.stats.revPct>=50 }
+  { id:'first', icon:'fa-medal', name:'First Step', desc:'Complete your first chapter', check:s=>s.stats.doneChapters>=1 },
+  { id:'five', icon:'fa-medal', name:'Momentum', desc:'Complete 5 chapters', check:s=>s.stats.doneChapters>=5 },
+  { id:'ten', icon:'fa-medal', name:'Getting Serious', desc:'Complete 10 chapters', check:s=>s.stats.doneChapters>=10 },
+  { id:'pct25', icon:'fa-award', name:'Quarter Way', desc:'Reach 25% of the syllabus', check:s=>s.stats.progressPct>=25 },
+  { id:'pct50', icon:'fa-award', name:'Halfway There', desc:'Reach 50% of the syllabus', check:s=>s.stats.progressPct>=50 },
+  { id:'pct75', icon:'fa-award', name:'Home Stretch', desc:'Reach 75% of the syllabus', check:s=>s.stats.progressPct>=75 },
+  { id:'pct100', icon:'fa-crown', name:'Syllabus Complete', desc:'Reach 100% of the syllabus', check:s=>s.stats.progressPct>=100 },
+  { id:'streak7', icon:'fa-fire', name:'Week Warrior', desc:'Achieve a 7-day study streak', check:s=>s.streaks.best>=7 },
+  { id:'streak30', icon:'fa-fire', name:'Monthly Machine', desc:'Achieve a 30-day study streak', check:s=>s.streaks.best>=30 },
+  { id:'streak100', icon:'fa-fire', name:'Centurion', desc:'Achieve a 100-day study streak', check:s=>s.streaks.best>=100 },
+  { id:'hours100', icon:'fa-book', name:'Bookworm', desc:'Reach 100 total study hours', check:s=>s.study.total>=100 },
+  { id:'hours500', icon:'fa-book', name:'Scholar', desc:'Reach 500 total study hours', check:s=>s.study.total>=500 },
+  { id:'master10', icon:'fa-star', name:'Mastery', desc:'Master 10 chapters', check:s=>s.stats.mastered>=10 },
+  { id:'rev50', icon:'fa-rotate', name:'Reviser', desc:'Complete 50% of all revisions', check:s=>s.stats.revPct>=50 }
 ];
 
 const QUOTES = [
@@ -714,6 +787,12 @@ function slugify(name){ return String(name).toLowerCase().trim().replace(/[^a-z0
 function nameToColor(name){ let h=0; for(let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h); return 'hsl('+(Math.abs(h)%360)+', 62%, 55%)'; }
 function initials(name){ const p=String(name).trim().split(/\s+/); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return (name||'?').substring(0,2).toUpperCase(); }
 function setText(id, val){ const el = $(id); if(el) el.textContent = val; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function fa(cls){ return '<i class="fas '+cls+'"></i>'; }
+function isValidUrl(str){
+  if(!str) return false;
+  try { const u = new URL(str.trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e){ return false; }
+}
 
 function withTimeout(promise, ms, label){
   return Promise.race([
@@ -735,9 +814,12 @@ function formatFirebaseError(e){
 }
 
 function defaultState(){
-  return { chapters:{}, goals:[], logs:[], quickNotes:'', theme:'dark',
-           startDate: todayStr(), achievements:[], lastModified:0,
-           studyPlan: [], dailyTargetHours: 3 };
+  return {
+    chapters:{}, goals:[], logs:[], quickNotes:'', theme:'dark',
+    startDate: todayStr(), achievements:[], lastModified:0,
+    studyPlan: [], dailyTargetHours: 3,
+    chapterData: {}
+  };
 }
 
 let currentUser = null;
@@ -748,7 +830,7 @@ let showAllStats = false;
 let dashPlanTab = 'today';
 let sessionFormOpen = false;
 let sessionEditingId = null;
-const ui = { search:{}, filter:{} };
+const ui = { search:{}, filter:{}, hubTab:{}, hubFilter:{} };
 const charts = {};
 let saveTimer = null;
 let firestoreSaveTimer = null;
@@ -756,12 +838,18 @@ let unsubscribeSnapshot = null;
 let isApplyingRemote = false;
 let achievementQueue = [];
 let achievementShowing = false;
+const chapterSaveTimers = {};
+const pendingHubRenders = new Set();
 
 function setSyncStatus(status){
   const el = $('syncStatus'); if(!el) return;
   el.className = 'sync-status ' + status;
-  const labels = { saved:'☁️ Synced', saving:'⏳ Saving…', error:'💾 Saved locally', offline:'📴 Local only' };
-  el.querySelector('.sync-text').textContent = labels[status] || '☁️ Synced';
+  const icons = { saved:'fa-cloud', saving:'fa-cloud-arrow-up', error:'fa-hard-drive', offline:'fa-wifi' };
+  const labels = { saved:'Synced', saving:'Saving…', error:'Saved locally', offline:'Local only' };
+  const ic = el.querySelector('.sync-text i');
+  if (ic) ic.className = 'fas ' + (icons[status] || 'fa-cloud');
+  const txt = el.querySelector('.sync-text');
+  if (txt) { const label = labels[status] || 'Synced'; txt.innerHTML = '<i class="fas '+(icons[status]||'fa-cloud')+'"></i> ' + label; }
   el.title = status === 'error' ? 'Cloud sync failed — your data is safe on this device.' : status === 'offline' ? 'Local mode enabled — data stays on this device.' : status === 'saving' ? 'Writing to cloud…' : 'All changes are backed up.';
 }
 
@@ -771,13 +859,17 @@ async function queueFirestoreSave(){
   firestoreSaveTimer = setTimeout(async ()=>{
     setSyncStatus('saving');
     try{
-      await withTimeout(db.collection('users').doc(currentUser.id).update({ state: state, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }), 8000, 'Save');
+      const stateToSave = Object.assign({}, state);
+      delete stateToSave.chapterData; // chapterData lives in subcollection
+      await withTimeout(db.collection('users').doc(currentUser.id).update({ state: stateToSave, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }), 8000, 'Save');
       setSyncStatus('saved');
     }catch(e){
       if (e && (e.code === 'not-found' || (e.message || '').toLowerCase().includes('not-found'))) {
         try {
+          const stateToSave = Object.assign({}, state);
+          delete stateToSave.chapterData;
           await withTimeout(db.collection('users').doc(currentUser.id).set({
-            name: currentUser.name || currentUser.id, state: state,
+            name: currentUser.name || currentUser.id, state: stateToSave,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
           }), 8000, 'Save');
@@ -788,6 +880,20 @@ async function queueFirestoreSave(){
       setSyncStatus('error');
     }
   }, 1200);
+}
+
+function queueChapterCloudSave(subjId, idx){
+  if(!currentUser || offlineMode || !firebaseReady || !db) return;
+  const stableId = chapterSlug(subjId, idx);
+  const key = subjId + '_' + stableId;
+  clearTimeout(chapterSaveTimers[key]);
+  chapterSaveTimers[key] = setTimeout(async ()=>{
+    try {
+      const cdata = getChapterData(subjId, idx);
+      cdata.updatedAt = Date.now();
+      await db.collection('users').doc(currentUser.id).collection('chapterData').doc(key).set(cdata, { merge: false });
+    } catch(e){ console.warn('Chapter cloud save failed:', e); }
+  }, 1400);
 }
 
 function save(){
@@ -817,10 +923,13 @@ function startRealtimeSync(){
       if(remoteMod <= localMod) return;
       isApplyingRemote = true;
       try {
-        state = Object.assign(defaultState(), data.state);
+        const incoming = Object.assign(defaultState(), data.state);
+        // preserve chapterData (subcollection-managed)
+        incoming.chapterData = state.chapterData || {};
+        state = incoming;
         try { localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); } catch(e){}
         applyTheme(); updateUserBadge(); render();
-        showToast('🔄 Synced from another device');
+        showToast('Synced from another device');
       } finally {
         isApplyingRemote = false;
         if ((state.lastModified || 0) > remoteMod) queueFirestoreSave();
@@ -840,6 +949,64 @@ function getCh(sid,i){
   const d = state.chapters[k];
   if(!Array.isArray(d.rev)) d.rev = [false,false,false,false];
   return d;
+}
+
+function chapterSlug(subjId, idx){
+  const subj = SUBJECTS.find(s=>s.id===subjId);
+  if (!subj) return 'chapter-' + idx;
+  return slugify(subj.chapters[idx] || ('chapter-'+idx));
+}
+
+function defaultChecklist(){
+  return DEFAULT_CHECKLIST.map((text, i) => ({ id:'def_'+i, text, done:false, custom:false }));
+}
+
+function getChapterData(subjId, idx){
+  if (!state.chapterData) state.chapterData = {};
+  const stableId = chapterSlug(subjId, idx);
+  const key = subjId + '_' + stableId;
+  if (!state.chapterData[key]) {
+    // Migrate legacy per-chapter notes if any
+    const legacy = state.chapters[chKey(subjId, idx)];
+    const migratedNotes = (legacy && legacy.notes && legacy.notes.trim())
+      ? [{ id: uid(), title:'Migrated Notes', content: legacy.notes, updatedAt: Date.now() }]
+      : [];
+    state.chapterData[key] = {
+      stableId, subjectId: subjId, chapterIndex: idx,
+      resources: [],
+      checklist: defaultChecklist(),
+      personalNotes: migratedNotes,
+      tests: [],
+      revisionSchedule: [],
+      updatedAt: Date.now()
+    };
+  }
+  const d = state.chapterData[key];
+  // safety
+  if (!Array.isArray(d.resources)) d.resources = [];
+  if (!Array.isArray(d.checklist) || d.checklist.length === 0) d.checklist = defaultChecklist();
+  if (!Array.isArray(d.personalNotes)) d.personalNotes = [];
+  if (!Array.isArray(d.tests)) d.tests = [];
+  if (!Array.isArray(d.revisionSchedule)) d.revisionSchedule = [];
+  return d;
+}
+
+function calcChapterProgress(cdata){
+  const total = cdata.checklist.length || 1;
+  const done = cdata.checklist.filter(t => t.done).length;
+  return { done, total, pct: Math.round((done/total)*100) };
+}
+
+function calcTestStats(cdata){
+  const tests = cdata.tests || [];
+  if (!tests.length) return { best:null, avg:null, count:0 };
+  let best = null, sum = 0;
+  tests.forEach(t => {
+    const pct = t.totalMarks > 0 ? (t.obtainedMarks / t.totalMarks) * 100 : 0;
+    if (best === null || pct > best) best = pct;
+    sum += pct;
+  });
+  return { best: Math.round(best), avg: Math.round(sum / tests.length), count: tests.length };
 }
 
 function getStats(){
@@ -957,7 +1124,7 @@ function checkAchievements(stats, study, streaks){
 }
 
 function statCard(icon, label, value, sub, id){
-  return '<div class="stat-card"><div class="stat-icon">'+icon+'</div>' +
+  return '<div class="stat-card"><div class="stat-icon">'+fa(icon)+'</div>' +
     '<div class="stat-value"'+(id ? ' id="'+id+'"' : '')+'>'+value+'</div>' +
     '<div class="stat-label">'+label+'</div>' +
     (sub ? '<div class="stat-sub">'+sub+'</div>' : '') + '</div>';
@@ -989,7 +1156,7 @@ function processAchievementQueue(){
   if(!achievementQueue.length){ achievementShowing = false; return; }
   achievementShowing = true;
   const a = achievementQueue.shift();
-  setText('achModalIcon', a.icon); setText('achModalName', a.name); setText('achModalDesc', a.desc);
+  setText('achModalName', a.name); setText('achModalDesc', a.desc);
   $('achModal').classList.add('show');
 }
 function closeAchievementModal(){ $('achModal').classList.remove('show'); setTimeout(processAchievementQueue, 220); }
@@ -1025,7 +1192,7 @@ function refreshLiveStats(sid){
 function setOfflineMode(enabled){
   offlineMode = !!enabled;
   try{ if(offlineMode) localStorage.setItem(OFFLINE_MODE_KEY, '1'); else localStorage.removeItem(OFFLINE_MODE_KEY); }catch(e){}
-  showToast(offlineMode ? '📴 Local mode enabled' : '☁️ Cloud sync enabled');
+  showToast(offlineMode ? 'Local mode enabled' : 'Cloud sync enabled');
   if(currentUser){
     setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
     if(offlineMode) stopRealtimeSync(); else startRealtimeSync();
@@ -1063,7 +1230,7 @@ function renderUserGrid(users, firebaseError){
   if(!grid) return;
   if (firebaseError) {
     msg.style.display = 'block'; msg.className = 'login-msg warning';
-    msg.innerHTML = '⚠ <b>Cloud sync unavailable</b><br>' + esc(firebaseError) +
+    msg.innerHTML = '<i class="fas fa-triangle-exclamation"></i> <b>Cloud sync unavailable</b><br>' + esc(firebaseError) +
       '<br><br><small style="opacity:.85">You can still create and use profiles — data will be saved in this browser.</small>' +
       '<br><button id="enableLocalBtn">Use Local Mode</button>';
     const btn = $('enableLocalBtn');
@@ -1096,12 +1263,32 @@ function renderLoginError(err){
   const grid = $('userGrid'); const msg = $('loginMsg');
   if(!grid || !msg) return;
   grid.innerHTML = ''; msg.style.display = 'block'; msg.className = 'login-msg error';
-  msg.innerHTML = '⚠ <b>Could not load profiles</b><br>' + esc(formatFirebaseError(err)) +
-    '<br><br><button id="retryLogin">🔄 Retry</button> &nbsp;•&nbsp; <button id="useLocalLogin">Use Local Mode</button>';
+  msg.innerHTML = '<i class="fas fa-triangle-exclamation"></i> <b>Could not load profiles</b><br>' + esc(formatFirebaseError(err)) +
+    '<br><br><button id="retryLogin">Retry</button> &nbsp;•&nbsp; <button id="useLocalLogin">Use Local Mode</button>';
   const r1 = $('retryLogin'), r2 = $('useLocalLogin');
   if (r1) r1.addEventListener('click', initLogin);
   if (r2) r2.addEventListener('click', ()=>{ setOfflineMode(true); initLogin(); });
   console.error(err);
+}
+
+async function loadChapterDataFromCloud(userId, mergeInto){
+  if(!db || offlineMode || !firebaseReady) return mergeInto;
+  try {
+    const snap = await withTimeout(db.collection('users').doc(userId).collection('chapterData').get(), 6000, 'ChapterData');
+    if (!mergeInto.chapterData) mergeInto.chapterData = {};
+    snap.docs.forEach(doc => {
+      const key = doc.id;
+      const data = doc.data();
+      if (!data) return;
+      const local = mergeInto.chapterData[key];
+      const remoteMod = data.updatedAt || 0;
+      const localMod = (local && local.updatedAt) || 0;
+      if (!local || remoteMod > localMod) {
+        mergeInto.chapterData[key] = data;
+      }
+    });
+  } catch(e){ console.warn('Chapter data load failed:', e); }
+  return mergeInto;
 }
 
 async function silentRestore(){
@@ -1128,6 +1315,14 @@ async function silentRestore(){
           await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
           if(!auth.currentUser) await withTimeout(auth.signInAnonymously(), 8000, 'Auth');
         } catch(e){ console.warn('Background re-auth failed:', e); }
+      })();
+    }
+    if(!offlineMode && firebaseReady && db){
+      (async () => {
+        try {
+          await loadChapterDataFromCloud(savedId, state);
+          try { localStorage.setItem(getStorageKey(savedId), JSON.stringify(state)); } catch(e){}
+        } catch(e){ console.warn('Background chapter load failed:', e); }
       })();
     }
     return true;
@@ -1174,7 +1369,9 @@ async function loginUser(userId) {
   if (localMod > fireMod) {
     finalState = localState;
     if (db && firestoreState) {
-      db.collection('users').doc(userId).update({ state: localState, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.warn('Push failed:', e));
+      const strip = Object.assign({}, localState);
+      delete strip.chapterData;
+      db.collection('users').doc(userId).update({ state: strip, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.warn('Push failed:', e));
     }
   } else { finalState = firestoreState || localState; }
   if (!name) {
@@ -1188,7 +1385,11 @@ async function loginUser(userId) {
   currentUser = { id: userId, name };
   state = Object.assign(defaultState(), finalState || {});
   try { localStorage.setItem(LAST_USER_KEY, userId); } catch(e){}
-  if (cloudError && !offlineMode) showToast('📴 Logged in from local cache (cloud unavailable)');
+  if (cloudError && !offlineMode) showToast('Logged in from local cache (cloud unavailable)');
+  // Load chapterData from cloud subcollection
+  if(!offlineMode && firebaseReady && db){
+    try { await loadChapterDataFromCloud(userId, state); } catch(e){}
+  }
   await verifySubscription(currentUser.id);
 }
 
@@ -1258,6 +1459,8 @@ function setupRazorpay(pendingSub) {
       btn.disabled = false; btn.textContent = 'Subscribe & Auto-pay';
     }
   };
+  const skip = $('paywallSkipBtn');
+  if (skip) skip.onclick = () => { $('paywallModal').classList.remove('show'); finishLogin(); };
 }
 
 async function createNewUser(name){
@@ -1298,12 +1501,15 @@ function logout(){
   if(currentUser){
     try{ localStorage.setItem(getStorageKey(currentUser.id), JSON.stringify(state)); }catch(e){}
     if(!offlineMode && firebaseReady && db){
-      db.collection('users').doc(currentUser.id).update({ state: state, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.warn('Final sync failed', e));
+      const strip = Object.assign({}, state);
+      delete strip.chapterData;
+      db.collection('users').doc(currentUser.id).update({ state: strip, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.warn('Final sync failed', e));
     }
   }
   try{ localStorage.removeItem(LAST_USER_KEY); }catch(e){}
   currentUser = null; state = defaultState(); goalDate = todayStr();
   dashPlanTab = 'today'; sessionFormOpen = false; sessionEditingId = null;
+  ui.hubTab = {}; ui.hubFilter = {};
   destroyCharts();
   if(auth) auth.signOut().catch(e=>console.warn(e));
   $('paywallModal').classList.remove('show');
@@ -1334,11 +1540,11 @@ async function handleCreateNewUser(){
     hideNewUserModal();
     try{ const fresh = await fetchUsers(); renderUserGrid(fresh.users, fresh.firebaseError); }catch(e){}
     await loginUser(result.id);
-    if (result.syncStatus === 'synced') showToast('✅ Profile created and synced to cloud');
+    if (result.syncStatus === 'synced') showToast('Profile created and synced to cloud');
     else if (result.syncStatus === 'existing') showToast('Profile already existed in cloud — using it');
-    else if (result.syncStatus === 'local-only') showToast('⚠ Profile created locally. Cloud sync unavailable.');
-    else if (result.syncStatus === 'offline') showToast('📴 Profile created in local mode');
-    else showToast('Profile created ✓');
+    else if (result.syncStatus === 'local-only') showToast('Profile created locally. Cloud sync unavailable.');
+    else if (result.syncStatus === 'offline') showToast('Profile created in local mode');
+    else showToast('Profile created');
   } catch(e){
     errEl.style.color = 'var(--red)';
     errEl.textContent = e.message || 'Failed to create profile';
@@ -1374,21 +1580,40 @@ async function initLogin(){
 function buildNav(){
   $('nav').innerHTML = NAV_SECTIONS.map(sec =>
     '<div class="nav-section">'+sec.title+'</div>' +
-    sec.items.map(n => '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+n.icon+'</span> '+n.label+'</button>').join('')
+    sec.items.map(n => '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+'</button>').join('')
   ).join('');
 }
+
 function updateNav(){
-  document.querySelectorAll('.nav-item').forEach(el => { el.classList.toggle('active', el.dataset.page === currentPage); });
-  const isSubject = ['physics','chemistry','maths','biology'].includes(currentPage);
-  const isMore = ['revision','streak','logs','achievements','backup','settings'].includes(currentPage);
+  let activePage = currentPage;
+  if (currentPage.startsWith('hub:')) activePage = currentPage.split(':')[1];
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.toggle('active', el.dataset.page === activePage); });
+  const isSubject = ['physics','chemistry','maths','biology'].includes(activePage);
+  const isMore = ['revision','streak','logs','achievements','backup','settings'].includes(activePage);
   document.querySelectorAll('.bn-item').forEach(el => {
     let active = false;
     if(el.dataset.page === 'subjects') active = isSubject;
     else if(el.dataset.page === 'more') active = isMore;
-    else active = el.dataset.page === currentPage;
+    else active = el.dataset.page === activePage;
     el.classList.toggle('active', active);
   });
 }
+
+function setTopbarTitle(){
+  let title = 'Dashboard';
+  if (currentPage.startsWith('hub:')) {
+    const parts = currentPage.split(':');
+    const subj = SUBJECTS.find(s=>s.id===parts[1]);
+    title = subj ? (subj.chapters[Number(parts[2])] || 'Chapter') : 'Chapter';
+  } else {
+    outer: for (const sec of NAV_SECTIONS) {
+      const item = sec.items.find(i=>i.id===currentPage);
+      if (item) { title = item.label; break outer; }
+    }
+  }
+  const el = $('topbar-title'); if (el) el.textContent = title;
+}
+
 function navigate(page){
   currentPage = page;
   document.body.classList.remove('sidebar-open');
@@ -1409,21 +1634,21 @@ function getDashPlanDate(){
 }
 
 function renderSession(s){
-  const subj = SUBJECTS.find(x => x.id === s.subject) || { name: 'Other', color: '#888', icon: '📚' };
+  const subj = SUBJECTS.find(x => x.id === s.subject) || { name: 'Other', color: '#888', icon: 'fa-book' };
   const dur = Number(s.duration) || 0;
   const durStr = dur === Math.floor(dur) ? dur + 'h' : dur.toFixed(1) + 'h';
   return '<div class="session '+(s.done ? 'done' : '')+'">' +
-    '<button class="session-check" data-action="session-toggle" data-id="'+s.id+'">'+(s.done ? '✓' : '')+'</button>' +
+    '<button class="session-check" data-action="session-toggle" data-id="'+s.id+'">'+(s.done ? fa('fa-check') : '')+'</button>' +
     '<div class="session-body">' +
       '<div class="session-top">' +
-        '<span class="session-subj" style="color:'+subj.color+'">'+subj.icon+' '+esc(subj.name)+'</span>' +
+        '<span class="session-subj" style="color:'+subj.color+'">'+fa(subj.icon)+' '+esc(subj.name)+'</span>' +
         '<span class="session-time">'+esc(s.startTime || '')+' · '+durStr+'</span>' +
       '</div>' +
       '<div class="session-chapter">'+esc(s.chapter || '')+'</div>' +
     '</div>' +
     '<div class="session-actions">' +
-      '<button data-action="session-edit" data-id="'+s.id+'" title="Edit">✏️</button>' +
-      '<button data-action="session-del" data-id="'+s.id+'" class="danger" title="Delete">✕</button>' +
+      '<button data-action="session-edit" data-id="'+s.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
+      '<button data-action="session-del" data-id="'+s.id+'" class="danger" title="Delete">'+fa('fa-xmark')+'</button>' +
     '</div>' +
   '</div>';
 }
@@ -1432,7 +1657,7 @@ function renderSessionForm(editSession){
   const isEdit = !!editSession;
   const s = editSession || {};
   const subjOptions = SUBJECTS.map(sub =>
-    '<option value="'+sub.id+'"'+(s.subject === sub.id ? ' selected' : '')+'>'+sub.icon+' '+sub.name+'</option>'
+    '<option value="'+sub.id+'"'+(s.subject === sub.id ? ' selected' : '')+'>'+esc(sub.name)+'</option>'
   ).join('');
   return '<form class="session-form" data-form="session-save"'+(isEdit ? ' data-edit-id="'+s.id+'"' : '')+'>' +
     '<div class="session-form-row">' +
@@ -1456,7 +1681,7 @@ function renderSubjectCard(subj, stats){
   const p = stats.per[subj.id];
   return '<button class="subj-progress" data-action="goto-subject" data-sid="'+subj.id+'">' +
     '<div class="subj-progress-head">' +
-      '<div class="subj-progress-icon" style="background:'+hexA(subj.color, 0.16)+';color:'+subj.color+'">'+subj.icon+'</div>' +
+      '<div class="subj-progress-icon" style="background:'+hexA(subj.color, 0.16)+';color:'+subj.color+'">'+fa(subj.icon)+'</div>' +
       '<div class="subj-progress-name">'+subj.name+'</div>' +
       '<div class="subj-progress-pct" style="color:'+subj.color+'">'+p.pct.toFixed(0)+'%</div>' +
     '</div>' +
@@ -1468,7 +1693,6 @@ function renderSubjectCard(subj, stats){
 function dashboardHTML(stats, study, streaks){
   const now = new Date();
   const today = new Date(); today.setHours(0,0,0,0);
-  const daysTarget = Math.max(0, daysBetween(today, TARGET));
   const daysExam = Math.max(0, daysBetween(today, EXAM));
   const pred = predict(stats);
 
@@ -1507,10 +1731,10 @@ function dashboardHTML(stats, study, streaks){
   const prod = productivityScore(stats, study);
 
   let predStr = '—', predSub = 'Keep going';
-  if (pred.done) { predStr = 'Complete 🎉'; predSub = 'Syllabus done!'; }
+  if (pred.done) { predStr = 'Complete'; predSub = 'Syllabus done!'; }
   else if (pred.date) {
     predStr = formatDate(dateStr(pred.date));
-    predSub = pred.daysAhead >= 0 ? '✅ ' + pred.daysAhead + 'd ahead' : '⚠ ' + (-pred.daysAhead) + 'd behind';
+    predSub = pred.daysAhead >= 0 ? pred.daysAhead + 'd ahead' : (-pred.daysAhead) + 'd behind';
   }
 
   const dateLabel = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1522,16 +1746,13 @@ function dashboardHTML(stats, study, streaks){
   const svgTarget = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
 
   return '<div class="dashboard">' +
-    // Hero
     '<div class="dash-hero">' +
       '<div class="dash-hero-text">' +
-        '<h1>'+esc(greeting)+', '+esc(currentUser ? currentUser.name : 'there')+' 👋</h1>' +
+        '<h1>'+esc(greeting)+', '+esc(currentUser ? currentUser.name : 'there')+' <i class="fas fa-hand-wave" style="color:var(--yellow);font-size:22px"></i></h1>' +
         '<p>'+dateLabel+'</p>' +
       '</div>' +
       '<div class="dash-hero-avatar" style="background:'+nameToColor(currentUser ? currentUser.name : 'U')+'">'+initials(currentUser ? currentUser.name : 'U')+'</div>' +
     '</div>' +
-
-    // Study Progress
     '<div class="dash-progress">' +
       '<div class="dash-progress-head">' +
         '<div>' +
@@ -1547,16 +1768,12 @@ function dashboardHTML(stats, study, streaks){
         '<div><strong>'+streaks.current+'</strong><span>Streak</span></div>' +
       '</div>' +
     '</div>' +
-
-    // Quick Stats
     '<div class="dash-quickstats">' +
       '<div class="qstat"><div class="qstat-icon purple">'+svgBar+'</div><div class="qstat-value">'+stats.progressPct.toFixed(0)+'%</div><div class="qstat-label">Syllabus</div></div>' +
       '<div class="qstat"><div class="qstat-icon blue">'+svgCheck+'</div><div class="qstat-value">'+stats.doneChapters+'</div><div class="qstat-label">Completed</div></div>' +
       '<div class="qstat"><div class="qstat-icon teal">'+svgBook+'</div><div class="qstat-value">'+(stats.total - stats.doneChapters)+'</div><div class="qstat-label">Remaining</div></div>' +
       '<div class="qstat"><div class="qstat-icon green">'+svgTarget+'</div><div class="qstat-value">'+daysExam+'</div><div class="qstat-label">Days to HSC</div></div>' +
     '</div>' +
-
-    // Study Plan
     '<div class="dash-plan">' +
       '<div class="dash-plan-head">' +
         '<h2>Study Plan</h2>' +
@@ -1573,14 +1790,10 @@ function dashboardHTML(stats, study, streaks){
       '</div>' +
       (!sessionFormOpen ? '<button class="session-add" data-action="session-add">+ Add Session</button>' : '') +
     '</div>' +
-
-    // Subjects
     '<div>' +
       '<div class="dash-section-title"><h2>Subjects</h2><span class="muted">'+stats.doneChapters+' of '+stats.total+' chapters</span></div>' +
       '<div class="dash-subjects">' + SUBJECTS.map(s => renderSubjectCard(s, stats)).join('') + '</div>' +
     '</div>' +
-
-    // Weekly + Motivation
     '<div class="dash-grid-2">' +
       '<div class="dash-weekly">' +
         '<div class="dash-section-title"><h2>This Week</h2><span class="muted">'+weekTotal.toFixed(1)+'h / '+weeklyTarget+'h</span></div>' +
@@ -1607,45 +1820,42 @@ function dashboardHTML(stats, study, streaks){
         '</div>' +
       '</div>' +
     '</div>' +
-
-    // Daily Goals
     '<div class="card">' +
       '<div class="dash-section-title"><h2>Today\'s Goals</h2><a href="#" data-action="goto-goals" style="font-size:12px;font-weight:700">View all →</a></div>' +
       (todayGoals.length === 0
         ? '<div class="empty" style="padding:14px;font-size:12.5px">No goals yet. <a href="#" data-action="goto-goals">Add one →</a></div>'
         : todayGoals.slice(0, 4).map(g =>
             '<div class="goal '+(g.done ? 'done' : '')+'" data-id="'+g.id+'">' +
-              '<button class="goal-check" data-action="goal-toggle" data-id="'+g.id+'">'+(g.done ? '✓' : '')+'</button>' +
+              '<button class="goal-check" data-action="goal-toggle" data-id="'+g.id+'">'+(g.done ? fa('fa-check') : '')+'</button>' +
               '<div class="goal-text">'+esc(g.text)+'</div>' +
             '</div>'
           ).join('') + (todayGoals.length > 4 ? '<div style="text-align:center;padding:8px;font-size:12px"><a href="#" data-action="goto-goals" style="color:var(--primary);font-weight:600">+'+(todayGoals.length - 4)+' more →</a></div>' : '')
       ) +
     '</div>' +
-
-    // Quick Notes
     '<div class="card">' +
       '<div class="dash-section-title"><h2>Quick Notes</h2></div>' +
       '<textarea class="input" data-action="quick-notes" rows="4" placeholder="Jot down formulas, doubts, reminders…">'+esc(state.quickNotes)+'</textarea>' +
     '</div>' +
-
-    // Show all stats
     '<details class="stats-details"'+(showAllStats ? ' open' : '')+'>' +
       '<summary>Show all stats</summary>' +
       '<div class="stat-grid">' +
-        statCard('📅','Days to Board Exam', daysExam, '8 Feb 2027') +
-        statCard('🏆','Best Streak', streaks.best + ' day' + (streaks.best === 1 ? '' : 's'), 'personal record') +
-        statCard('🗓️','Weekly Hours', study.week.toFixed(1) + 'h', 'last 7 days') +
-        statCard('📆','Monthly Hours', study.month.toFixed(1) + 'h', 'last 30 days') +
-        statCard('🎯', "Today's Goals", doneGoals + '/' + todayGoals.length, todayGoals.length ? Math.round(doneGoals/todayGoals.length*100) + '% done' : 'none set') +
-        statCard('🔄','Revision Completion', stats.revPct.toFixed(1) + '%', stats.revDone + '/' + stats.revTotal + ' checks') +
-        statCard('🔮','Predicted Completion', predStr, predSub) +
-        statCard('📈','Consistency Score', cons.toFixed(0) + '%', 'study days / last 30') +
-        statCard('⚡','Productivity Score', prod + '%', 'goals • revisions • consistency') +
+        statCard('fa-calendar-days','Days to Board Exam', daysExam, '8 Feb 2027') +
+        statCard('fa-trophy','Best Streak', streaks.best + ' day' + (streaks.best === 1 ? '' : 's'), 'personal record') +
+        statCard('fa-calendar-week','Weekly Hours', study.week.toFixed(1) + 'h', 'last 7 days') +
+        statCard('fa-calendar','Monthly Hours', study.month.toFixed(1) + 'h', 'last 30 days') +
+        statCard('fa-bullseye', "Today's Goals", doneGoals + '/' + todayGoals.length, todayGoals.length ? Math.round(doneGoals/todayGoals.length*100) + '% done' : 'none set') +
+        statCard('fa-rotate','Revision Completion', stats.revPct.toFixed(1) + '%', stats.revDone + '/' + stats.revTotal + ' checks') +
+        statCard('fa-wand-magic-sparkles','Predicted Completion', predStr, predSub) +
+        statCard('fa-chart-line','Consistency Score', cons.toFixed(0) + '%', 'study days / last 30') +
+        statCard('fa-bolt','Productivity Score', prod + '%', 'goals • revisions • consistency') +
       '</div>' +
     '</details>' +
   '</div>';
 }
 
+/* ============================================
+   SUBJECT / CHAPTER LIST
+============================================ */
 function chapterRow(subj, name, i){
   const d = getCh(subj.id, i);
   const st = STATUS[d.status];
@@ -1653,11 +1863,13 @@ function chapterRow(subj, name, i){
     '<div class="ch-num">'+pad(i+1)+'</div>' +
     '<div class="ch-name">'+esc(name)+'</div>' +
     '<select class="ch-status" data-action="ch-status" data-sid="'+subj.id+'" data-idx="'+i+'" style="color:'+st.color+';border-color:'+hexA(st.color,0.35)+'">' +
-      STATUS.map(s=>'<option value="'+s.v+'"'+(s.v===d.status?' selected':'')+'>'+s.icon+' '+s.label+'</option>').join('') +
+      STATUS.map(s=>'<option value="'+s.v+'"'+(s.v===d.status?' selected':'')+'>'+s.label+'</option>').join('') +
     '</select></div>' +
     '<div class="ch-bottom">' +
       REV_LABELS.map((lbl,j)=> '<label class="rev" title="'+lbl.title+'"><input type="checkbox" data-action="ch-rev" data-sid="'+subj.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
-      '<button type="button" class="notes-btn" data-action="toggle-notes">📝 Notes</button></div>' +
+      '<button type="button" class="notes-btn" data-action="toggle-notes">'+fa('fa-pen')+' Notes</button>' +
+      '<button type="button" class="open-hub-btn" data-action="open-hub" data-sid="'+subj.id+'" data-idx="'+i+'">'+fa('fa-arrow-up-right-from-square')+' Open Hub</button>' +
+    '</div>' +
     '<div class="ch-notes" hidden><textarea class="input" data-action="ch-notes" data-sid="'+subj.id+'" data-idx="'+i+'" placeholder="Notes for this chapter…">'+esc(d.notes)+'</textarea></div></div>';
 }
 
@@ -1666,7 +1878,7 @@ function subjectHTML(subj, stats){
   const searchVal = ui.search[subj.id] || '';
   const filterVal = ui.filter[subj.id] || 'all';
   return '<div class="page-head"><div><div class="page-title">' +
-    '<span class="page-icon" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+subj.icon+'</span>'+subj.name+'</div>' +
+    '<span class="page-icon" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+fa(subj.icon)+'</span>'+subj.name+'</div>' +
     '<div class="page-sub" id="subj-sub">'+p.done+' of '+subj.chapters.length+' chapters completed</div></div></div>' +
   '<div class="card subject-summary">' +
     '<div class="progress-wrap"><div class="progress-label"><span>Subject Progress</span><b id="subj-pct">'+p.pct.toFixed(0)+'%</b></div>' +
@@ -1674,10 +1886,10 @@ function subjectHTML(subj, stats){
     '<div class="mini-stats"><div><span id="subj-done">'+p.done+'</span><small>Completed</small></div>' +
     '<div><span id="subj-rem">'+(subj.chapters.length-p.done)+'</span><small>Remaining</small></div>' +
     '<div><span id="subj-rev">'+p.revPct.toFixed(0)+'%</span><small>Revision</small></div></div></div>' +
-  '<div class="rev-hint">R1 / R2 / R3 = revisions · PYQ = previous year questions · hover a checkbox for details</div>' +
-  '<div class="toolbar"><input class="input search" data-action="ch-search" data-sid="'+subj.id+'" placeholder="🔍 Search chapters…" value="'+esc(searchVal)+'">' +
+  '<div class="rev-hint">R1 / R2 / R3 = revisions · PYQ = previous year questions · Click "Open Hub" for full learning dashboard</div>' +
+  '<div class="toolbar"><input class="input search" data-action="ch-search" data-sid="'+subj.id+'" placeholder="Search chapters…" value="'+esc(searchVal)+'">' +
     '<select class="input filter" data-action="ch-filter" data-sid="'+subj.id+'"><option value="all"'+(filterVal==='all'?' selected':'')+'>All Chapters</option>' +
-      STATUS.map(s=>'<option value="'+s.v+'"'+(filterVal===String(s.v)?' selected':'')+'>'+s.icon+' '+s.label+'</option>').join('') +
+      STATUS.map(s=>'<option value="'+s.v+'"'+(filterVal===String(s.v)?' selected':'')+'>'+s.label+'</option>').join('') +
     '</select></div>' +
   '<div class="chapter-list" id="chlist-'+subj.id+'">'+subj.chapters.map((c,i)=>chapterRow(subj,c,i)).join('')+'</div>';
 }
@@ -1697,586 +1909,1158 @@ function filterChapters(sid){
   });
 }
 
+/* ============================================
+   CHAPTER LEARNING HUB
+============================================ */
+function getHubTab(subjId, idx){
+  const key = subjId + '_' + chapterSlug(subjId, idx);
+  return ui.hubTab[key] || 'overview';
+}
+function setHubTab(subjId, idx, tab){
+  const key = subjId + '_' + chapterSlug(subjId, idx);
+  ui.hubTab[key] = tab;
+}
+
+function renderChapterHub(subjId, idx){
+  const subj = SUBJECTS.find(s=>s.id===subjId);
+  if (!subj || !subj.chapters[idx]) return '<div class="empty">Chapter not found.</div>';
+  const chapterName = subj.chapters[idx];
+  const ch = getCh(subjId, idx);
+  const cdata = getChapterData(subjId, idx);
+  const prog = calcChapterProgress(cdata);
+  const status = STATUS[ch.status];
+  const tab = getHubTab(subjId, idx);
+  const hasPrev = idx > 0;
+  const hasNext = idx < subj.chapters.length - 1;
+
+  return '<div class="hub-header">' +
+      '<button class="btn back-btn" data-action="hub-back" data-sid="'+subjId+'">'+fa('fa-arrow-left')+' Back</button>' +
+      '<div class="hub-title-wrap">' +
+        '<div class="page-title">' +
+          '<span class="page-icon" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+fa(subj.icon)+'</span>' +
+          esc(chapterName) +
+        '</div>' +
+        '<div class="page-sub">'+subj.name+' • Chapter '+(idx+1)+' of '+subj.chapters.length+'</div>' +
+        '<div class="hub-status-badge" style="background:'+hexA(status.color,0.15)+';color:'+status.color+';border:1px solid '+hexA(status.color,0.3)+'">'+fa(status.icon)+' '+status.label+'</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        (hasPrev ? '<button class="btn" data-action="hub-nav" data-sid="'+subjId+'" data-idx="'+(idx-1)+'">'+fa('fa-chevron-left')+'</button>' : '') +
+        (hasNext ? '<button class="btn" data-action="hub-nav" data-sid="'+subjId+'" data-idx="'+(idx+1)+'">'+fa('fa-chevron-right')+'</button>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="hub-progress-card">' +
+      '<div class="hub-progress-top">' +
+        '<div class="hub-progress-title">Chapter Progress</div>' +
+        '<div class="hub-progress-pct">'+prog.pct+'%</div>' +
+      '</div>' +
+      '<div class="hub-progress-bar"><div class="hub-progress-fill" style="width:'+prog.pct+'%"></div></div>' +
+      '<div class="hub-progress-stats">' +
+        '<div class="hub-stat"><strong>'+prog.done+'/'+prog.total+'</strong><span>Tasks</span></div>' +
+        '<div class="hub-stat"><strong>'+(cdata.resources.length)+'</strong><span>Resources</span></div>' +
+        '<div class="hub-stat"><strong>'+(cdata.personalNotes.length)+'</strong><span>Notes</span></div>' +
+        '<div class="hub-stat"><strong>'+(cdata.tests.length)+'</strong><span>Tests</span></div>' +
+        '<div class="hub-stat"><strong>'+ch.rev.filter(x=>x).length+'/4</strong><span>Revisions</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hub-tabs">' +
+      '<button class="hub-tab '+(tab==='overview'?'active':'')+'" data-action="hub-tab" data-sid="'+subjId+'" data-idx="'+idx+'" data-tab="overview">'+fa('fa-circle-info')+' Overview</button>' +
+      '<button class="hub-tab '+(tab==='resources'?'active':'')+'" data-action="hub-tab" data-sid="'+subjId+'" data-idx="'+idx+'" data-tab="resources">'+fa('fa-folder-open')+' Resources</button>' +
+      '<button class="hub-tab '+(tab==='notes'?'active':'')+'" data-action="hub-tab" data-sid="'+subjId+'" data-idx="'+idx+'" data-tab="notes">'+fa('fa-note-sticky')+' My Notes</button>' +
+      '<button class="hub-tab '+(tab==='practice'?'active':'')+'" data-action="hub-tab" data-sid="'+subjId+'" data-idx="'+idx+'" data-tab="practice">'+fa('fa-flask-vial')+' Practice</button>' +
+      '<button class="hub-tab '+(tab==='revision'?'active':'')+'" data-action="hub-tab" data-sid="'+subjId+'" data-idx="'+idx+'" data-tab="revision">'+fa('fa-rotate')+' Revision</button>' +
+    '</div>' +
+    '<div class="hub-content">' + renderHubTab(tab, subj, idx, cdata, ch) + '</div>';
+}
+
+function renderHubTab(tab, subj, idx, cdata, ch){
+  if (tab === 'overview') return renderHubOverview(subj, idx, cdata, ch);
+  if (tab === 'resources') return renderHubResources(subj, idx, cdata);
+  if (tab === 'notes') return renderHubNotes(subj, idx, cdata);
+  if (tab === 'practice') return renderHubPractice(subj, idx, cdata, ch);
+  if (tab === 'revision') return renderHubRevision(subj, idx, cdata, ch);
+  return '';
+}
+
+function renderHubOverview(subj, idx, cdata, ch){
+  const prog = calcChapterProgress(cdata);
+  const testStats = calcTestStats(cdata);
+  const upcoming = cdata.revisionSchedule.filter(r => !r.done).slice(0,3);
+  const recentRes = cdata.resources.slice(-3).reverse();
+  const recentNotes = cdata.personalNotes.slice(-2).reverse();
+  return '<div class="grid-2">' +
+      // Checklist
+      '<div class="card">' +
+        '<div class="hub-section-head"><h3>'+fa('fa-list-check')+' Chapter Checklist</h3><span class="muted">'+prog.done+'/'+prog.total+'</span></div>' +
+        '<div class="checklist">' +
+          cdata.checklist.map(item =>
+            '<div class="check-item '+(item.done?'done':'')+'">' +
+              '<button class="check-box" data-action="hub-check-toggle" data-sid="'+subj.id+'" data-idx="'+idx+'" data-cid="'+item.id+'">'+(item.done ? fa('fa-check') : '')+'</button>' +
+              '<div class="check-text">'+esc(item.text)+'</div>' +
+              (item.custom ? '<button class="icon-btn sm danger" data-action="hub-check-del" data-sid="'+subj.id+'" data-idx="'+idx+'" data-cid="'+item.id+'">'+fa('fa-xmark')+'</button>' : '') +
+            '</div>'
+          ).join('') +
+        '</div>' +
+        '<form class="session-form" style="margin-top:12px" data-form="hub-check-add" data-sid="'+subj.id+'" data-idx="'+idx+'">' +
+          '<input type="text" class="input" name="text" placeholder="Add custom task…" required maxlength="100">' +
+          '<div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit">'+fa('fa-plus')+' Add</button></div>' +
+        '</form>' +
+      '</div>' +
+      // Quick stats + recent
+      '<div class="card">' +
+        '<div class="hub-section-head"><h3>'+fa('fa-chart-simple')+' Quick Stats</h3></div>' +
+        '<div style="display:grid;gap:10px;margin-bottom:14px">' +
+          '<div class="mini-stats" style="justify-content:space-between">' +
+            '<div><span>'+prog.pct+'%</span><small>Tasks</small></div>' +
+            '<div><span>'+(testStats.best != null ? testStats.best + '%' : '—')+'</span><small>Best Test</small></div>' +
+            '<div><span>'+ch.rev.filter(x=>x).length+'/4</span><small>Revision</small></div>' +
+          '</div>' +
+        '</div>' +
+        (recentRes.length ? '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-faint);margin-bottom:8px">Recent Resources</div>' + recentRes.map(r=>'<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)">'+fa((RESOURCE_CATEGORIES.find(c=>c.id===r.category)||{icon:'fa-file'}).icon)+' '+esc(r.title)+'</div>').join('') : '') +
+        (recentNotes.length ? '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-faint);margin:12px 0 8px">Recent Notes</div>' + recentNotes.map(n=>'<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)">'+fa('fa-note-sticky')+' '+esc(n.title)+'</div>').join('') : '') +
+        (upcoming.length ? '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-faint);margin:12px 0 8px">Upcoming Revision</div>' + upcoming.map(r=>'<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)">'+fa('fa-clock')+' '+formatDate(r.date)+' — '+esc(r.note || 'Revision')+'</div>').join('') : '') +
+      '</div>' +
+    '</div>' +
+    // Status quick switcher
+    '<div class="card" style="margin-top:16px">' +
+      '<div class="hub-section-head"><h3>'+fa('fa-tags')+' Chapter Status</h3></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        STATUS.map(s => '<button class="btn'+(s.v===ch.status?' primary':'')+'" data-action="hub-status" data-sid="'+subj.id+'" data-idx="'+idx+'" data-status="'+s.v+'" style="'+(s.v===ch.status?'':'border-color:'+hexA(s.color,0.4)+';color:'+s.color)+'">'+fa(s.icon)+' '+s.label+'</button>').join('') +
+      '</div>' +
+    '</div>' +
+    // Legacy R1-R4 checkboxes
+    '<div class="card" style="margin-top:16px">' +
+      '<div class="hub-section-head"><h3>'+fa('fa-rotate')+' Revision Checks (R1–PYQ)</h3></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        REV_LABELS.map((lbl,j)=> '<label class="rev" title="'+lbl.title+'" style="padding:9px 14px;font-size:12px"><input type="checkbox" data-action="hub-ch-rev" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rev="'+j+'"'+(ch.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
+      '</div>' +
+    '</div>';
+}
+
+function renderHubResources(subj, idx, cdata){
+  const filterKey = subj.id + '_' + chapterSlug(subj.id, idx);
+  const activeCat = ui.hubFilter[filterKey] || 'all';
+  const filtered = activeCat === 'all' ? cdata.resources : cdata.resources.filter(r => r.category === activeCat);
+  const catIcons = {};
+  RESOURCE_CATEGORIES.forEach(c => catIcons[c.id] = c.icon);
+
+  return '<div class="hub-section-head">' +
+      '<h3>'+fa('fa-folder-open')+' Resources ('+cdata.resources.length+')</h3>' +
+      '<button class="btn primary" data-action="hub-resource-add" data-sid="'+subj.id+'" data-idx="'+idx+'">'+fa('fa-plus')+' Add Resource</button>' +
+    '</div>' +
+    '<div class="cat-filters">' +
+      '<button class="cat-filter '+(activeCat==='all'?'active':'')+'" data-action="hub-res-filter" data-sid="'+subj.id+'" data-idx="'+idx+'" data-cat="all">'+fa('fa-layer-group')+' All</button>' +
+      RESOURCE_CATEGORIES.map(c => {
+        const count = cdata.resources.filter(r=>r.category===c.id).length;
+        return '<button class="cat-filter '+(activeCat===c.id?'active':'')+'" data-action="hub-res-filter" data-sid="'+subj.id+'" data-idx="'+idx+'" data-cat="'+c.id+'">'+fa(c.icon)+' '+esc(c.name)+(count?' ('+count+')':'')+'</button>';
+      }).join('') +
+    '</div>' +
+    (filtered.length === 0
+      ? '<div class="empty">No resources yet. Click "Add Resource" to save links, videos, PDFs and more.</div>'
+      : '<div class="resource-grid">' + filtered.map(r => {
+          const cat = RESOURCE_CATEGORIES.find(c=>c.id===r.category) || {name:'Other', icon:'fa-file'};
+          return '<div class="resource-card">' +
+            '<div class="resource-card-top">' +
+              '<div class="resource-icon">'+fa(cat.icon)+'</div>' +
+              '<div class="resource-info">' +
+                '<div class="resource-title">'+esc(r.title)+'</div>' +
+                '<div class="resource-cat">'+esc(cat.name)+'</div>' +
+              '</div>' +
+            '</div>' +
+            (r.desc ? '<div class="resource-desc">'+esc(r.desc)+'</div>' : '') +
+            '<div class="resource-date">'+fa('fa-calendar')+' Added '+formatDate(dateStr(new Date(r.dateAdded || Date.now())))+'</div>' +
+            '<div class="resource-actions">' +
+              (isValidUrl(r.url)
+                ? '<a class="btn primary" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+fa('fa-arrow-up-right-from-square')+' Open</a>'
+                : '<button class="btn" disabled>'+fa('fa-triangle-exclamation')+' Invalid URL</button>') +
+              '<button class="btn" data-action="hub-resource-edit" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rid="'+r.id+'">'+fa('fa-pen')+' Edit</button>' +
+              '<button class="btn danger" data-action="hub-resource-del" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rid="'+r.id+'">'+fa('fa-trash')+'</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>');
+}
+
+function renderHubNotes(subj, idx, cdata){
+  return '<div class="hub-section-head">' +
+      '<h3>'+fa('fa-note-sticky')+' Personal Notes ('+cdata.personalNotes.length+')</h3>' +
+      '<button class="btn primary" data-action="hub-note-add" data-sid="'+subj.id+'" data-idx="'+idx+'">'+fa('fa-plus')+' New Note</button>' +
+    '</div>' +
+    (cdata.personalNotes.length === 0
+      ? '<div class="empty">No notes yet. Write definitions, doubts and key concepts here.</div>'
+      : cdata.personalNotes.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(n =>
+          '<div class="note-card">' +
+            '<div class="note-card-head">' +
+              '<div class="note-card-title">'+fa('fa-note-sticky')+' '+esc(n.title || 'Untitled')+'</div>' +
+              '<div class="note-card-meta">'+formatDate(dateStr(new Date(n.updatedAt || Date.now())))+'</div>' +
+              '<button class="icon-btn sm" data-action="hub-note-edit" data-sid="'+subj.id+'" data-idx="'+idx+'" data-nid="'+n.id+'">'+fa('fa-pen')+'</button>' +
+              '<button class="icon-btn sm danger" data-action="hub-note-del" data-sid="'+subj.id+'" data-idx="'+idx+'" data-nid="'+n.id+'">'+fa('fa-trash')+'</button>' +
+            '</div>' +
+            '<div class="note-card-body">'+esc(n.content)+'</div>' +
+          '</div>'
+        ).join(''));
+}
+
+function renderHubPractice(subj, idx, cdata, ch){
+  const testStats = calcTestStats(cdata);
+  return '<div class="hub-section-head">' +
+      '<h3>'+fa('fa-flask-vial')+' Chapter Test Tracker</h3>' +
+      '<button class="btn primary" data-action="hub-test-add" data-sid="'+subj.id+'" data-idx="'+idx+'">'+fa('fa-plus')+' Record Test</button>' +
+    '</div>' +
+    '<div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
+      '<div class="mini-stats" style="flex:1;min-width:200px">' +
+        '<div><span>'+(testStats.count||0)+'</span><small>Tests Taken</small></div>' +
+        '<div><span>'+(testStats.best != null ? testStats.best + '%' : '—')+'</span><small>Best</small></div>' +
+        '<div><span>'+(testStats.avg != null ? testStats.avg + '%' : '—')+'</span><small>Average</small></div>' +
+      '</div>' +
+    '</div>' +
+    (cdata.tests.length === 0
+      ? '<div class="empty">No tests recorded yet. Add your first test above.</div>'
+      : '<div class="test-list">' + cdata.tests.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(t => {
+          const pct = t.totalMarks > 0 ? Math.round((t.obtainedMarks / t.totalMarks) * 100) : 0;
+          const col = pct >= 75 ? '#4ADE80' : pct >= 50 ? '#FBBF24' : '#F87171';
+          return '<div class="test-card">' +
+            '<div class="test-score" style="background:'+hexA(col,0.15)+';color:'+col+'">'+pct+'%</div>' +
+            '<div class="test-body">' +
+              '<div class="test-name">'+esc(t.name)+'</div>' +
+              '<div class="test-meta">'+esc(t.obtainedMarks)+'/'+esc(t.totalMarks)+' marks · '+formatDate(t.date)+'</div>' +
+              (t.remarks ? '<div class="test-remarks">"'+esc(t.remarks)+'"</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:6px">' +
+              '<button class="icon-btn sm" data-action="hub-test-edit" data-sid="'+subj.id+'" data-idx="'+idx+'" data-tid="'+t.id+'">'+fa('fa-pen')+'</button>' +
+              '<button class="icon-btn sm danger" data-action="hub-test-del" data-sid="'+subj.id+'" data-idx="'+idx+'" data-tid="'+t.id+'">'+fa('fa-trash')+'</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>');
+}
+
+function renderHubRevision(subj, idx, cdata, ch){
+  const todayStr_ = todayStr();
+  const upcoming = cdata.revisionSchedule.filter(r => !r.done).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const completed = cdata.revisionSchedule.filter(r => r.done).sort((a,b)=>(b.completedAt||0)-(a.completedAt||0));
+  return '<div class="hub-section-head">' +
+      '<h3>'+fa('fa-rotate')+' Revision Schedule</h3>' +
+      '<button class="btn primary" data-action="hub-rev-add" data-sid="'+subj.id+'" data-idx="'+idx+'">'+fa('fa-plus')+' Schedule Revision</button>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:16px">' +
+      '<div class="hub-section-head"><h3>'+fa('fa-check-double')+' Quick Revision Checks</h3></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        REV_LABELS.map((lbl,j)=> '<label class="rev" title="'+lbl.title+'" style="padding:9px 14px;font-size:12px"><input type="checkbox" data-action="hub-ch-rev" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rev="'+j+'"'+(ch.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:16px">' +
+      '<div class="hub-section-head"><h3>'+fa('fa-calendar-day')+' Upcoming ('+upcoming.length+')</h3></div>' +
+      (upcoming.length === 0 ? '<div class="empty" style="padding:14px">No upcoming revisions scheduled.</div>' :
+        '<div class="rev-schedule">' + upcoming.map(r => {
+          const overdue = r.date < todayStr_;
+          return '<div class="rev-sched-item '+(overdue?'overdue':'')+'">' +
+            '<div class="rev-sched-body">' +
+              '<div class="rev-sched-date">'+fa('fa-calendar')+' '+formatDate(r.date)+'</div>' +
+              '<div class="rev-sched-note">'+esc(r.note || 'Revision session')+'</div>' +
+            '</div>' +
+            '<span class="rev-sched-badge" style="background:'+(overdue?'rgba(248,113,113,0.15)':'rgba(251,191,36,0.15)')+';color:'+(overdue?'var(--red)':'var(--yellow)')+'">'+(overdue?'Overdue':'Upcoming')+'</span>' +
+            '<button class="btn primary" data-action="hub-rev-complete" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rid="'+r.id+'">'+fa('fa-check')+' Mark Done</button>' +
+            '<button class="icon-btn sm danger" data-action="hub-rev-del" data-sid="'+subj.id+'" data-idx="'+idx+'" data-rid="'+r.id+'">'+fa('fa-trash')+'</button>' +
+          '</div>';
+        }).join('') + '</div>') +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="hub-section-head"><h3>'+fa('fa-clock-rotate-left')+' History ('+completed.length+')</h3></div>' +
+      (completed.length === 0 ? '<div class="empty" style="padding:14px">No completed revisions yet.</div>' :
+        '<div class="rev-schedule">' + completed.slice(0,10).map(r =>
+          '<div class="rev-sched-item done">' +
+            '<div class="rev-sched-body">' +
+              '<div class="rev-sched-date">'+fa('fa-circle-check')+' '+formatDate(r.date)+'</div>' +
+              '<div class="rev-sched-note">'+esc(r.note || 'Revision session')+'</div>' +
+            '</div>' +
+            '<span class="rev-sched-badge" style="background:rgba(74,222,128,0.15);color:var(--green)">Done</span>' +
+          '</div>'
+        ).join('') + '</div>') +
+    '</div>';
+}
+
+/* ============================================
+   OTHER PAGES
+============================================ */
 function goalRow(g){
   return '<div class="goal'+(g.done?' done':'')+'" data-id="'+g.id+'">' +
-    '<button class="goal-check" data-action="goal-toggle" data-id="'+g.id+'">'+(g.done?'✓':'')+'</button>' +
+    '<button class="goal-check" data-action="goal-toggle" data-id="'+g.id+'">'+(g.done?fa('fa-check'):'')+'</button>' +
     '<div class="goal-text">'+esc(g.text)+'</div>' +
-    '<button class="icon-btn sm" data-action="goal-edit" data-id="'+g.id+'">✏️</button>' +
-    '<button class="icon-btn sm danger" data-action="goal-del" data-id="'+g.id+'">🗑️</button></div>';
+    '<button class="icon-btn sm" data-action="goal-edit" data-id="'+g.id+'">'+fa('fa-pen')+'</button>' +
+    '<button class="icon-btn sm danger" data-action="goal-del" data-id="'+g.id+'">'+fa('fa-trash')+'</button></div>';
 }
 
 function goalsHTML(){
   const list = state.goals.filter(g=>g.date===goalDate).sort((a,b)=>a.created-b.created);
   const done = list.filter(g=>g.done).length;
-  return '<div class="page-head"><div><div class="page-title">✅ Daily Goals</div>' +
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-check-circle')+' Daily Goals</div>' +
     '<div class="page-sub">Stay focused. One task at a time.</div></div></div>' +
   '<div class="card" style="margin-bottom:16px"><form class="goal-form" data-form="goal-add">' +
     '<input type="date" class="input" name="date" value="'+goalDate+'" data-action="goal-date">' +
-    '<input type="text" class="input grow" name="text" placeholder="Add a goal (e.g. Solve 30 MCQs)" required>' +
-    '<button class="btn primary" type="submit">+ Add Goal</button></form></div>' +
-  '<div class="stat-grid">' +
-    statCard('🎯','Goals for '+formatDate(goalDate), list.length, '') +
-    statCard('✅','Completed', done, list.length ? Math.round(done/list.length*100)+'%' : '') +
-    statCard('⏳','Pending', list.length-done, '') + '</div>' +
-  '<div class="card"><div class="card-head"><h3>Goal List</h3><span class="muted">'+formatDate(goalDate)+'</span></div>' +
-    (list.length ? list.map(goalRow).join('') : '<div class="empty">No goals for this date. Add one above!</div>') + '</div>';
+    '<input type="text" class="input grow" name="text" placeholder="Add a goal (e.g. Solve 30 MCQs)" required maxlength="140">' +
+    '<button class="btn primary" type="submit">'+fa('fa-plus')+' Add Goal</button>' +
+  '</form></div>' +
+  '<div class="card">' +
+    '<div class="card-head"><h3>'+(list.length ? list.length+' goal'+(list.length>1?'s':'')+' · '+done+' done' : 'No goals yet')+'</h3>' +
+      '<span class="muted">'+formatDate(goalDate)+'</span></div>' +
+    (list.length === 0 ? '<div class="empty">Add your first goal above.</div>' : list.map(goalRow).join('')) +
+  '</div>';
 }
 
-function revisionHTML(stats){
-  return '<div class="page-head"><div><div class="page-title">📚 Revision Tracker</div>' +
-    '<div class="page-sub">Three revisions + PYQ for every chapter.</div></div></div>' +
-  '<div class="stat-grid">' +
-    statCard('🔄','Revision Completion', stats.revPct.toFixed(1)+'%', 'across all chapters', 'rev-pct') +
-    statCard('✅','Revisions Done', stats.revDone, 'of '+stats.revTotal+' checks', 'rev-done') +
-    statCard('⏳','Pending Revisions', stats.revTotal-stats.revDone, 'keep going', 'rev-pending') + '</div>' +
-  SUBJECTS.map(s=>{
+function revisionHTML(){
+  const stats = getStats();
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-book-open')+' Revision Tracker</div>' +
+    '<div class="page-sub">Complete R1, R2, R3 and PYQ passes for every chapter.</div></div></div>' +
+  '<div class="card" style="margin-bottom:16px">' +
+    '<div class="card-head"><h3>Overall Revision</h3><b id="rev-pct">'+stats.revPct.toFixed(1)+'%</b></div>' +
+    '<div class="progress-track" style="margin-bottom:12px"><div class="progress-fill" style="width:'+stats.revPct+'%"></div></div>' +
+    '<div class="mini-stats"><div><span id="rev-done">'+stats.revDone+'</span><small>Done</small></div>' +
+    '<div><span id="rev-pending">'+(stats.revTotal-stats.revDone)+'</span><small>Pending</small></div>' +
+    '<div><span>'+stats.revTotal+'</span><small>Total</small></div></div></div>' +
+  SUBJECTS.map(s => {
     const p = stats.per[s.id];
-    return '<div class="card rev-subject"><div class="card-head"><h3>'+s.icon+' '+s.name+'</h3>' +
-      '<span class="muted" data-revcount="'+s.id+'">'+p.revDone+'/'+p.revTotal+' • '+p.revPct.toFixed(0)+'%</span></div>' +
-      s.chapters.map((c,i)=>{
+    return '<div class="card" style="margin-bottom:14px">' +
+      '<div class="card-head"><h3>'+fa(s.icon)+' '+s.name+'</h3><span class="muted" data-revcount="'+s.id+'">'+p.revDone+'/'+p.revTotal+' • '+p.revPct.toFixed(0)+'%</span></div>' +
+      '<div class="progress-track" style="margin-bottom:12px"><div class="progress-fill" style="width:'+p.revPct+'%;background:'+s.color+'"></div></div>' +
+      s.chapters.map((c,i) => {
         const d = getCh(s.id,i);
-        return '<div class="rev-row"><span class="rev-name">'+esc(c)+'</span><div class="rev-checks">' +
-          REV_LABELS.map((lbl,j)=> '<label title="'+lbl.title+'"><input type="checkbox" data-action="ch-rev" data-sid="'+s.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+'><span>'+lbl.short+'</span></label>').join('') +
-          '</div></div>';
-      }).join('') + '</div>';
+        return '<div class="rev-row" style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;border-bottom:1px solid var(--border);flex-wrap:wrap">' +
+          '<div class="rev-name" style="flex:1;font-size:13px;min-width:140px">'+esc(c)+'</div>' +
+          '<div class="rev-checks" style="display:flex;gap:6px;flex-wrap:wrap">' +
+            REV_LABELS.map((lbl,j) => '<label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-dim);padding:3px 8px;border-radius:7px;background:var(--glass-2);border:1px solid var(--border);cursor:pointer;font-weight:600"><input type="checkbox" data-action="ch-rev" data-sid="'+s.id+'" data-idx="'+i+'" data-rev="'+j+'"'+(d.rev[j]?' checked':'')+' style="accent-color:var(--primary);width:12px;height:12px;margin:0"><span>'+lbl.short+'</span></label>').join('') +
+          '</div>' +
+          '<button class="open-hub-btn" data-action="open-hub" data-sid="'+s.id+'" data-idx="'+i+'" style="font-size:10.5px;padding:4px 9px">'+fa('fa-arrow-up-right-from-square')+'</button>' +
+        '</div>';
+      }).join('') +
+    '</div>';
   }).join('');
 }
 
-function streakHTML(stats, study, streaks){
-  const cons = consistencyScore(study);
-  const prod = productivityScore(stats, study);
-  const today = new Date(); today.setHours(0,0,0,0);
+function streakHTML(){
+  const streaks = getStreaks();
+  const study = getStudy();
   const cells = [];
-  for(let i=69;i>=0;i--){
-    const d = new Date(today.getTime()-i*86400000);
-    const ds = dateStr(d);
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 29; i >= 0; i--) {
+    const ds = dateStr(new Date(today.getTime() - i*86400000));
     const h = study.byDate[ds] || 0;
-    let level = 0;
-    if(h>0 && h<1) level = 1;
-    else if(h>=1 && h<2.5) level = 2;
-    else if(h>=2.5 && h<4.5) level = 3;
-    else if(h>=4.5) level = 4;
-    cells.push('<div class="heat-cell l'+level+'" title="'+formatDate(ds)+' — '+h.toFixed(1)+'h"></div>');
+    const lvl = h === 0 ? 0 : h < 1 ? 1 : h < 2 ? 2 : h < 4 ? 3 : 4;
+    cells.push('<div class="heat-cell l'+lvl+'" title="'+formatDate(ds)+' — '+h.toFixed(1)+'h"></div>');
   }
-  return '<div class="page-head"><div><div class="page-title">🔥 Study Streak</div>' +
-    '<div class="page-sub">Consistency beats intensity. Show up every day.</div></div></div>' +
-  '<div class="stat-grid">' +
-    statCard('🔥','Current Streak', streaks.current+' day'+(streaks.current===1?'':'s'), 'keep the fire alive') +
-    statCard('🏆','Best Streak', streaks.best+' day'+(streaks.best===1?'':'s'), 'personal record') +
-    statCard('📈','Consistency Score', cons.toFixed(0)+'%', 'last 30 days') +
-    statCard('⚡','Productivity Score', prod+'%', 'goals • revisions • consistency') +
-    statCard('⏱️','Today', study.today.toFixed(1)+'h', 'studied so far') + '</div>' +
-  '<div class="card"><div class="card-head"><h3>Last 70 Days</h3><span class="muted">Hover a cell for details</span></div>' +
-    '<div class="heatmap">'+cells.join('')+'</div>' +
-    '<div class="heat-legend"><span>Less</span>' +
-      '<div class="heat-cell l0"></div><div class="heat-cell l1"></div><div class="heat-cell l2"></div>' +
-      '<div class="heat-cell l3"></div><div class="heat-cell l4"></div><span>More</span></div></div>';
-}
-
-function logsHTML(study){
-  const logs = [...state.logs].sort((a,b)=> b.date.localeCompare(a.date) || (b.created||0)-(a.created||0));
-  const opts = SUBJECTS.map(s=>'<option value="'+s.id+'">'+s.icon+' '+s.name+'</option>').join('');
-  return '<div class="page-head"><div><div class="page-title">📝 Study Logs</div>' +
-    '<div class="page-sub">Track every hour you put in.</div></div></div>' +
-  '<div class="card" style="margin-bottom:16px"><form class="goal-form" data-form="log-add">' +
-    '<input type="date" class="input" name="date" value="'+todayStr()+'">' +
-    '<select class="input" name="subject">'+opts+'</select>' +
-    '<input type="number" class="input" name="hours" min="0.25" step="0.25" placeholder="Hours" required style="max-width:120px">' +
-    '<button class="btn primary" type="submit">+ Log Study</button></form></div>' +
-  '<div class="stat-grid">' +
-    statCard('☀️','Today', study.today.toFixed(1)+'h', '') +
-    statCard('📅','This Week', study.week.toFixed(1)+'h', 'last 7 days') +
-    statCard('🗓️','This Month', study.month.toFixed(1)+'h', 'last 30 days') +
-    statCard('📆','This Year', study.year.toFixed(1)+'h', new Date().getFullYear()) +
-    statCard('⏱️','Total', study.total.toFixed(1)+'h', 'all-time') + '</div>' +
-  '<div class="card"><div class="card-head"><h3>Study History</h3><span class="muted">'+logs.length+' entries</span></div>' +
-    '<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Subject</th><th>Hours</th><th></th></tr></thead><tbody>' +
-    (logs.length ? logs.map(l=>{
-      const s = SUBJECTS.find(x=>x.id===l.subject) || { name:l.subject, icon:'', color:'#888' };
-      return '<tr><td>'+formatDate(l.date)+'</td><td><span class="dot" style="background:'+s.color+'"></span>'+s.icon+' '+esc(s.name)+'</td>' +
-        '<td><b>'+Number(l.hours).toFixed(2)+'h</b></td>' +
-        '<td style="text-align:right"><button class="icon-btn sm danger" data-action="log-del" data-id="'+l.id+'">✕</button></td></tr>';
-    }).join('') : '<tr><td colspan="4" class="empty">No study logs yet. Add your first session above!</td></tr>') +
-    '</tbody></table></div></div>';
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-fire')+' Study Streak</div>' +
+    '<div class="page-sub">Consistency is your superpower.</div></div></div>' +
+    '<div class="stat-grid">' +
+      statCard('fa-fire','Current Streak', streaks.current + ' day' + (streaks.current===1?'':'s'), '') +
+      statCard('fa-trophy','Best Streak', streaks.best + ' day' + (streaks.best===1?'':'s'), '') +
+      statCard('fa-clock','Total Hours', study.total.toFixed(1) + 'h', '') +
+      statCard('fa-calendar-week','This Week', study.week.toFixed(1) + 'h', '') +
+      statCard('fa-calendar','This Month', study.month.toFixed(1) + 'h', '') +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-head"><h3>Last 30 Days</h3><span class="muted">Daily study hours</span></div>' +
+      '<div class="heatmap">'+cells.join('')+'</div>' +
+      '<div class="heat-legend">Less '+[0,1,2,3,4].map(l=>'<div class="heat-cell l'+l+'"></div>').join('')+' More</div>' +
+    '</div>';
 }
 
 function analyticsHTML(){
-  return '<div class="page-head"><div><div class="page-title">📊 Analytics</div>' +
-    '<div class="page-sub">Your study data, visualised.</div></div></div>' +
-  '<div class="chart-grid">' +
-    '<div class="card"><div class="card-head"><h3>Subject Progress</h3></div><div class="chart-box"><canvas id="chart-subj-progress"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Daily Study Hours (14 days)</h3></div><div class="chart-box"><canvas id="chart-daily"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Weekly Study Hours</h3></div><div class="chart-box"><canvas id="chart-weekly"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Monthly Study Hours</h3></div><div class="chart-box"><canvas id="chart-monthly"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Subject-wise Study Time</h3></div><div class="chart-box"><canvas id="chart-subj-time"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Revision Completion</h3></div><div class="chart-box"><canvas id="chart-rev"></canvas></div></div>' +
-  '</div>' +
-  '<div id="chartFallback" class="card" style="display:none;margin-top:16px">Charts require Chart.js.</div>';
+  const stats = getStats();
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-chart-line')+' Analytics</div>' +
+    '<div class="page-sub">Deep dive into your progress.</div></div></div>' +
+    '<div class="chart-grid" style="margin-bottom:16px">' +
+      '<div class="card"><div class="card-head"><h3>Subject Progress</h3></div><div class="chart-box"><canvas id="chart-subj"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>Weekly Study Hours</h3></div><div class="chart-box"><canvas id="chart-week"></canvas></div></div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-head"><h3>Subject Breakdown</h3></div>' +
+      '<div class="table-wrap"><table class="table">' +
+        '<thead><tr><th>Subject</th><th>Completed</th><th>Progress</th><th>Revision</th><th>Mastered</th></tr></thead>' +
+        '<tbody>' + SUBJECTS.map(s => {
+          const p = stats.per[s.id];
+          return '<tr><td><span class="dot" style="background:'+s.color+'"></span>'+fa(s.icon)+' '+s.name+'</td>' +
+            '<td>'+p.done+' / '+p.total+'</td>' +
+            '<td>'+p.pct.toFixed(0)+'%</td>' +
+            '<td>'+p.revPct.toFixed(0)+'%</td>' +
+            '<td>'+p.mastered+'</td></tr>';
+        }).join('') + '</tbody>' +
+      '</table></div>' +
+    '</div>';
 }
 
-function afterAnalytics(stats, study){
-  if(typeof Chart === 'undefined'){ const fb = $('chartFallback'); if(fb) fb.style.display = 'block'; return; }
+function drawCharts(){
   destroyCharts();
-  const isDark = document.documentElement.dataset.theme !== 'light';
-  Chart.defaults.color = isDark ? '#9AA3B5' : '#5A6577';
-  Chart.defaults.borderColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(16,19,27,0.08)';
-  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
-  Chart.defaults.font.size = 11.5;
-  Chart.defaults.animation = { duration: 450 };
-  const labels = SUBJECTS.map(s=>s.name);
-  const colors = SUBJECTS.map(s=>s.color);
-  const grid = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(16,19,27,0.08)';
-
-  charts.sp = new Chart($('chart-subj-progress'), {
-    type:'bar', data:{ labels, datasets:[{ data: SUBJECTS.map(s=>+stats.per[s.id].pct.toFixed(1)),
-      backgroundColor: colors.map(c=>hexA(c,0.65)), borderColor: colors, borderWidth:1.5, borderRadius:8, barThickness:26 }]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, max:100, ticks:{ callback:v=>v+'%' }, grid:{ color:grid } }, x:{ grid:{ display:false } } } }
-  });
-
-  const today = new Date(); today.setHours(0,0,0,0);
-  const dLabels = [], dData = [];
-  for(let i=13;i>=0;i--){
-    const d = new Date(today.getTime()-i*86400000);
-    dLabels.push(d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
-    dData.push(+(study.byDate[dateStr(d)]||0).toFixed(2));
+  const stats = getStats();
+  const study = getStudy();
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const gridColor = dark ? 'rgba(255,255,255,0.06)' : 'rgba(16,19,27,0.08)';
+  const textColor = dark ? '#9AA3B5' : '#5A6577';
+  const cs = $('chart-subj');
+  if (cs) {
+    charts.subj = new Chart(cs, {
+      type: 'doughnut',
+      data: {
+        labels: SUBJECTS.map(s=>s.name),
+        datasets: [{ data: SUBJECTS.map(s=>stats.per[s.id].pct.toFixed(1)), backgroundColor: SUBJECTS.map(s=>s.color), borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '65%',
+        plugins: { legend: { position: 'bottom', labels: { color: textColor, font: { size: 11, weight: '600' }, padding: 12 } } } }
+    });
   }
-  charts.daily = new Chart($('chart-daily'), {
-    type:'line', data:{ labels:dLabels, datasets:[{ data:dData, borderColor:'#A78BFA', backgroundColor:hexA('#A78BFA',0.18),
-      fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#A78BFA', borderWidth:2 }]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, ticks:{ callback:v=>v+'h' }, grid:{ color:grid } }, x:{ grid:{ display:false }, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:7 } } } }
-  });
-
-  const wLabels = [], wData = [];
-  for(let i=7;i>=0;i--){
-    const end = new Date(today.getTime()-i*7*86400000);
-    const start = new Date(end.getTime()-6*86400000);
-    const s = dateStr(start), e = dateStr(end);
-    let sum = 0;
-    Object.keys(study.byDate).forEach(d=>{ if(d>=s && d<=e) sum += study.byDate[d]; });
-    wLabels.push(start.toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
-    wData.push(+sum.toFixed(2));
+  const cw = $('chart-week');
+  if (cw) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const labels = [], data = [];
+    for (let i = 6; i >= 0; i--) {
+      const ds = dateStr(new Date(today.getTime() - i*86400000));
+      labels.push(parseDate(ds).toLocaleDateString('en-IN',{weekday:'short'}));
+      data.push(+(study.byDate[ds] || 0).toFixed(1));
+    }
+    charts.week = new Chart(cw, {
+      type: 'bar',
+      data: { labels, datasets: [{ label: 'Hours', data, backgroundColor: 'rgba(167,139,250,0.7)', borderRadius: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } },
+          y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } }, beginAtZero: true }
+        }
+      }
+    });
   }
-  charts.weekly = new Chart($('chart-weekly'), {
-    type:'bar', data:{ labels:wLabels, datasets:[{ data:wData, backgroundColor:hexA('#60A5FA',0.7), borderColor:'#60A5FA',
-      borderWidth:1.5, borderRadius:8, barThickness:22 }]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, ticks:{ callback:v=>v+'h' }, grid:{ color:grid } }, x:{ grid:{ display:false }, ticks:{ maxRotation:0, autoSkip:false, font:{ size:10 } } } } }
-  });
+}
 
-  const mLabels = [], mData = [];
-  const nowY = today.getFullYear(), nowM = today.getMonth();
-  for(let i=5;i>=0;i--){
-    const d = new Date(nowY, nowM-i, 1);
-    const prefix = d.getFullYear()+'-'+pad(d.getMonth()+1);
-    let sum = 0;
-    Object.keys(study.byDate).forEach(k=>{ if(k.indexOf(prefix)===0) sum += study.byDate[k]; });
-    mLabels.push(d.toLocaleDateString('en-IN',{month:'short',year:'numeric'}));
-    mData.push(+sum.toFixed(2));
-  }
-  charts.monthly = new Chart($('chart-monthly'), {
-    type:'bar', data:{ labels:mLabels, datasets:[{ data:mData, backgroundColor:hexA('#2DD4BF',0.7), borderColor:'#2DD4BF',
-      borderWidth:1.5, borderRadius:8, barThickness:30 }]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, ticks:{ callback:v=>v+'h' }, grid:{ color:grid } }, x:{ grid:{ display:false } } } }
-  });
-
-  const subjHours = SUBJECTS.map(s=>{
-    let h = 0;
-    state.logs.forEach(l=>{ if(l.subject===s.id) h += Number(l.hours)||0; });
-    return +h.toFixed(2);
-  });
-  charts.time = new Chart($('chart-subj-time'), {
-    type:'doughnut', data:{ labels, datasets:[{ data: subjHours, backgroundColor: colors.map(c=>hexA(c,0.75)),
-      borderColor: colors, borderWidth:1.5, hoverOffset:8 }]},
-    options:{ responsive:true, maintainAspectRatio:false, cutout:'62%',
-      plugins:{ legend:{ position:'bottom', labels:{ padding:14, usePointStyle:true, pointStyle:'circle' } } } }
-  });
-
-  charts.rev = new Chart($('chart-rev'), {
-    type:'bar', data:{ labels, datasets:[{ data: SUBJECTS.map(s=>+stats.per[s.id].revPct.toFixed(1)),
-      backgroundColor: colors.map(c=>hexA(c,0.65)), borderColor: colors, borderWidth:1.5, borderRadius:8, barThickness:26 }]},
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, max:100, ticks:{ callback:v=>v+'%' }, grid:{ color:grid } }, x:{ grid:{ display:false } } } }
-  });
+function logsHTML(){
+  const logs = state.logs.slice().sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.created||0) - (a.created||0));
+  const total = logs.reduce((s,l)=>s+(Number(l.hours)||0),0);
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-pen-to-square')+' Study Logs</div>' +
+    '<div class="page-sub">Log study hours to build your streak. Total: '+total.toFixed(1)+'h</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px">' +
+      '<form class="goal-form" data-form="log-add">' +
+        '<input type="date" class="input" name="date" value="'+todayStr()+'" required>' +
+        '<input type="text" class="input grow" name="subject" placeholder="Subject / topic (e.g. Physics — Rotational Dynamics)" required maxlength="80">' +
+        '<input type="number" class="input" name="hours" placeholder="Hours" min="0.25" max="24" step="0.25" required style="min-width:110px;width:auto">' +
+        '<button class="btn primary" type="submit">'+fa('fa-plus')+' Log</button>' +
+      '</form>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-head"><h3>History</h3><span class="muted">'+logs.length+' entries</span></div>' +
+      (logs.length === 0 ? '<div class="empty">No logs yet.</div>' :
+        '<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Subject</th><th>Hours</th><th></th></tr></thead><tbody>' +
+        logs.map(l => '<tr><td>'+formatDate(l.date)+'</td><td>'+esc(l.subject)+'</td><td>'+esc(l.hours)+'h</td>' +
+          '<td style="text-align:right"><button class="icon-btn sm danger" data-action="log-del" data-id="'+l.id+'">'+fa('fa-trash')+'</button></td></tr>').join('') +
+        '</tbody></table></div>') +
+    '</div>';
 }
 
 function achievementsHTML(){
-  const unlocked = new Set(state.achievements);
-  const count = ACHIEVEMENTS.filter(a=>unlocked.has(a.id)).length;
-  return '<div class="page-head"><div><div class="page-title">🏆 Achievements</div>' +
-    '<div class="page-sub">Unlock badges as you progress.</div></div></div>' +
-  '<div class="stat-grid">' +
-    statCard('🏆','Unlocked', count, 'of '+ACHIEVEMENTS.length) +
-    statCard('🔒','Locked', ACHIEVEMENTS.length-count, 'keep going') + '</div>' +
-  '<div class="ach-grid">' +
-    ACHIEVEMENTS.map(a=>{
-      const u = unlocked.has(a.id);
-      return '<div class="ach'+(u?' unlocked':'')+'"><div class="ach-icon">'+(u ? a.icon : '🔒')+'</div>' +
-        '<div class="ach-name">'+esc(a.name)+'</div><div class="ach-desc">'+esc(a.desc)+'</div></div>';
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-trophy')+' Achievements</div>' +
+    '<div class="page-sub">Unlocked: '+state.achievements.length+' / '+ACHIEVEMENTS.length+'</div></div></div>' +
+    '<div class="ach-grid">' + ACHIEVEMENTS.map(a => {
+      const unlocked = state.achievements.includes(a.id);
+      return '<div class="ach '+(unlocked?'unlocked':'')+'">' +
+        '<div class="ach-icon">'+fa(a.icon)+'</div>' +
+        '<div class="ach-name">'+a.name+'</div>' +
+        '<div class="ach-desc">'+a.desc+'</div>' +
+      '</div>';
     }).join('') + '</div>';
 }
 
 function backupHTML(){
-  return '<div class="page-head"><div><div class="page-title">💾 Backup & Restore</div>' +
-    '<div class="page-sub">Data is synced to Firebase. You can also export a local JSON copy.</div></div></div>' +
-  '<div class="grid-2">' +
-    '<div class="card"><div class="card-head"><h3>📥 Export Backup</h3></div>' +
-      '<p class="muted" style="margin-bottom:14px">Download all your chapters, goals, logs and settings as a JSON file.</p>' +
-      '<button class="btn primary" data-action="export">Export Backup</button></div>' +
-    '<div class="card"><div class="card-head"><h3>📤 Import Backup</h3></div>' +
-      '<p class="muted" style="margin-bottom:14px">Restore from a JSON file. Overwrites current profile data.</p>' +
-      '<input type="file" id="importFile" accept="application/json,.json" hidden data-action="import-file">' +
-      '<button class="btn" data-action="import">Choose File</button></div></div>';
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-database')+' Backup & Restore</div>' +
+    '<div class="page-sub">Export all your data (including chapter hub content) as a JSON file.</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px">' +
+      '<div class="card-head"><h3>'+fa('fa-download')+' Export</h3></div>' +
+      '<p style="color:var(--text-dim);font-size:13px;margin-bottom:14px">Download everything: chapters, goals, logs, chapter hub resources, notes, tests, revision schedule.</p>' +
+      '<button class="btn primary" data-action="export-backup">'+fa('fa-download')+' Export Backup</button>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-upload')+' Import</h3></div>' +
+      '<p style="color:var(--text-dim);font-size:13px;margin-bottom:14px">Restore from a backup file. This will merge with your current data.</p>' +
+      '<input type="file" id="importFile" accept="application/json" style="display:none">' +
+      '<button class="btn" data-action="import-backup">'+fa('fa-upload')+' Choose File</button>' +
+    '</div>';
 }
 
 function settingsHTML(){
-  const fbStatus = offlineMode ? '📴 Local mode — cloud sync disabled' : (firebaseReady ? '✅ Firebase connected' : '⚠ Firebase SDK not available');
-  return '<div class="page-head"><div><div class="page-title">⚙️ Settings</div>' +
-    '<div class="page-sub">Personalise your tracker.</div></div></div>' +
-  '<div class="card">' +
-    '<div class="setting-row"><div><b>Profile</b><p>Currently signed in as <b>'+esc(currentUser.name)+'</b></p></div>' +
-      '<button class="btn" data-action="switch-user">Switch Profile</button></div>' +
-    '<div class="setting-row"><div><b>Theme</b><p>Switch between dark and light mode.</p></div>' +
-      '<button class="btn" data-action="toggle-theme">'+(state.theme==='dark' ? '🌙 Dark Mode' : '☀️ Light Mode')+'</button></div>' +
-    '<div class="setting-row"><div><b>Daily Study Target</b><p>Daily target hours used on the dashboard.</p></div>' +
-      '<input type="number" class="input" value="'+(state.dailyTargetHours || 3)+'" min="0.5" max="16" step="0.5" data-action="daily-target" style="max-width:120px"></div>' +
-    '<div class="setting-row"><div><b>Cloud Sync</b><p>'+fbStatus+'</p></div>' +
-      '<button class="btn" data-action="toggle-offline">'+(offlineMode ? '☁️ Enable Cloud Sync' : '📴 Use Local Mode')+'</button></div>' +
-    '<div class="setting-row"><div><b>Test Firestore</b><p>Verify the connection and rule access.</p></div>' +
-      '<button class="btn" data-action="test-sync">Test Connection</button></div>' +
-    '<div class="setting-row"><div><b>Journey Start Date</b><p>Used to compute completion rate and predicted finish.</p></div>' +
-      '<input type="date" class="input" value="'+state.startDate+'" data-action="start-date"></div>' +
-    '<div class="setting-row"><div><b>Target Dates</b><p>Syllabus deadline: 15 Jan 2027 • Board exam: 8 Feb 2027</p></div></div>' +
-    '<div class="setting-row"><div><b>Reset This Profile</b><p>Permanently delete all chapters, goals, logs and achievements for this profile.</p></div>' +
-      '<button class="btn danger" data-action="reset">Reset Everything</button></div>' +
-  '</div>';
+  const t = state.theme === 'light' ? 'light' : 'dark';
+  return '<div class="page-head"><div><div class="page-title">'+fa('fa-gear')+' Settings</div>' +
+    '<div class="page-sub">Customize your experience.</div></div></div>' +
+    '<div class="card">' +
+      '<div class="setting-row">' +
+        '<div><b>Theme</b><p>Switch between dark and light mode.</p></div>' +
+        '<button class="btn" data-action="toggle-theme">'+fa(t==='dark'?'fa-moon':'fa-sun')+' '+(t==='dark'?'Dark':'Light')+'</button>' +
+      '</div>' +
+      '<div class="setting-row">' +
+        '<div><b>Daily Target Hours</b><p>Used for today\'s progress and weekly target.</p></div>' +
+        '<input type="number" class="input" min="1" max="16" step="0.5" value="'+(state.dailyTargetHours||3)+'" data-action="set-daily-target">' +
+      '</div>' +
+      '<div class="setting-row">' +
+        '<div><b>Cloud Sync</b><p>Currently: '+(offlineMode?'Local only':'Cloud sync enabled')+'</p></div>' +
+        '<button class="btn" data-action="toggle-cloud">'+fa(offlineMode?'fa-cloud':'fa-wifi')+' '+(offlineMode?'Enable Cloud':'Switch to Local')+'</button>' +
+      '</div>' +
+      '<div class="setting-row">' +
+        '<div><b>Study Start Date</b><p>Used for completion predictions.</p></div>' +
+        '<input type="date" class="input" value="'+esc(state.startDate)+'" data-action="set-start-date">' +
+      '</div>' +
+      '<div class="setting-row">' +
+        '<div><b style="color:var(--red)">Danger Zone</b><p>Reset all data for this profile. Cannot be undone.</p></div>' +
+        '<button class="btn danger" data-action="reset-profile">'+fa('fa-triangle-exclamation')+' Reset</button>' +
+      '</div>' +
+    '</div>';
 }
 
+/* ============================================
+   MAIN RENDER
+============================================ */
 function render(){
-  if(!currentUser) return;
+  if (!currentUser) return;
+  updateNav();
+  setTopbarTitle();
+  updateUserBadge();
   const stats = getStats();
   const study = getStudy();
   const streaks = getStreaks();
-  checkAchievements(stats, study, streaks).forEach(a => showAchievementModal(a));
+  setText('side-pct', stats.progressPct.toFixed(0)+'%');
+  const sf = $('side-fill'); if(sf) sf.style.width = stats.progressPct+'%';
 
-  let html = '', title = 'Dashboard';
-  if(currentPage === 'dashboard'){ html = dashboardHTML(stats, study, streaks); title = 'Dashboard'; }
-  else if(['physics','chemistry','maths','biology'].indexOf(currentPage) !== -1){
-    const s = SUBJECTS.find(x=>x.id===currentPage);
-    html = subjectHTML(s, stats); title = s.name;
+  let html = '';
+  try {
+    if (currentPage === 'dashboard') html = dashboardHTML(stats, study, streaks);
+    else if (currentPage.startsWith('hub:')) {
+      const parts = currentPage.split(':');
+      html = renderChapterHub(parts[1], Number(parts[2]));
+    }
+    else if (SUBJECTS.find(s=>s.id===currentPage)) html = subjectHTML(SUBJECTS.find(s=>s.id===currentPage), stats);
+    else if (currentPage === 'goals') html = goalsHTML();
+    else if (currentPage === 'revision') html = revisionHTML();
+    else if (currentPage === 'streak') html = streakHTML();
+    else if (currentPage === 'analytics') html = analyticsHTML();
+    else if (currentPage === 'logs') html = logsHTML();
+    else if (currentPage === 'achievements') html = achievementsHTML();
+    else if (currentPage === 'backup') html = backupHTML();
+    else if (currentPage === 'settings') html = settingsHTML();
+    else html = dashboardHTML(stats, study, streaks);
+  } catch(e) {
+    console.error('Render error:', e);
+    html = '<div class="empty">Something went wrong rendering this page. ' + esc(e.message) + '</div>';
   }
-  else if(currentPage === 'goals'){ html = goalsHTML(); title = 'Daily Goals'; }
-  else if(currentPage === 'revision'){ html = revisionHTML(stats); title = 'Revision Tracker'; }
-  else if(currentPage === 'streak'){ html = streakHTML(stats, study, streaks); title = 'Study Streak'; }
-  else if(currentPage === 'logs'){ html = logsHTML(study); title = 'Study Logs'; }
-  else if(currentPage === 'analytics'){ html = analyticsHTML(); title = 'Analytics'; }
-  else if(currentPage === 'achievements'){ html = achievementsHTML(); title = 'Achievements'; }
-  else if(currentPage === 'backup'){ html = backupHTML(); title = 'Backup & Restore'; }
-  else if(currentPage === 'settings'){ html = settingsHTML(); title = 'Settings'; }
-  else html = dashboardHTML(stats, study, streaks);
-
   $('view').innerHTML = html;
-  $('topbar-title').textContent = title;
-  $('side-pct').textContent = stats.progressPct.toFixed(0)+'%';
-  $('side-fill').style.width = stats.progressPct+'%';
-
-  if(currentPage === 'analytics') afterAnalytics(stats, study);
-  if(['physics','chemistry','maths','biology'].indexOf(currentPage) !== -1) filterChapters(currentPage);
-
-  updateNav();
+  if (currentPage === 'analytics') setTimeout(drawCharts, 50);
+  checkAchievements(stats, study, streaks).forEach(a => showAchievementModal(a));
 }
 
-const view = $('view');
+/* ============================================
+   VIEW EVENT HANDLERS (delegated)
+============================================ */
+function findHubCtx(el){
+  const sid = el.dataset.sid;
+  const idx = Number(el.dataset.idx);
+  return { sid, idx };
+}
 
-view.addEventListener('toggle', e => {
-  if(e.target.classList && e.target.classList.contains('stats-details')){
-    showAllStats = e.target.open;
-  }
-}, true);
+function handleViewClick(e){
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
 
-view.addEventListener('submit', e=>{
-  const form = e.target;
+  // Navigation
+  if (action === 'goto-subject') { navigate(btn.dataset.sid); return; }
+  if (action === 'goto-goals') { e.preventDefault(); navigate('goals'); return; }
+  if (action === 'open-hub') { navigate('hub:'+btn.dataset.sid+':'+btn.dataset.idx); return; }
+  if (action === 'hub-back') { navigate(btn.dataset.sid); return; }
+  if (action === 'hub-nav') { navigate('hub:'+btn.dataset.sid+':'+btn.dataset.idx); return; }
 
-  if(form.dataset.form === 'session-save'){
-    e.preventDefault();
-    const subject = form.elements.subject.value;
-    const chapter = form.elements.chapter.value.trim();
-    const startTime = form.elements.startTime.value;
-    const duration = parseFloat(form.elements.duration.value);
-    const editId = form.dataset.editId;
-    if (!subject || !chapter || !startTime || !isFinite(duration) || duration <= 0) {
-      showToast('Please fill all fields correctly');
-      return;
-    }
-    if (!Array.isArray(state.studyPlan)) state.studyPlan = [];
-    if (editId) {
-      const s = state.studyPlan.find(x => x.id === editId);
-      if (s) { s.subject = subject; s.chapter = chapter; s.startTime = startTime; s.duration = duration; }
-      showToast('Session updated ✓');
-    } else {
-      state.studyPlan.push({
-        id: 'ss' + Date.now() + Math.random().toString(36).slice(2, 6),
-        date: getDashPlanDate(),
-        subject, chapter, startTime, duration, done: false, created: Date.now()
-      });
-      showToast('Session added ✓');
-    }
-    sessionFormOpen = false;
-    sessionEditingId = null;
-    save();
-    render();
-    return;
-  }
-
-  if(form.dataset.form === 'goal-add'){
-    e.preventDefault();
-    const date = form.elements.date.value, text = form.elements.text.value.trim();
-    if(!date || !text) return;
-    state.goals.push({ id:'g'+Date.now()+Math.random().toString(36).slice(2,6), date, text, done:false, created:Date.now() });
-    goalDate = date; save(); render(); showToast('Goal added ✓');
-  }
-  if(form.dataset.form === 'log-add'){
-    e.preventDefault();
-    const date = form.elements.date.value, subject = form.elements.subject.value;
-    const hours = parseFloat(form.elements.hours.value);
-    if(!date || !subject || !isFinite(hours) || hours <= 0) return;
-    state.logs.push({ id:'l'+Date.now()+Math.random().toString(36).slice(2,6), date, subject, hours, created:Date.now() });
-    save(); render(); showToast('Study log added ✓');
-  }
-});
-
-view.addEventListener('change', e=>{
-  const t = e.target, action = t.dataset.action;
-
-  if(action === 'ch-status'){
-    const sid = t.dataset.sid, idx = Number(t.dataset.idx);
-    getCh(sid, idx).status = Number(t.value);
-    const st = STATUS[Number(t.value)];
-    t.style.color = st.color;
-    t.style.borderColor = hexA(st.color, 0.35);
-    save();
-    refreshLiveStats(sid);
-    if(ui.filter[sid] && ui.filter[sid] !== 'all') filterChapters(sid);
-    return;
-  }
-  if(action === 'ch-rev'){
-    getCh(t.dataset.sid, Number(t.dataset.idx)).rev[Number(t.dataset.rev)] = t.checked;
-    save();
-    refreshLiveStats(t.dataset.sid);
-    return;
-  }
-  if(action === 'ch-filter'){ ui.filter[t.dataset.sid] = t.value; filterChapters(t.dataset.sid); return; }
-  if(action === 'goal-date'){ goalDate = t.value || todayStr(); render(); return; }
-  if(action === 'start-date'){ if(t.value){ state.startDate = t.value; save(); render(); } return; }
-  if(action === 'daily-target'){
-    const v = parseFloat(t.value);
-    if (isFinite(v) && v > 0 && v <= 16) {
-      state.dailyTargetHours = v;
-      save();
-      showToast('Daily target updated to ' + v + 'h');
-      render();
-    }
-    return;
-  }
-  if(action === 'import-file'){
-    const file = t.files[0]; if(!file) return;
-    const reader = new FileReader();
-    reader.onload = ()=>{
-      try{
-        const data = JSON.parse(reader.result);
-        if(!data || typeof data !== 'object') throw new Error('bad');
-        state = Object.assign(defaultState(), data);
-        applyTheme(); save(); render(); showToast('Backup imported ✓');
-      }catch(err){ showToast('Invalid backup file'); }
-    };
-    reader.readAsText(file); t.value = ''; return;
-  }
-});
-
-view.addEventListener('input', e=>{
-  const t = e.target, action = t.dataset.action;
-  if(action === 'ch-search'){ ui.search[t.dataset.sid] = t.value; filterChapters(t.dataset.sid); return; }
-  if(action === 'ch-notes'){ getCh(t.dataset.sid, Number(t.dataset.idx)).notes = t.value; saveDebounced(); return; }
-  if(action === 'quick-notes'){ state.quickNotes = t.value; saveDebounced(); return; }
-});
-
-view.addEventListener('click', e=>{
-  const target = e.target.closest('[data-action]');
-  if(!target) return;
-  const action = target.dataset.action;
-
-  if(action === 'plan-tab'){
-    dashPlanTab = target.dataset.tab || 'today';
-    sessionFormOpen = false;
-    sessionEditingId = null;
-    render();
-    return;
-  }
-  if(action === 'session-add'){
-    sessionFormOpen = true;
-    sessionEditingId = null;
-    render();
-    setTimeout(() => {
-      const el = document.querySelector('.session-form select');
-      if (el) el.focus();
-    }, 50);
-    return;
-  }
-  if(action === 'session-edit'){
-    sessionFormOpen = true;
-    sessionEditingId = target.dataset.id;
-    render();
-    return;
-  }
-  if(action === 'session-cancel'){
-    sessionFormOpen = false;
-    sessionEditingId = null;
-    render();
-    return;
-  }
-  if(action === 'session-del'){
-    if (!confirm('Delete this session?')) return;
-    state.studyPlan = (state.studyPlan || []).filter(s => s.id !== target.dataset.id);
-    save();
-    render();
-    return;
-  }
-  if(action === 'session-toggle'){
-    const s = (state.studyPlan || []).find(x => x.id === target.dataset.id);
+  // Dashboard plan
+  if (action === 'plan-tab') { dashPlanTab = btn.dataset.tab; sessionFormOpen = false; sessionEditingId = null; render(); return; }
+  if (action === 'session-add') { sessionFormOpen = true; sessionEditingId = null; render(); return; }
+  if (action === 'session-cancel') { sessionFormOpen = false; sessionEditingId = null; render(); return; }
+  if (action === 'session-toggle') {
+    const s = state.studyPlan.find(x=>x.id===btn.dataset.id);
     if (s) { s.done = !s.done; save(); render(); }
     return;
   }
-  if(action === 'goto-subject'){ navigate(target.dataset.sid); return; }
-  if(action === 'goto-goals'){ e.preventDefault(); navigate('goals'); return; }
-  if(action === 'toggle-notes'){
-    const ch = target.closest('.chapter');
-    if(ch){ const n = ch.querySelector('.ch-notes'); if(n) n.hidden = !n.hidden; }
-    return;
+  if (action === 'session-edit') { sessionFormOpen = true; sessionEditingId = btn.dataset.id; render(); return; }
+  if (action === 'session-del') {
+    state.studyPlan = state.studyPlan.filter(x=>x.id!==btn.dataset.id);
+    save(); render(); return;
   }
-  if(action === 'goto-chapter'){
-    const sid = target.dataset.sid, idx = target.dataset.idx;
-    navigate(sid);
-    setTimeout(() => {
-      const ch = document.querySelector('[data-chapter="'+sid+':'+idx+'"]');
-      if(ch) ch.scrollIntoView({ behavior:'smooth', block:'center' });
-    }, 80);
-    return;
-  }
-  if(action === 'goal-toggle'){
-    const g = state.goals.find(x=>x.id===target.dataset.id);
-    if(g){ g.done = !g.done; save(); render(); } return;
-  }
-  if(action === 'goal-del'){
-    if(!confirm('Delete this goal?')) return;
-    state.goals = state.goals.filter(x=>x.id!==target.dataset.id); save(); render(); return;
-  }
-  if(action === 'goal-edit'){ editGoal(target.dataset.id); return; }
-  if(action === 'log-del'){
-    if(!confirm('Delete this study log?')) return;
-    state.logs = state.logs.filter(x=>x.id!==target.dataset.id); save(); render(); return;
-  }
-  if(action === 'export'){
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'hsc2027-'+(currentUser ? currentUser.id : 'backup')+'-'+todayStr()+'.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-    showToast('Backup exported ✓'); return;
-  }
-  if(action === 'import'){ const input = $('importFile'); if(input) input.click(); return; }
-  if(action === 'toggle-theme'){ toggleTheme(); return; }
-  if(action === 'switch-user'){ logout(); return; }
-  if(action === 'toggle-offline'){ setOfflineMode(!offlineMode); render(); return; }
-  if(action === 'test-sync'){
-    if(!firebaseReady || !db){ showToast('❌ Firebase not available'); return; }
-    if(offlineMode){ showToast('📴 Local mode — enable cloud first'); return; }
-    setSyncStatus('saving');
-    withTimeout(db.collection('users').doc(currentUser.id).get(), 5000, 'Test')
-      .then(()=>{ setSyncStatus('saved'); showToast('✅ Firestore reachable'); })
-      .catch(err=>{ setSyncStatus('error'); showToast('❌ ' + formatFirebaseError(err).slice(0, 140)); });
-    return;
-  }
-  if(action === 'reset'){
-    if(!confirm('Delete ALL data for this profile? This cannot be undone.')) return;
-    state = defaultState(); goalDate = todayStr();
-    dashPlanTab = 'today'; sessionFormOpen = false; sessionEditingId = null;
-    save(); render(); showToast('Profile data reset');
-    return;
-  }
-});
 
-function editGoal(id){
-  const g = state.goals.find(x=>x.id===id);
-  if(!g) return;
-  const row = document.querySelector('.goal[data-id="'+id+'"]');
-  if(!row) return;
-  const textEl = row.querySelector('.goal-text');
-  const input = document.createElement('input');
-  input.type = 'text'; input.value = g.text; input.className = 'input goal-edit';
-  textEl.textContent = ''; textEl.appendChild(input); input.focus(); input.select();
-  let cancelled = false;
-  input.addEventListener('keydown', ev=>{
-    if(ev.key === 'Enter'){ ev.preventDefault(); input.blur(); }
-    if(ev.key === 'Escape'){ cancelled = true; input.blur(); }
-  });
-  input.addEventListener('blur', ()=>{
-    if(!cancelled){ const v = input.value.trim(); if(v){ g.text = v; save(); } }
-    render();
-  });
+  // Goals
+  if (action === 'goal-toggle') {
+    const g = state.goals.find(x=>x.id===btn.dataset.id);
+    if (g) { g.done = !g.done; save(); render(); }
+    return;
+  }
+  if (action === 'goal-edit') {
+    const g = state.goals.find(x=>x.id===btn.dataset.id);
+    if (!g) return;
+    const v = prompt('Edit goal:', g.text);
+    if (v && v.trim()) { g.text = v.trim(); save(); render(); }
+    return;
+  }
+  if (action === 'goal-del') {
+    state.goals = state.goals.filter(x=>x.id!==btn.dataset.id);
+    save(); render(); return;
+  }
+
+  // Chapter list
+  if (action === 'toggle-notes') {
+    const row = btn.closest('.chapter');
+    const notes = row && row.querySelector('.ch-notes');
+    if (notes) notes.hidden = !notes.hidden;
+    return;
+  }
+
+  // Chapter Hub actions
+  if (action === 'hub-tab') {
+    setHubTab(btn.dataset.sid, Number(btn.dataset.idx), btn.dataset.tab);
+    render(); return;
+  }
+  if (action === 'hub-status') {
+    const { sid, idx } = findHubCtx(btn);
+    const ch = getCh(sid, idx);
+    ch.status = Number(btn.dataset.status);
+    save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+  if (action === 'hub-check-toggle') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    const it = cdata.checklist.find(c=>c.id===btn.dataset.cid);
+    if (it) { it.done = !it.done; cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); }
+    return;
+  }
+  if (action === 'hub-check-del') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    cdata.checklist = cdata.checklist.filter(c=>c.id!==btn.dataset.cid);
+    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+  if (action === 'hub-res-filter') {
+    const key = btn.dataset.sid + '_' + chapterSlug(btn.dataset.sid, Number(btn.dataset.idx));
+    ui.hubFilter[key] = btn.dataset.cat;
+    render(); return;
+  }
+  if (action === 'hub-resource-add' || action === 'hub-resource-edit') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    const editing = action === 'hub-resource-edit' ? cdata.resources.find(r=>r.id===btn.dataset.rid) : null;
+    openResourceModal(sid, idx, editing);
+    return;
+  }
+  if (action === 'hub-resource-del') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    if (!confirm('Delete this resource?')) return;
+    cdata.resources = cdata.resources.filter(r=>r.id!==btn.dataset.rid);
+    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+  if (action === 'hub-note-add' || action === 'hub-note-edit') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    const editing = action === 'hub-note-edit' ? cdata.personalNotes.find(n=>n.id===btn.dataset.nid) : null;
+    openNoteModal(sid, idx, editing);
+    return;
+  }
+  if (action === 'hub-note-del') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    if (!confirm('Delete this note?')) return;
+    cdata.personalNotes = cdata.personalNotes.filter(n=>n.id!==btn.dataset.nid);
+    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+  if (action === 'hub-test-add' || action === 'hub-test-edit') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    const editing = action === 'hub-test-edit' ? cdata.tests.find(t=>t.id===btn.dataset.tid) : null;
+    openTestModal(sid, idx, editing);
+    return;
+  }
+  if (action === 'hub-test-del') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    if (!confirm('Delete this test record?')) return;
+    cdata.tests = cdata.tests.filter(t=>t.id!==btn.dataset.tid);
+    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+  if (action === 'hub-rev-add') {
+    const { sid, idx } = findHubCtx(btn);
+    openRevModal(sid, idx);
+    return;
+  }
+  if (action === 'hub-rev-complete') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    const r = cdata.revisionSchedule.find(x=>x.id===btn.dataset.rid);
+    if (r) { r.done = true; r.completedAt = Date.now(); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); }
+    return;
+  }
+  if (action === 'hub-rev-del') {
+    const { sid, idx } = findHubCtx(btn);
+    const cdata = getChapterData(sid, idx);
+    cdata.revisionSchedule = cdata.revisionSchedule.filter(x=>x.id!==btn.dataset.rid);
+    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+
+  // Logs
+  if (action === 'log-del') {
+    state.logs = state.logs.filter(x=>x.id!==btn.dataset.id);
+    save(); render(); return;
+  }
+
+  // Settings
+  if (action === 'toggle-theme') { toggleTheme(); return; }
+  if (action === 'toggle-cloud') { setOfflineMode(!offlineMode); render(); return; }
+  if (action === 'reset-profile') {
+    if (!confirm('Reset ALL data for this profile? This cannot be undone.')) return;
+    if (!confirm('Are you absolutely sure? This will delete all chapters, goals, logs, and chapter hub content.')) return;
+    state = defaultState();
+    save(); render(); showToast('Profile reset'); return;
+  }
+  if (action === 'export-backup') { exportBackup(); return; }
+  if (action === 'import-backup') { const f = $('importFile'); if (f) f.click(); return; }
 }
 
+function handleViewSubmit(e){
+  const form = e.target.closest('form[data-form]');
+  if (!form) return;
+  e.preventDefault();
+  const type = form.dataset.form;
+  const fd = new FormData(form);
+
+  if (type === 'goal-add') {
+    const text = String(fd.get('text')||'').trim();
+    const date = String(fd.get('date')||goalDate);
+    if (!text) return;
+    state.goals.push({ id: uid(), text, date, done:false, created: Date.now() });
+    save(); render(); showToast('Goal added');
+    return;
+  }
+  if (type === 'session-save') {
+    const editId = form.dataset.editId;
+    const session = {
+      subject: fd.get('subject'),
+      chapter: String(fd.get('chapter')||'').trim(),
+      startTime: fd.get('startTime'),
+      duration: Number(fd.get('duration')) || 1,
+      date: getDashPlanDate()
+    };
+    if (!session.subject || !session.chapter) return;
+    if (!state.studyPlan) state.studyPlan = [];
+    if (editId) {
+      const i = state.studyPlan.findIndex(s=>s.id===editId);
+      if (i >= 0) state.studyPlan[i] = Object.assign({}, state.studyPlan[i], session);
+    } else {
+      session.id = uid();
+      session.done = false;
+      state.studyPlan.push(session);
+    }
+    sessionFormOpen = false; sessionEditingId = null;
+    save(); render(); showToast(editId ? 'Session updated' : 'Session added');
+    return;
+  }
+  if (type === 'log-add') {
+    const date = fd.get('date');
+    const subject = String(fd.get('subject')||'').trim();
+    const hours = Number(fd.get('hours'));
+    if (!date || !subject || !hours || hours <= 0) return;
+    state.logs.push({ id: uid(), date, subject, hours, created: Date.now() });
+    save(); render(); showToast('Study log added'); return;
+  }
+  if (type === 'hub-check-add') {
+    const sid = form.dataset.sid, idx = Number(form.dataset.idx);
+    const cdata = getChapterData(sid, idx);
+    const text = String(fd.get('text')||'').trim();
+    if (!text) return;
+    cdata.checklist.push({ id: uid(), text, done:false, custom:true });
+    cdata.updatedAt = Date.now();
+    save(); queueChapterCloudSave(sid, idx); render(); return;
+  }
+}
+
+function handleViewChange(e){
+  const el = e.target;
+  if (!el) return;
+
+  if (el.id === 'importFile') {
+    const file = el.files && el.files[0];
+    if (file) importBackup(file);
+    el.value = '';
+    return;
+  }
+
+  const action = el.dataset.action;
+  if (!action) return;
+
+  if (action === 'ch-status') {
+    const sid = el.dataset.sid, idx = Number(el.dataset.idx);
+    const ch = getCh(sid, idx);
+    ch.status = Number(el.value);
+    save();
+    refreshLiveStats(sid);
+    // Update the color of select
+    const st = STATUS[ch.status];
+    el.style.color = st.color; el.style.borderColor = hexA(st.color, 0.35);
+    return;
+  }
+  if (action === 'ch-filter') {
+    ui.filter[el.dataset.sid] = el.value;
+    filterChapters(el.dataset.sid);
+    return;
+  }
+  if (action === 'ch-rev' || action === 'hub-ch-rev') {
+    const sid = el.dataset.sid, idx = Number(el.dataset.idx), ri = Number(el.dataset.rev);
+    const ch = getCh(sid, idx);
+    ch.rev[ri] = el.checked;
+    save();
+    refreshLiveStats(sid);
+    return;
+  }
+  if (action === 'goal-date') {
+    goalDate = el.value;
+    render();
+    return;
+  }
+  if (action === 'set-daily-target') {
+    const v = Number(el.value);
+    if (v >= 1 && v <= 16) { state.dailyTargetHours = v; save(); showToast('Daily target updated'); }
+    return;
+  }
+  if (action === 'set-start-date') {
+    if (el.value) { state.startDate = el.value; save(); showToast('Start date updated'); }
+    return;
+  }
+}
+
+function handleViewInput(e){
+  const el = e.target;
+  if (!el) return;
+  const action = el.dataset.action;
+  if (!action) return;
+
+  if (action === 'ch-search') {
+    ui.search[el.dataset.sid] = el.value;
+    filterChapters(el.dataset.sid);
+    return;
+  }
+  if (action === 'ch-notes') {
+    const sid = el.dataset.sid, idx = Number(el.dataset.idx);
+    const ch = getCh(sid, idx);
+    ch.notes = el.value;
+    saveDebounced();
+    return;
+  }
+  if (action === 'quick-notes') {
+    state.quickNotes = el.value;
+    saveDebounced();
+    return;
+  }
+}
+
+/* ============================================
+   MODALS (dynamic, injected once)
+============================================ */
+function ensureModal(id, html){
+  let m = $(id);
+  if (!m) {
+    m = document.createElement('div');
+    m.id = id;
+    m.className = 'modal-backdrop';
+    document.body.appendChild(m);
+  }
+  m.innerHTML = '<div class="modal">'+html+'</div>';
+  m.classList.add('show');
+  return m;
+}
+function closeModal(id){
+  const m = $(id);
+  if (m) m.classList.remove('show');
+}
+
+function openResourceModal(sid, idx, editing){
+  const cdata = getChapterData(sid, idx);
+  const r = editing || { title:'', url:'', desc:'', category:'notes', dateAdded: Date.now() };
+  const html = '<h3>'+(editing?'Edit Resource':'Add Resource')+'</h3>' +
+    '<p>Save a link to notes, videos, PDFs or any study material.</p>' +
+    '<input type="text" class="input" id="resTitle" placeholder="Resource title" value="'+esc(r.title)+'" style="margin-bottom:8px" maxlength="120">' +
+    '<input type="url" class="input" id="resUrl" placeholder="https://…" value="'+esc(r.url)+'" style="margin-bottom:8px">' +
+    '<textarea class="input" id="resDesc" placeholder="Description (optional)" rows="2" style="margin-bottom:8px" maxlength="400">'+esc(r.desc)+'</textarea>' +
+    '<select class="input" id="resCat" style="margin-bottom:8px">' +
+      RESOURCE_CATEGORIES.map(c => '<option value="'+c.id+'"'+(r.category===c.id?' selected':'')+'>'+c.name+'</option>').join('') +
+    '</select>' +
+    '<div class="modal-error" id="resErr"></div>' +
+    '<div class="modal-actions"><button class="btn" data-close="resModal">Cancel</button>' +
+    '<button class="btn primary" id="resSave">Save</button></div>';
+  const m = ensureModal('resModal', html);
+  m.querySelector('[data-close]').onclick = () => closeModal('resModal');
+  m.querySelector('#resSave').onclick = () => {
+    const title = $('resTitle').value.trim();
+    const url = $('resUrl').value.trim();
+    const desc = $('resDesc').value.trim();
+    const category = $('resCat').value;
+    const errEl = $('resErr');
+    if (!title) { errEl.textContent = 'Title is required.'; return; }
+    if (!isValidUrl(url)) { errEl.textContent = 'Please enter a valid http(s) URL.'; return; }
+    if (editing) {
+      const ex = cdata.resources.find(x=>x.id===editing.id);
+      if (ex) { Object.assign(ex, { title, url, desc, category }); }
+    } else {
+      cdata.resources.push({ id: uid(), title, url, desc, category, dateAdded: Date.now() });
+    }
+    cdata.updatedAt = Date.now();
+    closeModal('resModal');
+    save(); queueChapterCloudSave(sid, idx); render(); showToast(editing?'Resource updated':'Resource added');
+  };
+}
+
+function openNoteModal(sid, idx, editing){
+  const cdata = getChapterData(sid, idx);
+  const n = editing || { title:'', content:'' };
+  const html = '<h3>'+(editing?'Edit Note':'New Note')+'</h3>' +
+    '<p>Write definitions, doubts or key concepts. Autosaves when saved.</p>' +
+    '<input type="text" class="input" id="noteTitle" placeholder="Note title" value="'+esc(n.title)+'" style="margin-bottom:8px" maxlength="120">' +
+    '<textarea class="input" id="noteContent" placeholder="Write your notes here…&#10;&#10;Tip: Use headings and bullet points." rows="10" style="margin-bottom:8px;font-family:var(--font);line-height:1.6;min-height:180px">'+esc(n.content)+'</textarea>' +
+    '<div class="modal-actions"><button class="btn" data-close="noteModal">Cancel</button>' +
+    '<button class="btn primary" id="noteSave">Save</button></div>';
+  const m = ensureModal('noteModal', html);
+  m.querySelector('[data-close]').onclick = () => closeModal('noteModal');
+  m.querySelector('#noteSave').onclick = () => {
+    const title = $('noteTitle').value.trim() || 'Untitled';
+    const content = $('noteContent').value;
+    if (!content.trim()) { showToast('Note is empty'); return; }
+    if (editing) {
+      const ex = cdata.personalNotes.find(x=>x.id===editing.id);
+      if (ex) { ex.title = title; ex.content = content; ex.updatedAt = Date.now(); }
+    } else {
+      cdata.personalNotes.push({ id: uid(), title, content, updatedAt: Date.now() });
+    }
+    cdata.updatedAt = Date.now();
+    closeModal('noteModal');
+    save(); queueChapterCloudSave(sid, idx); render(); showToast(editing?'Note updated':'Note saved');
+  };
+}
+
+function openTestModal(sid, idx, editing){
+  const cdata = getChapterData(sid, idx);
+  const t = editing || { name:'', totalMarks:'', obtainedMarks:'', date: todayStr(), remarks:'' };
+  const html = '<h3>'+(editing?'Edit Test':'Record Test')+'</h3>' +
+    '<p>Track your chapter test scores and remarks.</p>' +
+    '<input type="text" class="input" id="testName" placeholder="Test name (e.g. Chapter 1 Unit Test)" value="'+esc(t.name)+'" style="margin-bottom:8px" maxlength="120">' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">' +
+      '<input type="number" class="input" id="testTotal" placeholder="Total marks" min="1" value="'+esc(t.totalMarks)+'">' +
+      '<input type="number" class="input" id="testObtained" placeholder="Marks obtained" min="0" value="'+esc(t.obtainedMarks)+'">' +
+    '</div>' +
+    '<input type="date" class="input" id="testDate" value="'+esc(t.date)+'" style="margin-bottom:8px">' +
+    '<textarea class="input" id="testRemarks" placeholder="Personal remarks (optional)" rows="2" style="margin-bottom:8px" maxlength="300">'+esc(t.remarks)+'</textarea>' +
+    '<div class="modal-error" id="testErr"></div>' +
+    '<div class="modal-actions"><button class="btn" data-close="testModal">Cancel</button>' +
+    '<button class="btn primary" id="testSave">Save</button></div>';
+  const m = ensureModal('testModal', html);
+  m.querySelector('[data-close]').onclick = () => closeModal('testModal');
+  m.querySelector('#testSave').onclick = () => {
+    const name = $('testName').value.trim();
+    const totalMarks = Number($('testTotal').value);
+    const obtainedMarks = Number($('testObtained').value);
+    const date = $('testDate').value;
+    const remarks = $('testRemarks').value.trim();
+    const errEl = $('testErr');
+    if (!name) { errEl.textContent = 'Test name required.'; return; }
+    if (!totalMarks || totalMarks <= 0) { errEl.textContent = 'Total marks must be > 0.'; return; }
+    if (isNaN(obtainedMarks) || obtainedMarks < 0) { errEl.textContent = 'Marks obtained must be ≥ 0.'; return; }
+    if (obtainedMarks > totalMarks) { errEl.textContent = 'Marks obtained cannot exceed total.'; return; }
+    if (!date) { errEl.textContent = 'Date required.'; return; }
+    if (editing) {
+      const ex = cdata.tests.find(x=>x.id===editing.id);
+      if (ex) Object.assign(ex, { name, totalMarks, obtainedMarks, date, remarks });
+    } else {
+      cdata.tests.push({ id: uid(), name, totalMarks, obtainedMarks, date, remarks });
+    }
+    cdata.updatedAt = Date.now();
+    closeModal('testModal');
+    save(); queueChapterCloudSave(sid, idx); render(); showToast(editing?'Test updated':'Test recorded');
+  };
+}
+
+function openRevModal(sid, idx){
+  const cdata = getChapterData(sid, idx);
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const html = '<h3>Schedule Revision</h3>' +
+    '<p>Set a date to revise this chapter again.</p>' +
+    '<input type="date" class="input" id="revDate" value="'+dateStr(tomorrow)+'" style="margin-bottom:8px">' +
+    '<input type="text" class="input" id="revNote" placeholder="Revision note (optional)" style="margin-bottom:8px" maxlength="120">' +
+    '<div class="modal-actions"><button class="btn" data-close="revModal">Cancel</button>' +
+    '<button class="btn primary" id="revSave">Schedule</button></div>';
+  const m = ensureModal('revModal', html);
+  m.querySelector('[data-close]').onclick = () => closeModal('revModal');
+  m.querySelector('#revSave').onclick = () => {
+    const date = $('revDate').value;
+    const note = $('revNote').value.trim();
+    if (!date) return;
+    cdata.revisionSchedule.push({ id: uid(), date, note, done:false, completedAt:null });
+    cdata.updatedAt = Date.now();
+    closeModal('revModal');
+    save(); queueChapterCloudSave(sid, idx); render(); showToast('Revision scheduled');
+  };
+}
+
+/* ============================================
+   BACKUP
+============================================ */
+function exportBackup(){
+  if (!currentUser) return;
+  const payload = {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    user: { id: currentUser.id, name: currentUser.name },
+    state: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hsc2027-backup-' + currentUser.id + '-' + todayStr() + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Backup downloaded');
+}
+
+function importBackup(file){
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      const incoming = data.state || data;
+      if (!incoming || typeof incoming !== 'object') throw new Error('Invalid file');
+      const merged = Object.assign(defaultState(), state);
+      // chapters
+      if (incoming.chapters) merged.chapters = Object.assign({}, merged.chapters, incoming.chapters);
+      // goals — merge by id
+      if (Array.isArray(incoming.goals)) {
+        const seen = new Set(merged.goals.map(g=>g.id));
+        incoming.goals.forEach(g => { if (!seen.has(g.id)) merged.goals.push(g); });
+      }
+      // logs
+      if (Array.isArray(incoming.logs)) {
+        const seen = new Set(merged.logs.map(l=>l.id));
+        incoming.logs.forEach(l => { if (!seen.has(l.id)) merged.logs.push(l); });
+      }
+      // studyPlan
+      if (Array.isArray(incoming.studyPlan)) {
+        const seen = new Set(merged.studyPlan.map(s=>s.id));
+        incoming.studyPlan.forEach(s => { if (!seen.has(s.id)) merged.studyPlan.push(s); });
+      }
+      // achievements
+      if (Array.isArray(incoming.achievements)) {
+        merged.achievements = Array.from(new Set([...(merged.achievements||[]), ...incoming.achievements]));
+      }
+      // chapterData — merge per chapter
+      if (incoming.chapterData && typeof incoming.chapterData === 'object') {
+        if (!merged.chapterData) merged.chapterData = {};
+        Object.keys(incoming.chapterData).forEach(key => {
+          const incomingCd = incoming.chapterData[key];
+          const existing = merged.chapterData[key];
+          if (!existing) { merged.chapterData[key] = incomingCd; return; }
+          const r1 = new Set((existing.resources||[]).map(r=>r.id));
+          (incomingCd.resources||[]).forEach(r => { if (!r1.has(r.id)) existing.resources.push(r); });
+          const n1 = new Set((existing.personalNotes||[]).map(n=>n.id));
+          (incomingCd.personalNotes||[]).forEach(n => { if (!n1.has(n.id)) existing.personalNotes.push(n); });
+          const t1 = new Set((existing.tests||[]).map(t=>t.id));
+          (incomingCd.tests||[]).forEach(t => { if (!t1.has(t.id)) existing.tests.push(t); });
+          const rv1 = new Set((existing.revisionSchedule||[]).map(r=>r.id));
+          (incomingCd.revisionSchedule||[]).forEach(r => { if (!rv1.has(r.id)) existing.revisionSchedule.push(r); });
+          const c1 = new Set((existing.checklist||[]).map(c=>c.id));
+          (incomingCd.checklist||[]).forEach(c => { if (!c1.has(c.id)) existing.checklist.push(c); });
+        });
+      }
+      if (incoming.quickNotes && typeof incoming.quickNotes === 'string') merged.quickNotes = incoming.quickNotes;
+      if (incoming.dailyTargetHours) merged.dailyTargetHours = incoming.dailyTargetHours;
+      state = merged;
+      save(); render(); showToast('Backup imported successfully');
+    } catch(e) {
+      console.error(e);
+      showToast('Invalid backup file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================
+   THEME
+============================================ */
 function applyTheme(){
-  document.documentElement.dataset.theme = state.theme || 'dark';
+  let t = state.theme || 'dark';
+  if (!currentUser) {
+    try { t = localStorage.getItem(THEME_KEY) || 'dark'; } catch(e){}
+  }
+  document.documentElement.setAttribute('data-theme', t);
   const btn = $('themeBtn');
-  if(btn) btn.textContent = (state.theme === 'light') ? '☀️' : '🌙';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', state.theme === 'light' ? '#F5F7FB' : '#10131B');
+  if (btn) btn.innerHTML = fa(t === 'dark' ? 'fa-sun' : 'fa-moon');
 }
 function toggleTheme(){
-  state.theme = (state.theme === 'dark') ? 'light' : 'dark';
-  applyTheme(); save();
-  if(currentPage === 'analytics' || currentPage === 'settings') render();
+  const next = (state.theme === 'light') ? 'dark' : 'light';
+  state.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  if (currentUser) save();
+  applyTheme();
 }
 
-$('hamburger').addEventListener('click', ()=>document.body.classList.toggle('sidebar-open'));
-$('scrim').addEventListener('click', ()=>document.body.classList.remove('sidebar-open'));
-$('themeBtn').addEventListener('click', toggleTheme);
-$('logoutBtn').addEventListener('click', logout);
-$('achModalContinue').addEventListener('click', closeAchievementModal);
-$('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
-$('paywallSkipBtn').addEventListener('click', ()=>{
-  $('paywallModal').classList.remove('show');
-  finishLogin();
-});
+/* ============================================
+   INIT
+============================================ */
+function init(){
+  // Wire static top-level UI (run once)
+  $('themeBtn').addEventListener('click', toggleTheme);
+  $('hamburger').addEventListener('click', ()=> document.body.classList.toggle('sidebar-open'));
+  $('scrim').addEventListener('click', ()=> document.body.classList.remove('sidebar-open'));
+  $('logoutBtn').addEventListener('click', logout);
+  $('achModalContinue').addEventListener('click', closeAchievementModal);
+  $('achModal').addEventListener('click', (e)=>{ if(e.target.id === 'achModal') closeAchievementModal(); });
 
-$('nav').addEventListener('click', e=>{
-  const btn = e.target.closest('.nav-item');
-  if(btn && currentUser) navigate(btn.dataset.page);
-});
+  // Bottom nav
+  document.querySelectorAll('.bn-item').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const p = btn.dataset.page;
+      if (p === 'subjects') { $('subjectSheet').classList.add('show'); return; }
+      if (p === 'more') { navigate('settings'); return; }
+      navigate(p);
+    });
+  });
 
-$('bottomNav').addEventListener('click', e=>{
-  const btn = e.target.closest('.bn-item');
-  if(!btn) return;
-  const page = btn.dataset.page;
-  if(page === 'subjects'){ $('subjectSheet').classList.add('show'); }
-  else if(page === 'more'){ document.body.classList.add('sidebar-open'); }
-  else { navigate(page); }
-});
+  // Subject sheet
+  $('subjectSheet').addEventListener('click', (e)=>{
+    if (e.target.id === 'subjectSheet') { $('subjectSheet').classList.remove('show'); return; }
+    const btn = e.target.closest('[data-subject]');
+    if (btn) { $('subjectSheet').classList.remove('show'); navigate(btn.dataset.subject); }
+  });
 
-$('subjectSheet').addEventListener('click', e=>{
-  if(e.target.id === 'subjectSheet'){ $('subjectSheet').classList.remove('show'); return; }
-  const btn = e.target.closest('[data-subject]');
-  if(btn){
-    $('subjectSheet').classList.remove('show');
-    navigate(btn.dataset.subject);
-  }
-});
+  // Nav (delegated)
+  $('nav').addEventListener('click', (e)=>{
+    const item = e.target.closest('.nav-item');
+    if (item) navigate(item.dataset.page);
+  });
 
-applyTheme();
-initLogin();
+  // View delegation
+  $('view').addEventListener('click', handleViewClick);
+  $('view').addEventListener('submit', handleViewSubmit);
+  $('view').addEventListener('change', handleViewChange);
+  $('view').addEventListener('input', handleViewInput);
+
+  // Escape closes modals
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape') {
+      ['resModal','noteModal','testModal','revModal'].forEach(closeModal);
+    }
+  });
+
+  // Close dynamic modals on backdrop click
+  document.addEventListener('click', (e)=>{
+    if (e.target.classList && e.target.classList.contains('modal-backdrop') && e.target.id !== 'paywallModal') {
+      e.target.classList.remove('show');
+    }
+  });
+
+  applyTheme();
+  initLogin();
+}
+
+init();
 
 })();
 </script>
