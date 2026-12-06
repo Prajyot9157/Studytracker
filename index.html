@@ -644,35 +644,63 @@ select.input{cursor:pointer}
 </div>
 
 <!-- ============ SUBSCRIPTION SCREEN ============ -->
+
+<!-- ============ SUBSCRIPTION SCREEN ============ -->
 <div class="subscription-screen" id="subscriptionScreen" style="display:none">
   <div class="subscription-card">
-    <button class="back-link-sub" id="backToWelcomeBtn" style="position:absolute;top:18px;left:18px"><i class="fas fa-arrow-left"></i> Back</button>
-    <div class="login-logo" style="margin-top:20px"><i class="fas fa-rocket"></i></div>
+
+    <button class="back-link-sub" id="backToWelcomeBtn"
+      style="position:absolute;top:18px;left:18px">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+
+    <div class="login-logo" style="margin-top:20px">
+      <i class="fas fa-rocket"></i>
+    </div>
+
     <div class="login-title">Unlock HSC 2027</div>
-    <div class="login-sub"> pay to access the full study tracker.</div>
+    <div class="login-sub">Pay to access the full study tracker.</div>
+
     <div class="login-divider"></div>
+
     <div class="subscription-price-row">
       <div class="subscription-price">₹1</div>
-      <div class="subscription-per">After that 29/month payment</div>
+      <div class="subscription-per">After that ₹29/month</div>
     </div>
+
     <div class="sub-features">
       <div class="sub-feature"><i class="fas fa-check"></i> All subjects &amp; chapters</div>
       <div class="sub-feature"><i class="fas fa-check"></i> PDF previews &amp; resources</div>
       <div class="sub-feature"><i class="fas fa-check"></i> Analytics &amp; progress tracking</div>
       <div class="sub-feature"><i class="fas fa-check"></i> Cloud sync across devices</div>
     </div>
-    <a class="btn primary sub-pay-btn" id="payNowBtn" href="https://rzp.io/rzp/GUYvcGi" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-credit-card"></i> Pay ₹1 &amp; Get Access
+
+    <!-- OPEN RAZORPAY IN CHROME -->
+    <a class="btn primary sub-pay-btn"
+       id="payNowBtn"
+       href="intent://rzp.io/rzp/GUYvcGi#Intent;scheme=https;package=com.android.chrome;end">
+
+      <i class="fas fa-credit-card"></i>
+      Pay ₹1 &amp; Get Access
     </a>
+
     <div class="sub-hint" id="subHint">
-      <i class="fas fa-shield-halved"></i> Secure payment via Razorpay. Complete the payment in the new tab, then click below.
+      <i class="fas fa-shield-halved"></i>
+      Secure payment via Razorpay. Complete payment in Chrome.
     </div>
+
     <button class="btn sub-paid-btn" id="ivePaidBtn">
-      <i class="fas fa-check-circle"></i> I've Completed Payment
+      <i class="fas fa-check-circle"></i>
+      I've Completed Payment
     </button>
-    <div class="sub-footer">Payment is stored on this device. You won't be asked again.</div>
+
+    <div class="sub-footer">
+      Payment is stored on this device. You won't be asked again.
+    </div>
+
   </div>
 </div>
+
 
 <!-- ============ LOGIN SCREEN ============ -->
 <div class="login-screen" id="loginScreen">
