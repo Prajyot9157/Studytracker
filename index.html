@@ -64,10 +64,28 @@ a{color:var(--primary);text-decoration:none}
 
 body.logged-out .sidebar,body.logged-out .main,body.logged-out .scrim,
 body.logged-out .bottom-nav,body.logged-out .toast{display:none !important}
-body:not(.logged-out) .login-screen{display:none !important}
+body:not(.logged-out) .login-screen,
+body:not(.logged-out) .welcome-screen,
+body:not(.logged-out) .subscription-screen{display:none !important}
 
-.login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.login-card{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
+/* ============ AUTH SCREENS ============ */
+.login-screen,
+.welcome-screen,
+.subscription-screen{
+  position:fixed;inset:0;z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;overflow-y:auto;
+}
+.login-card,
+.welcome-card,
+.subscription-card{
+  width:100%;max-width:480px;background:var(--panel);
+  border:1px solid var(--border);border-radius:26px;
+  padding:36px 28px 28px;text-align:center;
+  box-shadow:var(--shadow);
+  animation:loginIn .35s cubic-bezier(.2,.8,.2,1);
+}
+.welcome-card,.subscription-card{max-width:440px;position:relative}
 @keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 .login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.94}}
@@ -91,12 +109,41 @@ body:not(.logged-out) .login-screen{display:none !important}
 .login-msg.error{color:var(--red);background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);text-align:left}
 .login-msg.warning{color:var(--yellow);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);text-align:left;font-size:12px}
 .login-msg button{margin-top:10px;color:var(--primary);font-weight:700;font-size:12px;text-decoration:underline}
-.login-msg code{background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--text)}
 .login-skeleton{height:112px;border-radius:16px;background:var(--glass-2);animation:shimmer 1.2s ease-in-out infinite}
 @keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
 .offline-banner{background:rgba(45,212,191,0.10);border:1px solid rgba(45,212,191,0.28);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--text-dim);margin-bottom:16px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
 .offline-banner button{color:var(--primary);font-weight:700;font-size:11.5px;text-decoration:underline}
 
+/* ============ WELCOME & SUBSCRIPTION ============ */
+.welcome-prompt{font-size:12px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.welcome-options{display:flex;flex-direction:column;gap:12px}
+.welcome-btn{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--glass-2);border:1px solid var(--border);color:var(--text);text-align:left;transition:transform .18s,border-color .18s,background .18s;width:100%}
+.welcome-btn:hover{transform:translateY(-2px);border-color:var(--border-2);background:var(--glass)}
+.welcome-btn:active{transform:scale(.98)}
+.welcome-btn-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:19px;flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,0.28)}
+.welcome-btn-body{flex:1;min-width:0}
+.welcome-btn-body b{display:block;font-size:15px;font-weight:800;margin-bottom:3px}
+.welcome-btn-body span{display:block;font-size:11.5px;color:var(--text-faint);font-weight:600}
+.welcome-btn-arrow{color:var(--text-faint);font-size:12px}
+.welcome-footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--text-faint);line-height:1.6}
+.back-link-sub{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);color:var(--text-dim);font-size:12px;font-weight:700;transition:background .15s}
+.back-link-sub:hover{background:var(--glass);color:var(--text)}
+.subscription-price-row{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:18px}
+.subscription-price{font-size:48px;font-weight:800;letter-spacing:-2px;background:linear-gradient(135deg,#A78BFA,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.subscription-per{font-size:11.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.sub-features{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;padding:16px;background:var(--glass-2);border:1px solid var(--border);border-radius:14px;text-align:left}
+.sub-feature{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-dim);font-weight:600}
+.sub-feature i{color:var(--green);font-size:12px;width:14px}
+.sub-pay-btn{width:100%;padding:15px;font-size:15px;font-weight:700;margin-bottom:10px}
+.sub-hint{font-size:11.5px;color:var(--text-faint);line-height:1.55;padding:10px 12px;background:var(--glass-2);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;transition:all .3s}
+.sub-hint i{color:var(--primary);margin-right:4px}
+.sub-paid-btn{width:100%;padding:13px;font-size:13.5px;font-weight:700;color:var(--green);border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.12)}
+.sub-paid-btn:hover{background:rgba(74,222,128,0.20)}
+.sub-footer{margin-top:16px;font-size:10.5px;color:var(--text-faint);font-weight:600}
+@keyframes subPaidPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.45)}50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.sub-paid-btn.attention{animation:subPaidPulse 1.6s ease-in-out infinite}
+
+/* ============ MODALS ============ */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:600;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal-backdrop.show{display:flex;animation:modalIn .2s ease}
 @keyframes modalIn{from{opacity:0}to{opacity:1}}
@@ -199,7 +246,6 @@ body:not(.logged-out) .login-screen{display:none !important}
 .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
 body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 
-/* APP ENTRY ANIMATION */
 body.app-entering .main{animation:appEnter .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes appEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(min-width:901px){
@@ -207,16 +253,13 @@ body.app-entering .main{animation:appEnter .55s cubic-bezier(.2,.8,.2,1)}
   @keyframes sidebarEnter{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 }
 
-/* STAGGERED CARD ENTRANCE */
 .stagger-item{animation:staggerIn .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes staggerIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 
-/* RIPPLE */
 .btn{position:relative;overflow:hidden}
 .btn-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.45);transform:scale(0);animation:rippleAnim .55s ease-out forwards;pointer-events:none;opacity:.6;z-index:0}
 @keyframes rippleAnim{to{transform:scale(3.5);opacity:0}}
 
-/* PROGRESS BAR REPLAY */
 .progress-fill.animate,.dash-progress-fill.animate,.subj-progress-fill.animate,.hub-progress-fill.animate{animation:growWidth .85s cubic-bezier(.2,.8,.2,1)}
 @keyframes growWidth{from{width:0}}
 
@@ -250,14 +293,6 @@ select.input{cursor:pointer}
 .stat-label{font-size:12px;color:var(--text-dim);margin-top:3px;font-weight:500}
 .stat-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
 
-.stats-details{margin-bottom:16px}
-.stats-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text-dim);padding:10px 14px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);display:inline-flex;align-items:center;gap:8px;list-style:none;transition:background .18s}
-.stats-details summary::-webkit-details-marker{display:none}
-.stats-details summary:hover{background:var(--glass);color:var(--text)}
-.stats-details summary::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;font-size:10px;margin-left:4px;transition:transform .2s}
-.stats-details[open] summary::after{transform:rotate(180deg)}
-.stats-details[open] summary{margin-bottom:14px}
-
 .progress-track{height:9px;background:var(--glass-2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--primary-2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
 
@@ -283,10 +318,6 @@ select.input{cursor:pointer}
 .rev{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-dim);cursor:pointer;padding:4px 9px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-weight:600;transition:border-color .15s}
 .rev:hover{border-color:var(--border-2)}
 .rev input{accent-color:var(--primary);width:13px;height:13px;cursor:pointer;margin:0}
-.notes-btn{margin-left:auto;font-size:11.5px;color:var(--text-dim);padding:5px 11px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-weight:600}
-.notes-btn:hover{color:var(--text)}
-.ch-notes{margin-top:10px}
-.ch-notes textarea{min-height:70px;font-size:13px}
 .open-hub-btn{font-size:11.5px;padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));border:1px solid rgba(167,139,250,0.35);color:var(--primary);font-weight:700}
 .open-hub-btn:hover{background:linear-gradient(135deg,rgba(167,139,250,0.30),rgba(96,165,250,0.20))}
 
@@ -302,7 +333,6 @@ select.input{cursor:pointer}
 .goal.done .goal-check{background:linear-gradient(135deg,var(--green),#22c55e);border-color:transparent;color:#032617}
 .goal-check:hover{border-color:var(--primary)}
 .goal-text{flex:1;font-size:13.5px;font-weight:500;min-width:0;word-break:break-word}
-.goal-edit{padding:6px 10px;font-size:13px}
 
 .heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:6px}
 .heat-cell{aspect-ratio:1/1;border-radius:7px;background:var(--glass-2);border:1px solid var(--border)}
@@ -341,7 +371,6 @@ select.input{cursor:pointer}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid var(--border-2);color:var(--text);padding:12px 22px;border-radius:13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;z-index:1000;max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-/* DASHBOARD V2 */
 .dashboard{display:flex;flex-direction:column;gap:18px}
 .dash-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;animation:heroIn .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -441,7 +470,6 @@ select.input{cursor:pointer}
 .countdown-value small{font-size:13px;font-weight:700;color:var(--text-faint);margin-left:1px}
 .countdown-label{font-size:9.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.8px;font-weight:800;margin-top:4px}
 
-/* CHAPTER LEARNING HUB */
 .hub-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .hub-header .back-btn{flex-shrink:0}
 .hub-title-wrap{flex:1;min-width:200px}
@@ -496,8 +524,6 @@ select.input{cursor:pointer}
 .note-card-title{flex:1;font-size:14px;font-weight:700}
 .note-card-meta{font-size:10.5px;color:var(--text-faint);font-weight:600}
 .note-card-body{font-size:13px;color:var(--text-dim);line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.note-editor{background:var(--glass);border:1px solid var(--border-2);border-radius:14px;padding:16px;margin-bottom:14px}
-.note-editor textarea{width:100%;min-height:120px;font-family:var(--font);font-size:13.5px;line-height:1.65}
 .test-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .test-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .test-score{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:14px;letter-spacing:-.4px;line-height:1.1;text-align:center}
@@ -514,7 +540,6 @@ select.input{cursor:pointer}
 .rev-sched-note{font-size:11.5px;color:var(--text-dim);margin-top:2px}
 .rev-sched-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
 
-/* PDF PREVIEW MODAL */
 .pdf-modal-backdrop{padding:0 !important;align-items:stretch !important;justify-content:stretch !important}
 .pdf-modal{width:100%;height:100%;max-width:none;max-height:none;display:flex;flex-direction:column;background:var(--bg-2);border-radius:0;border:none;animation:none}
 .pdf-modal-head{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);flex-shrink:0;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,0.2)}
@@ -527,7 +552,6 @@ select.input{cursor:pointer}
 .pdf-modal-loading{position:absolute;inset:0;display:grid;place-items:center;color:#bbb;font-size:13px;font-weight:600;pointer-events:none;z-index:1;text-align:center;padding:20px;gap:10px}
 .pdf-modal-loading i{font-size:32px;color:var(--primary)}
 .pdf-modal-loading.hidden{display:none}
-.pdf-preview-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.5px;background:rgba(248,113,113,0.16);color:#F87171;border:1px solid rgba(248,113,113,0.25)}
 @media(max-width:600px){
   .pdf-modal-head{padding:10px 12px;gap:8px}
   .pdf-modal-title{font-size:13px;flex-basis:100%;width:100%}
@@ -589,6 +613,68 @@ select.input{cursor:pointer}
 </head>
 <body class="logged-out">
 
+<!-- ============ WELCOME SCREEN ============ -->
+<div class="welcome-screen" id="welcomeScreen" style="display:none">
+  <div class="welcome-card">
+    <div class="login-logo"><i class="fas fa-graduation-cap"></i></div>
+    <div class="login-title">HSC 2027 Study Tracker</div>
+    <div class="login-sub">Maharashtra State Board • Science</div>
+    <div class="login-divider"></div>
+    <div class="welcome-prompt">Welcome — are you a new or existing user?</div>
+    <div class="welcome-options">
+      <button class="welcome-btn" id="newUserBtn">
+        <div class="welcome-btn-icon" style="background:linear-gradient(135deg,#A78BFA,#60A5FA)"><i class="fas fa-user-plus"></i></div>
+        <div class="welcome-btn-body">
+          <b>New User</b>
+          <span>Subscribe to get started</span>
+        </div>
+        <i class="fas fa-chevron-right welcome-btn-arrow"></i>
+      </button>
+      <button class="welcome-btn" id="oldUserBtn">
+        <div class="welcome-btn-icon" style="background:linear-gradient(135deg,#2DD4BF,#4ADE80)"><i class="fas fa-right-to-bracket"></i></div>
+        <div class="welcome-btn-body">
+          <b>Existing User</b>
+          <span>Already have an account? Log in</span>
+        </div>
+        <i class="fas fa-chevron-right welcome-btn-arrow"></i>
+      </button>
+    </div>
+    <div class="welcome-footer">Your progress is saved securely on this device and the cloud.</div>
+  </div>
+</div>
+
+<!-- ============ SUBSCRIPTION SCREEN ============ -->
+<div class="subscription-screen" id="subscriptionScreen" style="display:none">
+  <div class="subscription-card">
+    <button class="back-link-sub" id="backToWelcomeBtn" style="position:absolute;top:18px;left:18px"><i class="fas fa-arrow-left"></i> Back</button>
+    <div class="login-logo" style="margin-top:20px"><i class="fas fa-rocket"></i></div>
+    <div class="login-title">Unlock HSC 2027</div>
+    <div class="login-sub"> pay to access the full study tracker.</div>
+    <div class="login-divider"></div>
+    <div class="subscription-price-row">
+      <div class="subscription-price">₹1</div>
+      <div class="subscription-per">After that 29/month payment</div>
+    </div>
+    <div class="sub-features">
+      <div class="sub-feature"><i class="fas fa-check"></i> All subjects &amp; chapters</div>
+      <div class="sub-feature"><i class="fas fa-check"></i> PDF previews &amp; resources</div>
+      <div class="sub-feature"><i class="fas fa-check"></i> Analytics &amp; progress tracking</div>
+      <div class="sub-feature"><i class="fas fa-check"></i> Cloud sync across devices</div>
+    </div>
+    <a class="btn primary sub-pay-btn" id="payNowBtn" href="https://rzp.io/rzp/jQMXiWNI" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-credit-card"></i> Pay ₹1 &amp; Get Access
+    </a>
+    <div class="sub-hint" id="subHint">
+      <i class="fas fa-shield-halved"></i> Secure payment via Razorpay. Complete the payment in the new tab, then click below.
+    </div>
+    <button class="btn sub-paid-btn" id="ivePaidBtn">
+      <i class="fas fa-check-circle"></i> I've Completed Payment
+    </button>
+    <div class="sub-footer">Payment is stored on this device. You won't be asked again.</div>
+  </div>
+</div>
+
+<!-- ============ LOGIN SCREEN ============ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-logo"><i class="fas fa-graduation-cap"></i></div>
@@ -608,7 +694,7 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- NEW PROFILE MODAL -->
+<!-- ============ NEW USER MODAL ============ -->
 <div class="modal-backdrop" id="newUserModal">
   <div class="modal">
     <h3>Create New Profile</h3>
@@ -629,7 +715,7 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- PASSWORD PROMPT MODAL (existing profile with password) -->
+<!-- ============ PASSWORD PROMPT MODAL ============ -->
 <div class="modal-backdrop" id="passwordPromptModal">
   <div class="modal">
     <div class="pw-avatar" id="pwAvatar">?</div>
@@ -644,7 +730,7 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- SETUP PASSWORD MODAL (existing profile without password) -->
+<!-- ============ SETUP PASSWORD MODAL ============ -->
 <div class="modal-backdrop" id="setupPasswordModal">
   <div class="modal">
     <div class="pw-avatar" id="setupAvatar">?</div>
@@ -666,12 +752,12 @@ select.input{cursor:pointer}
   </div>
 </div>
 
+<!-- ============ LEGACY PAYWALL (disabled, kept for compatibility) ============ -->
 <div class="modal-backdrop" id="paywallModal">
   <div class="modal" style="text-align:center;">
     <div class="login-logo" style="margin: 0 auto 16px;"><i class="fas fa-rocket"></i></div>
     <h3>Unlock HSC 2027 Study Tracker</h3>
     <p>Get full access to tracking, analytics, and revision tools.</p>
-    <div style="font-size: 24px; font-weight: 800; margin: 20px 0;">₹11 <span style="font-size: 14px; color: var(--text-dim); font-weight: 500;">/ month</span></div>
     <button class="btn primary" id="subscribeBtn" style="width: 100%; margin-bottom: 10px;">Subscribe & Auto-pay</button>
     <button class="btn" id="paywallSkipBtn" style="width: 100%; margin-bottom: 10px;">Continue in Local Mode</button>
     <div id="paywallError" style="color: var(--red); font-size: 12px; margin-top: 10px; font-weight:600; min-height:16px;"></div>
@@ -689,7 +775,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- RESOURCE MODAL -->
 <div class="modal-backdrop" id="resourceModal">
   <div class="modal">
     <h3 id="resourceModalTitle">Add Resource</h3>
@@ -710,7 +795,6 @@ select.input{cursor:pointer}
   </div>
 </div>
 
-<!-- PDF PREVIEW MODAL -->
 <div class="modal-backdrop pdf-modal-backdrop" id="pdfPreviewModal">
   <div class="pdf-modal">
     <div class="pdf-modal-head">
@@ -813,6 +897,9 @@ const AUTH_PREFIX = 'hsc2027_auth_';
 const USERS_CACHE_KEY = 'hsc2027_users_cache';
 const LAST_USER_KEY = 'hsc2027_last_user';
 const THEME_KEY = 'hsc2027_theme';
+const SUBSCRIPTION_PAID_KEY = 'hsc2027_subscription_paid';
+const WELCOME_SEEN_KEY = 'hsc2027_welcome_seen';
+const SUBSCRIPTION_URL = 'https://rzp.io/rzp/jQMXiWNI';
 const TARGET = new Date(2027, 0, 15);
 const EXAM = new Date(2027, 1, 8);
 
@@ -956,7 +1043,7 @@ function isValidUrl(str){
 }
 
 /* ============================================
-   AUTH: HASH + SALT HELPERS
+   AUTH: HASH + SALT
 ============================================ */
 async function sha256Hex(str){
   if (window.crypto && window.crypto.subtle && window.isSecureContext) {
@@ -966,7 +1053,6 @@ async function sha256Hex(str){
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2,'0')).join('');
     } catch(e){ console.warn('crypto.subtle failed, using fallback:', e); }
   }
-  // Non-cryptographic fallback for non-secure contexts (file://, http://)
   let h1 = 0x811c9dc5, h2 = 0x1000193, h3 = 0xdeadbeef, h4 = 0xcafebabe;
   for (let i = 0; i < str.length; i++) {
     const c = str.charCodeAt(i);
@@ -986,20 +1072,90 @@ async function sha256Hex(str){
 
 function generateSalt(){
   const arr = new Uint8Array(16);
-  if (window.crypto && window.crypto.getRandomValues) {
-    window.crypto.getRandomValues(arr);
-  } else {
-    for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
-  }
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+  else for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
   return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
 }
 
-async function hashPassword(password, salt){
-  return await sha256Hex(salt + ':' + password);
-}
+async function hashPassword(password, salt){ return await sha256Hex(salt + ':' + password); }
 
 function normalizePhone(p){ return String(p || '').replace(/[^\d]/g, ''); }
 function isValidPhone(p){ const n = normalizePhone(p); return n.length >= 10 && n.length <= 15; }
+
+/* ============================================
+   SUBSCRIPTION GATE (device-based)
+============================================ */
+function hasPaidOnDevice(){ try { return localStorage.getItem(SUBSCRIPTION_PAID_KEY) === '1'; } catch(e){ return false; } }
+function markPaidOnDevice(){ try { localStorage.setItem(SUBSCRIPTION_PAID_KEY, '1'); } catch(e){} }
+function hasSeenWelcome(){ try { return localStorage.getItem(WELCOME_SEEN_KEY) === '1'; } catch(e){ return false; } }
+function markWelcomeSeen(){ try { localStorage.setItem(WELCOME_SEEN_KEY, '1'); } catch(e){} }
+
+function hideAllAuthScreens(){
+  ['welcomeScreen','subscriptionScreen','loginScreen'].forEach(id => {
+    const el = $(id); if (el) el.style.display = 'none';
+  });
+}
+function showWelcomeScreen(){
+  hideAllAuthScreens();
+  const el = $('welcomeScreen'); if (el) el.style.display = 'flex';
+}
+function showSubscriptionScreen(){
+  hideAllAuthScreens();
+  const el = $('subscriptionScreen'); if (el) el.style.display = 'flex';
+  const hint = $('subHint');
+  if (hint) {
+    hint.innerHTML = '<i class="fas fa-shield-halved"></i> Secure payment via Razorpay. Complete the payment in the new tab, then click below.';
+    hint.style.background = '';
+    hint.style.borderColor = '';
+    hint.style.color = '';
+  }
+  const iveBtn = $('ivePaidBtn');
+  if (iveBtn) iveBtn.classList.remove('attention');
+}
+function showLoginScreen(){
+  hideAllAuthScreens();
+  const el = $('loginScreen'); if (el) el.style.display = 'flex';
+}
+
+function wireAuthScreens(){
+  if (wireAuthScreens._done) return;
+  wireAuthScreens._done = true;
+
+  const newBtn = $('newUserBtn');
+  if (newBtn) newBtn.addEventListener('click', () => showSubscriptionScreen());
+
+  const oldBtn = $('oldUserBtn');
+  if (oldBtn) oldBtn.addEventListener('click', () => {
+    showLoginScreen();
+    initLoginProfileGrid();
+  });
+
+  const backBtn = $('backToWelcomeBtn');
+  if (backBtn) backBtn.addEventListener('click', () => showWelcomeScreen());
+
+  const payBtn = $('payNowBtn');
+  if (payBtn) payBtn.addEventListener('click', () => {
+    const hint = $('subHint');
+    if (hint) {
+      hint.innerHTML = '<i class="fas fa-arrow-up"></i> <b>Complete the payment in the new tab.</b> Then click "I\'ve Completed Payment" below.';
+      hint.style.background = 'rgba(251,191,36,0.10)';
+      hint.style.borderColor = 'rgba(251,191,36,0.3)';
+      hint.style.color = 'var(--yellow)';
+    }
+    const iveBtn = $('ivePaidBtn');
+    if (iveBtn) iveBtn.classList.add('attention');
+  });
+
+  const iveBtn = $('ivePaidBtn');
+  if (iveBtn) iveBtn.addEventListener('click', () => {
+    if (!confirm('Have you successfully completed the ₹11 payment?\n\nThis will unlock the app on this device.')) return;
+    markPaidOnDevice();
+    markWelcomeSeen();
+    showToast('Payment confirmed! Setting up your account…');
+    showLoginScreen();
+    initLoginProfileGrid();
+  });
+}
 
 function withTimeout(promise, ms, label){
   return Promise.race([
@@ -1342,14 +1498,9 @@ function statCard(icon, label, value, sub, id){
     const num = parseFloat(numStr);
     const suffix = m[2] || '';
     const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-    if (!isNaN(num)) {
-      valueHtml = '<span data-countup="'+num+'" data-countup-suffix="'+esc(suffix)+'" data-countup-decimals="'+decimals+'">0'+esc(suffix)+'</span>';
-    } else {
-      valueHtml = esc(str);
-    }
-  } else {
-    valueHtml = esc(str);
-  }
+    if (!isNaN(num)) valueHtml = '<span data-countup="'+num+'" data-countup-suffix="'+esc(suffix)+'" data-countup-decimals="'+decimals+'">0'+esc(suffix)+'</span>';
+    else valueHtml = esc(str);
+  } else valueHtml = esc(str);
   return '<div class="stat-card"><div class="stat-icon">'+fa(icon)+'</div>' +
     '<div class="stat-value"'+(id ? ' id="'+id+'"' : '')+'>'+valueHtml+'</div>' +
     '<div class="stat-label">'+label+'</div>' +
@@ -1406,9 +1557,7 @@ async function fetchUsers(){
       result.users = snap.docs.map(d => {
         const data = d.data();
         return {
-          id: d.id,
-          name: data.name || d.id,
-          phone: data.phone || '',
+          id: d.id, name: data.name || d.id, phone: data.phone || '',
           hasPassword: !!(data.passwordHash)
         };
       });
@@ -1424,10 +1573,7 @@ async function fetchUsers(){
   }
   try {
     const raw = localStorage.getItem(USERS_CACHE_KEY);
-    if (raw) {
-      const cached = JSON.parse(raw);
-      if (Array.isArray(cached)) result.users = cached;
-    }
+    if (raw) { const cached = JSON.parse(raw); if (Array.isArray(cached)) result.users = cached; }
   } catch(e) {}
   return result;
 }
@@ -1453,8 +1599,23 @@ function renderUserGrid(users, firebaseError){
       btn.onclick = () => { setOfflineMode(!offlineMode); initLogin(); };
     }
   }
+
+  // ✅ Hide "Add New Profile" if this device hasn't paid
+  const addBtn = $('addUserBtn');
+  if (addBtn) addBtn.style.display = hasPaidOnDevice() ? '' : 'none';
+
   if (!users.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;padding:22px 12px;text-align:center;color:var(--text-faint);font-size:13px;line-height:1.7">No profiles yet.<br>Create the first one below!</div>';
+    if (!hasPaidOnDevice()) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:22px 12px;text-align:center;color:var(--text-faint);font-size:13px;line-height:1.7">' +
+        'No accounts on this device yet.<br><br>' +
+        'If you\'re new, subscribe first to get started.<br><br>' +
+        '<button class="btn" data-back-to-welcome style="margin-top:4px"><i class="fas fa-arrow-left"></i> Back to Welcome</button>' +
+        '</div>';
+      const backBtn = grid.querySelector('[data-back-to-welcome]');
+      if (backBtn) backBtn.addEventListener('click', showWelcomeScreen);
+    } else {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:22px 12px;text-align:center;color:var(--text-faint);font-size:13px;line-height:1.7">No profiles yet.<br>Create the first one below!</div>';
+    }
     return;
   }
   grid.innerHTML = users.map((u, i) => {
@@ -1491,17 +1652,12 @@ async function loadChapterDataFromCloud(userId, mergeInto){
       const local = mergeInto.chapterData[key];
       const remoteMod = data.updatedAt || 0;
       const localMod = (local && local.updatedAt) || 0;
-      if (!local || remoteMod > localMod) {
-        mergeInto.chapterData[key] = data;
-      }
+      if (!local || remoteMod > localMod) mergeInto.chapterData[key] = data;
     });
   } catch(e){ console.warn('Chapter data load failed:', e); }
   return mergeInto;
 }
 
-/* ============================================
-   AUTH: PROFILE LOADING + MODALS
-============================================ */
 async function loadUserProfile(userId){
   let cloudProfile = null;
   if (!offlineMode && firebaseReady && db) {
@@ -1510,13 +1666,9 @@ async function loadUserProfile(userId){
       if (doc.exists) {
         const d = doc.data();
         cloudProfile = {
-          id: userId,
-          name: d.name || userId,
-          phone: d.phone || '',
-          passwordHash: d.passwordHash || null,
-          passwordSalt: d.passwordSalt || null,
-          state: d.state || null,
-          fromCloud: true
+          id: userId, name: d.name || userId, phone: d.phone || '',
+          passwordHash: d.passwordHash || null, passwordSalt: d.passwordSalt || null,
+          state: d.state || null, fromCloud: true
         };
       }
     } catch(e){ console.warn('Cloud profile fetch failed:', e); }
@@ -1528,13 +1680,9 @@ async function loadUserProfile(userId){
   const cached = usersCache.find(u => u.id === userId);
 
   const profile = cloudProfile || {
-    id: userId,
-    name: (cached && cached.name) || userId,
+    id: userId, name: (cached && cached.name) || userId,
     phone: (cached && cached.phone) || '',
-    passwordHash: null,
-    passwordSalt: null,
-    state: null,
-    fromCloud: false
+    passwordHash: null, passwordSalt: null, state: null, fromCloud: false
   };
 
   if (!profile.passwordHash && localAuth && localAuth.passwordHash && localAuth.passwordSalt) {
@@ -1544,10 +1692,7 @@ async function loadUserProfile(userId){
     profile.needsCloudSync = true;
   }
   if (!profile.state) {
-    try {
-      const raw = localStorage.getItem(getStorageKey(userId));
-      if (raw) profile.state = JSON.parse(raw);
-    } catch(e){}
+    try { const raw = localStorage.getItem(getStorageKey(userId)); if (raw) profile.state = JSON.parse(raw); } catch(e){}
   }
   return profile;
 }
@@ -1567,10 +1712,7 @@ function showPasswordPrompt(profile) {
   modal.classList.add('show');
   setTimeout(() => $('pwInput').focus(), 100);
 }
-function hidePasswordPrompt() {
-  $('passwordPromptModal').classList.remove('show');
-  pendingProfile = null;
-}
+function hidePasswordPrompt(){ $('passwordPromptModal').classList.remove('show'); pendingProfile = null; }
 async function handlePasswordSubmit() {
   if (!pendingProfile) return;
   const pw = $('pwInput').value;
@@ -1602,55 +1744,33 @@ function showSetupPrompt(profile) {
   av.textContent = initials(profile.name);
   av.style.background = nameToColor(profile.name);
   const phoneWrap = $('setupPhoneWrap');
-  if (!profile.phone) {
-    phoneWrap.style.display = 'block';
-    $('setupPhone').value = '';
-  } else {
-    phoneWrap.style.display = 'none';
-    $('setupPhone').value = profile.phone;
-  }
-  $('setupPassword').value = '';
-  $('setupPassword2').value = '';
+  if (!profile.phone) { phoneWrap.style.display = 'block'; $('setupPhone').value = ''; }
+  else { phoneWrap.style.display = 'none'; $('setupPhone').value = profile.phone; }
+  $('setupPassword').value = ''; $('setupPassword2').value = '';
   $('setupError').textContent = '';
-  $('setupSubmit').disabled = false;
-  $('setupSubmit').textContent = 'Set & Log In';
+  $('setupSubmit').disabled = false; $('setupSubmit').textContent = 'Set & Log In';
   modal.classList.add('show');
-  setTimeout(() => {
-    if (!profile.phone) $('setupPhone').focus();
-    else $('setupPassword').focus();
-  }, 100);
+  setTimeout(() => { if (!profile.phone) $('setupPhone').focus(); else $('setupPassword').focus(); }, 100);
 }
-function hideSetupPrompt() {
-  $('setupPasswordModal').classList.remove('show');
-  pendingProfile = null;
-}
+function hideSetupPrompt(){ $('setupPasswordModal').classList.remove('show'); pendingProfile = null; }
 async function handleSetupSubmit() {
   if (!pendingProfile) return;
   const errEl = $('setupError');
   const btn = $('setupSubmit');
   errEl.textContent = '';
-
   const phoneRequired = !pendingProfile.phone;
   const phoneInput = $('setupPhone').value;
   const phoneNorm = phoneRequired ? normalizePhone(phoneInput) : pendingProfile.phone;
   const pw1 = $('setupPassword').value;
   const pw2 = $('setupPassword2').value;
-
-  if (phoneRequired && !isValidPhone(phoneNorm)) {
-    errEl.textContent = 'Please enter a valid 10-digit phone number.'; return;
-  }
-  if (!pw1 || pw1.length < 6) {
-    errEl.textContent = 'Password must be at least 6 characters.'; return;
-  }
-  if (pw1 !== pw2) {
-    errEl.textContent = 'Passwords do not match.'; return;
-  }
+  if (phoneRequired && !isValidPhone(phoneNorm)) { errEl.textContent = 'Please enter a valid 10-digit phone number.'; return; }
+  if (!pw1 || pw1.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  if (pw1 !== pw2) { errEl.textContent = 'Passwords do not match.'; return; }
 
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
     const salt = generateSalt();
     const hash = await hashPassword(pw1, salt);
-
     localStorage.setItem(getAuthKey(pendingProfile.id), JSON.stringify({
       passwordHash: hash, passwordSalt: salt, phone: phoneNorm
     }));
@@ -1661,13 +1781,9 @@ async function handleSetupSubmit() {
       localStorage.setItem(USERS_CACHE_KEY, JSON.stringify(users));
     } catch(e){}
     if (!offlineMode && firebaseReady && db) {
-      try {
-        await db.collection('users').doc(pendingProfile.id).update({
-          phone: phoneNorm, passwordHash: hash, passwordSalt: salt
-        });
-      } catch(e){ console.warn('Firestore auth update failed:', e); }
+      try { await db.collection('users').doc(pendingProfile.id).update({ phone: phoneNorm, passwordHash: hash, passwordSalt: salt }); }
+      catch(e){ console.warn('Firestore auth update failed:', e); }
     }
-
     const profile = Object.assign({}, pendingProfile, {
       phone: phoneNorm, passwordHash: hash, passwordSalt: salt, needsCloudSync: false
     });
@@ -1683,41 +1799,25 @@ async function attemptLogin(userId){
   const grid = $('userGrid');
   if(grid) grid.querySelectorAll('.user-card').forEach(c=>{ if(c.dataset.userId === userId) c.classList.add('loading'); });
   let profile;
-  try {
-    profile = await loadUserProfile(userId);
-  } catch(e){
+  try { profile = await loadUserProfile(userId); }
+  catch(e){
     showToast('Could not load profile. Please retry.');
     if(grid) grid.querySelectorAll('.user-card').forEach(c=>c.classList.remove('loading'));
     return;
   }
   if(grid) grid.querySelectorAll('.user-card').forEach(c=>c.classList.remove('loading'));
   if (!profile.state) {
-    // Check for local state as final fallback
-    try {
-      const raw = localStorage.getItem(getStorageKey(userId));
-      if (raw) profile.state = JSON.parse(raw);
-    } catch(e){}
+    try { const raw = localStorage.getItem(getStorageKey(userId)); if (raw) profile.state = JSON.parse(raw); } catch(e){}
   }
-  if (!profile.state && !profile.passwordHash) {
-    // Could be a brand-new offline profile — still allow setup, state loads later
-  }
-  if (profile.passwordHash && profile.passwordSalt) {
-    showPasswordPrompt(profile);
-  } else {
-    showSetupPrompt(profile);
-  }
+  if (profile.passwordHash && profile.passwordSalt) showPasswordPrompt(profile);
+  else showSetupPrompt(profile);
 }
 
 async function completeLogin(profile){
   let localState = null;
-  try {
-    const raw = localStorage.getItem(getStorageKey(profile.id));
-    if (raw) localState = JSON.parse(raw);
-  } catch(e){ console.warn('Local read failed:', e); }
-
+  try { const raw = localStorage.getItem(getStorageKey(profile.id)); if (raw) localState = JSON.parse(raw); } catch(e){}
   let firestoreState = profile.state || null;
   let cloudError = null;
-
   if (!firestoreState && !offlineMode && firebaseReady) {
     if (auth) {
       try {
@@ -1731,19 +1831,12 @@ async function completeLogin(profile){
         if (doc.exists) {
           const d = doc.data();
           firestoreState = d.state || null;
-          if (auth && auth.currentUser && !d.authUid) {
-            db.collection('users').doc(profile.id).update({ authUid: auth.currentUser.uid }).catch(()=>{});
-          }
+          if (auth && auth.currentUser && !d.authUid) db.collection('users').doc(profile.id).update({ authUid: auth.currentUser.uid }).catch(()=>{});
         }
       } catch(e){ console.warn('Firestore read failed (continuing locally):', e); if (!cloudError) cloudError = e; }
     }
   }
-
-  if (!firestoreState && !localState) {
-    showToast('Could not load profile data. Please retry.');
-    return;
-  }
-
+  if (!firestoreState && !localState) { showToast('Could not load profile data. Please retry.'); return; }
   const fireMod  = (firestoreState && firestoreState.lastModified) || 0;
   const localMod = (localState && localState.lastModified) || 0;
   let finalState;
@@ -1754,28 +1847,20 @@ async function completeLogin(profile){
       delete strip.chapterData;
       db.collection('users').doc(profile.id).update({ state: strip, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.warn('Push failed:', e));
     }
-  } else {
-    finalState = firestoreState || localState;
-  }
+  } else finalState = firestoreState || localState;
 
   currentUser = { id: profile.id, name: profile.name };
   state = Object.assign(defaultState(), finalState || {});
   try { localStorage.setItem(LAST_USER_KEY, profile.id); } catch(e){}
   if (cloudError && !offlineMode) showToast('Logged in from local cache (cloud unavailable)');
 
-  // Silently sync offline-set auth to cloud if needed
   if (profile.needsCloudSync && !offlineMode && firebaseReady && db) {
     db.collection('users').doc(profile.id).update({
-      phone: profile.phone,
-      passwordHash: profile.passwordHash,
-      passwordSalt: profile.passwordSalt
+      phone: profile.phone, passwordHash: profile.passwordHash, passwordSalt: profile.passwordSalt
     }).catch(e => console.warn('Auth sync to cloud failed:', e));
   }
 
-  if (!offlineMode && firebaseReady && db) {
-    try { await loadChapterDataFromCloud(profile.id, state); } catch(e){}
-  }
-
+  if (!offlineMode && firebaseReady && db) { try { await loadChapterDataFromCloud(profile.id, state); } catch(e){} }
   await verifySubscription(currentUser.id);
 }
 
@@ -1785,10 +1870,7 @@ async function silentRestore(){
   if(!savedId) return false;
   try {
     let profile = null;
-    try {
-      const usersCache = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]');
-      profile = usersCache.find(u => u.id === savedId);
-    } catch(e){}
+    try { const usersCache = JSON.parse(localStorage.getItem(USERS_CACHE_KEY) || '[]'); profile = usersCache.find(u => u.id === savedId); } catch(e){}
     const raw = localStorage.getItem(getStorageKey(savedId));
     if(!raw) return false;
     const parsed = JSON.parse(raw);
@@ -1818,27 +1900,14 @@ async function silentRestore(){
 }
 
 async function verifySubscription(userId) {
-  document.body.classList.add('logged-out');
-  if (offlineMode || !firebaseReady || !functions) { finishLogin(); return; }
-  if (!auth || !auth.currentUser) { finishLogin(); return; }
-  showToast("Verifying subscription...");
-  try {
-    const checkSub = functions.httpsCallable('checkSubscription');
-    const result = await withTimeout(checkSub({ userId: userId }), 5000, 'Subscription');
-    if (result.data.active) { finishLogin(); }
-    else {
-      document.body.classList.remove('logged-out');
-      $('paywallModal').classList.add('show');
-      setupRazorpay(result.data.pendingSubscription);
-    }
-  } catch (error) {
-    console.error("Subscription check error:", error);
-    showToast("Subscription check unavailable. Entering app.");
-    finishLogin();
-  }
+  // Subscription is handled at the welcome screen. Anyone who reaches here is authorized.
+  finishLogin();
 }
 
 function finishLogin() {
+  // ✅ Grant permanent access on this device — prevents welcome/subscription reappearing
+  markPaidOnDevice();
+  markWelcomeSeen();
   document.body.classList.remove('logged-out');
   document.body.classList.remove('sidebar-open');
   buildNav();
@@ -1847,7 +1916,6 @@ function finishLogin() {
   setSyncStatus(offlineMode ? 'offline' : (firebaseReady ? 'saved' : 'offline'));
   attachGlobalListeners();
   render();
-  // App entry animation
   document.body.classList.add('app-entering');
   setTimeout(() => document.body.classList.remove('app-entering'), 700);
   startRealtimeSync();
@@ -1924,17 +1992,13 @@ async function createNewUser(name, phone, password){
       if (doc.exists) { syncStatus = 'existing'; }
       else {
         await withTimeout(ref.set({
-          name: trimmed,
-          phone: phoneNorm,
-          passwordHash: hash,
-          passwordSalt: salt,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          state: localState
+          name: trimmed, phone: phoneNorm, passwordHash: hash, passwordSalt: salt,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(), state: localState
         }), 6000, 'Create');
         syncStatus = 'synced';
       }
     } catch(e){ console.warn('Firebase create failed (profile kept locally):', e); syncStatus = 'local-only'; syncError = e; }
-  } else { syncStatus = 'offline'; }
+  } else syncStatus = 'offline';
   return { id, syncStatus, syncError };
 }
 
@@ -2016,19 +2080,38 @@ async function handleCreateNewUser(){
 
 async function initLogin(){
   document.body.classList.add('logged-out');
+
+  // 1. Silent restore — returning device
   try { if(await silentRestore()) return; } catch(e){ console.warn('silentRestore threw, falling back:', e); }
+
+  wireAuthScreens();
+
+  // 2. New device: if not paid and welcome not yet acknowledged → show welcome
+  if (!hasPaidOnDevice() && !hasSeenWelcome()) {
+    showWelcomeScreen();
+    return;
+  }
+
+  // 3. Otherwise straight to login
+  showLoginScreen();
+  initLoginProfileGrid();
+}
+
+function initLoginProfileGrid(){
   const grid = $('userGrid');
-  if(grid) grid.innerHTML = '<div class="login-skeleton"></div><div class="login-skeleton"></div>';
+  if (grid) grid.innerHTML = '<div class="login-skeleton"></div><div class="login-skeleton"></div>';
   const msg = $('loginMsg');
-  if(msg){ msg.style.display = 'none'; msg.textContent = ''; }
-  if(!initLogin._wired){
-    initLogin._wired = true;
+  if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
+
+  if (!initLoginProfileGrid._wired) {
+    initLoginProfileGrid._wired = true;
     $('addUserBtn').addEventListener('click', showNewUserModal);
     $('cancelNewUser').addEventListener('click', hideNewUserModal);
     $('createNewUser').addEventListener('click', handleCreateNewUser);
     $('newUserModal').addEventListener('click', (e)=>{ if(e.target.id === 'newUserModal') hideNewUserModal(); });
     ['newUserName','newUserPhone','newUserPassword','newUserPassword2'].forEach(id => {
-      $(id).addEventListener('keydown', (e)=>{
+      const el = $(id);
+      if (el) el.addEventListener('keydown', (e)=>{
         if(e.key === 'Enter') handleCreateNewUser();
         if(e.key === 'Escape') hideNewUserModal();
       });
@@ -2037,19 +2120,19 @@ async function initLogin(){
       const card = e.target.closest('.user-card');
       if(card && card.dataset.userId && !card.classList.contains('loading')) attemptLogin(card.dataset.userId);
     });
-    // Password prompt wiring
     $('pwCancel').addEventListener('click', hidePasswordPrompt);
     $('pwSubmit').addEventListener('click', handlePasswordSubmit);
     $('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') handlePasswordSubmit(); });
     $('passwordPromptModal').addEventListener('click', e => { if (e.target.id === 'passwordPromptModal') hidePasswordPrompt(); });
-    // Setup password wiring
     $('setupCancel').addEventListener('click', hideSetupPrompt);
     $('setupSubmit').addEventListener('click', handleSetupSubmit);
     $('setupPassword2').addEventListener('keydown', e => { if (e.key === 'Enter') handleSetupSubmit(); });
     $('setupPasswordModal').addEventListener('click', e => { if (e.target.id === 'setupPasswordModal') hideSetupPrompt(); });
   }
-  try{ const result = await fetchUsers(); renderUserGrid(result.users, result.firebaseError); }
-  catch(e){ renderLoginError(e); }
+
+  fetchUsers()
+    .then(result => renderUserGrid(result.users, result.firebaseError))
+    .catch(e => renderLoginError(e));
 }
 
 function buildNav(){
@@ -2101,31 +2184,16 @@ function navigate(page){
   window.scrollTo(0,0);
 }
 
-/* ============================================
-   VIEW ANIMATION CONTROLLER
-============================================ */
 function animateViewEntry(){
   const view = $('view');
   if (!view) return;
-
   view.classList.remove('view-enter');
   void view.offsetWidth;
   view.classList.add('view-enter');
-
   const title = $('topbar-title');
-  if (title) {
-    title.classList.remove('title-enter');
-    void title.offsetWidth;
-    title.classList.add('title-enter');
-  }
-
-  const staggerSelectors = [
-    '.stat-card', '.qstat', '.subj-progress', '.card', '.chapter',
-    '.resource-card', '.session', '.goal', '.test-card', '.note-card',
-    '.check-item', '.rev-sched-item', '.ach', '.heat-cell'
-  ];
-  const seen = new Set();
-  let idx = 0;
+  if (title) { title.classList.remove('title-enter'); void title.offsetWidth; title.classList.add('title-enter'); }
+  const staggerSelectors = ['.stat-card','.qstat','.subj-progress','.card','.chapter','.resource-card','.session','.goal','.test-card','.note-card','.check-item','.rev-sched-item','.ach','.heat-cell'];
+  const seen = new Set(); let idx = 0;
   staggerSelectors.forEach(sel => {
     view.querySelectorAll(sel).forEach(el => {
       if (seen.has(el)) return;
@@ -2135,11 +2203,7 @@ function animateViewEntry(){
       idx++;
     });
   });
-
-  view.querySelectorAll('.dash-progress-fill, .subj-progress-fill, .hub-progress-fill, .progress-fill').forEach(el => {
-    el.classList.add('animate');
-  });
-
+  view.querySelectorAll('.dash-progress-fill, .subj-progress-fill, .hub-progress-fill, .progress-fill').forEach(el => el.classList.add('animate'));
   view.querySelectorAll('[data-countup]').forEach(el => {
     const target = parseFloat(el.dataset.countup);
     if (isNaN(target)) return;
@@ -2150,31 +2214,24 @@ function animateViewEntry(){
     function tick(now) {
       const t = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      const val = target * eased;
-      el.textContent = val.toFixed(decimals) + suffix;
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
       if (t < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   });
 }
 
-/* ============================================
-   SUBJECTS OVERVIEW
-============================================ */
 function subjectsOverviewHTML(stats){
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-book')+'</div>Subjects</div>' +
-    '<div class="page-sub">'+stats.doneChapters+' of '+stats.total+' chapters completed across all subjects</div></div>' +
-  '</div>' +
-  '<div class="stat-grid" style="margin-bottom:16px">' +
-    statCard('fa-percent','Overall Progress', stats.progressPct.toFixed(1)+'%', stats.doneChapters+' of '+stats.total+' chapters') +
-    statCard('fa-star','Mastered', stats.mastered, 'Chapters at mastery level') +
-    statCard('fa-circle-half-stroke','In Progress', stats.inProgress, 'Currently studying') +
-    statCard('fa-circle','Not Started', stats.notStarted, 'Still to begin') +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="card-head"><h3>All Subjects</h3><span class="muted">Tap a subject to open its chapters</span></div>' +
-    '<div class="dash-subjects" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">' +
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-book')+'</div>Subjects</div>' +
+    '<div class="page-sub">'+stats.doneChapters+' of '+stats.total+' chapters completed across all subjects</div></div></div>' +
+    '<div class="stat-grid" style="margin-bottom:16px">' +
+      statCard('fa-percent','Overall Progress', stats.progressPct.toFixed(1)+'%', stats.doneChapters+' of '+stats.total+' chapters') +
+      statCard('fa-star','Mastered', stats.mastered, 'Chapters at mastery level') +
+      statCard('fa-circle-half-stroke','In Progress', stats.inProgress, 'Currently studying') +
+      statCard('fa-circle','Not Started', stats.notStarted, 'Still to begin') +
+    '</div>' +
+    '<div class="card"><div class="card-head"><h3>All Subjects</h3><span class="muted">Tap a subject to open its chapters</span></div>' +
+      '<div class="dash-subjects" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">' +
       SUBJECTS.map(s => {
         const p = stats.per[s.id];
         return '<button class="subj-progress" data-action="goto-subject" data-sid="'+s.id+'">' +
@@ -2187,19 +2244,11 @@ function subjectsOverviewHTML(stats){
           '<div class="subj-progress-meta">'+p.done+' of '+p.total+' chapters completed • '+p.revPct.toFixed(0)+'% revised</div>' +
         '</button>';
       }).join('') +
-    '</div>' +
-  '</div>';
+      '</div></div>';
 }
 
-/* ============================================
-   DASHBOARD
-============================================ */
 function getDashPlanDate(){
-  if (dashPlanTab === 'tomorrow') {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return dateStr(d);
-  }
+  if (dashPlanTab === 'tomorrow') { const d = new Date(); d.setDate(d.getDate() + 1); return dateStr(d); }
   return todayStr();
 }
 
@@ -2219,8 +2268,7 @@ function renderSession(s){
     '<div class="session-actions">' +
       '<button data-action="session-edit" data-id="'+s.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
       '<button data-action="session-del" data-id="'+s.id+'" class="danger" title="Delete">'+fa('fa-xmark')+'</button>' +
-    '</div>' +
-  '</div>';
+    '</div></div>';
 }
 
 function renderSessionForm(editSession){
@@ -2231,9 +2279,7 @@ function renderSessionForm(editSession){
   ).join('');
   return '<form class="session-form" data-form="session-save"'+(isEdit ? ' data-edit-id="'+s.id+'"' : '')+'>' +
     '<div class="session-form-row">' +
-      '<select class="input" name="subject" required>' +
-        '<option value="">Choose subject…</option>' + subjOptions +
-      '</select>' +
+      '<select class="input" name="subject" required><option value="">Choose subject…</option>' + subjOptions + '</select>' +
       '<input type="text" class="input" name="chapter" placeholder="Chapter / topic" value="'+esc(s.chapter || '')+'" required maxlength="100">' +
     '</div>' +
     '<div class="session-form-row">' +
@@ -2243,8 +2289,7 @@ function renderSessionForm(editSession){
     '<div class="session-form-actions">' +
       '<button type="button" class="btn" data-action="session-cancel">Cancel</button>' +
       '<button type="submit" class="btn primary">'+(isEdit ? 'Update' : 'Add Session')+'</button>' +
-    '</div>' +
-  '</form>';
+    '</div></form>';
 }
 
 function renderSubjectCard(subj, stats){
@@ -2256,27 +2301,22 @@ function renderSubjectCard(subj, stats){
       '<div class="subj-progress-pct" style="color:'+subj.color+'">'+countHtml(p.pct, 0, '%')+'</div>' +
     '</div>' +
     '<div class="subj-progress-bar"><div class="subj-progress-fill" style="width:'+p.pct+'%;background:'+subj.color+'"></div></div>' +
-    '<div class="subj-progress-meta">'+p.done+' of '+p.total+' chapters completed</div>' +
-  '</button>';
+    '<div class="subj-progress-meta">'+p.done+' of '+p.total+' chapters completed</div></button>';
 }
 
 function dashboardHTML(stats, study, streaks){
   const now = new Date();
   const today = new Date(); today.setHours(0,0,0,0);
   const daysExam = Math.max(0, daysBetween(today, EXAM));
-
   const hour = now.getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-
   const dailyTarget = Number(state.dailyTargetHours) || 3;
   const todayPct = dailyTarget > 0 ? Math.min(100, (study.today / dailyTarget) * 100) : 0;
-
   const allSessions = Array.isArray(state.studyPlan) ? state.studyPlan : [];
   const planDate = getDashPlanDate();
   const planSessions = allSessions.filter(s => s.date === planDate).sort((a,b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'));
   const todaySessions = allSessions.filter(s => s.date === todayStr());
   const completedSessions = todaySessions.filter(s => s.done).length;
-
   const dow = (today.getDay() + 6) % 7;
   const monday = new Date(today.getTime() - dow * 86400000);
   const weekNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -2290,43 +2330,34 @@ function dashboardHTML(stats, study, streaks){
   }
   const weeklyTarget = dailyTarget * 7;
   const chartMax = Math.max(maxDay, 1);
-
   const todayGoals = state.goals.filter(g => g.date === todayStr());
   const doneGoals = todayGoals.filter(g => g.done).length;
   const quote = QUOTES[Math.floor(daysBetween(new Date(2026,0,1), today)) % QUOTES.length];
   const cons = consistencyScore(study);
-
   const dateLabel = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
   const editSession = sessionEditingId ? allSessions.find(s => s.id === sessionEditingId) : null;
-
   const svgBar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
   const svgCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
   const svgBook = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
   const svgTarget = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
 
   return '<div class="dashboard">' +
-    '<div class="dash-hero">' +
-      '<div class="dash-hero-text">' +
-        '<h1>'+esc(greeting)+', '+esc(currentUser ? currentUser.name : 'there')+' <i class="fas fa-hand-wave" style="color:var(--yellow);font-size:22px"></i></h1>' +
-        '<p>'+dateLabel+'</p>' +
-      '</div>' +
+    '<div class="dash-hero"><div class="dash-hero-text">' +
+      '<h1>'+esc(greeting)+', '+esc(currentUser ? currentUser.name : 'there')+' <i class="fas fa-hand-wave" style="color:var(--yellow);font-size:22px"></i></h1>' +
+      '<p>'+dateLabel+'</p></div>' +
       '<div class="dash-hero-avatar" style="background:'+nameToColor(currentUser ? currentUser.name : 'U')+'">'+initials(currentUser ? currentUser.name : 'U')+'</div>' +
     '</div>' +
     '<div class="dash-progress">' +
-      '<div class="dash-progress-head">' +
-        '<div>' +
-          '<div class="dash-progress-title">Today\'s Study Progress</div>' +
-          '<div class="dash-progress-time">'+countHtml(study.today, 1, '')+'<small>/ '+dailyTarget+'h</small></div>' +
-        '</div>' +
-        '<div class="dash-progress-pct">'+countHtml(todayPct, 0, '%')+'</div>' +
-      '</div>' +
+      '<div class="dash-progress-head"><div>' +
+        '<div class="dash-progress-title">Today\'s Study Progress</div>' +
+        '<div class="dash-progress-time">'+countHtml(study.today, 1, '')+'<small>/ '+dailyTarget+'h</small></div></div>' +
+        '<div class="dash-progress-pct">'+countHtml(todayPct, 0, '%')+'</div></div>' +
       '<div class="dash-progress-bar"><div class="dash-progress-fill" style="width:'+todayPct+'%"></div></div>' +
       '<div class="dash-progress-meta">' +
         '<div><strong>'+completedSessions+'<span style="font-size:12px;color:var(--text-faint);font-weight:600">/'+todaySessions.length+'</span></strong><span>Sessions</span></div>' +
         '<div><strong>'+doneGoals+'<span style="font-size:12px;color:var(--text-faint);font-weight:600">/'+todayGoals.length+'</span></strong><span>Goals</span></div>' +
         '<div><strong>'+streaks.current+'<span style="font-size:12px;color:var(--text-faint);font-weight:600"> d</span></strong><span>Streak</span></div>' +
-      '</div>' +
-    '</div>' +
+      '</div></div>' +
     '<div class="dash-quickstats">' +
       '<div class="qstat"><div class="qstat-icon purple">'+svgTarget+'</div><div class="qstat-value">'+countHtml(stats.progressPct, 0, '%')+'</div><div class="qstat-label">Syllabus</div></div>' +
       '<div class="qstat"><div class="qstat-icon blue">'+svgBook+'</div><div class="qstat-value">'+countHtml(study.total, 0, 'h')+'</div><div class="qstat-label">Total Study</div></div>' +
@@ -2334,67 +2365,44 @@ function dashboardHTML(stats, study, streaks){
       '<div class="qstat"><div class="qstat-icon green">'+svgCheck+'</div><div class="qstat-value">'+countHtml(stats.doneChapters, 0, '')+'</div><div class="qstat-label">Chapters</div></div>' +
     '</div>' +
     '<div class="dash-plan">' +
-      '<div class="dash-plan-head">' +
-        '<h2><i class="fas fa-calendar-day" style="color:var(--primary);margin-right:6px"></i>Study Plan</h2>' +
+      '<div class="dash-plan-head"><h2><i class="fas fa-calendar-day" style="color:var(--primary);margin-right:6px"></i>Study Plan</h2>' +
         '<div class="dash-plan-tabs">' +
           '<button class="dash-tab '+(dashPlanTab==='today'?'active':'')+'" data-action="dash-tab" data-tab="today">Today</button>' +
           '<button class="dash-tab '+(dashPlanTab==='tomorrow'?'active':'')+'" data-action="dash-tab" data-tab="tomorrow">Tomorrow</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="session-list">' +
-        (planSessions.length ? planSessions.map(renderSession).join('') : '<div class="empty">No sessions planned. Add one below.</div>') +
-      '</div>' +
+        '</div></div>' +
+      '<div class="session-list">' + (planSessions.length ? planSessions.map(renderSession).join('') : '<div class="empty">No sessions planned. Add one below.</div>') + '</div>' +
       (sessionFormOpen ? renderSessionForm(editSession) : '<button class="session-add" data-action="session-add-open">'+fa('fa-plus')+' Add Study Session</button>') +
     '</div>' +
     '<div class="dash-grid-2">' +
-      '<div class="dash-weekly">' +
-        '<div class="dash-section-title"><h2>This Week</h2><span class="muted">'+weekTotal.toFixed(1)+' / '+weeklyTarget+'h</span></div>' +
-        '<div class="week-chart">' +
-          weekDays.map(d => {
-            const pct = chartMax > 0 ? (d.hours/chartMax)*100 : 0;
-            return '<div class="week-bar '+(d.isToday?'today':'')+'">' +
-              '<div class="week-bar-hours">'+(d.hours>0?d.hours.toFixed(1):'')+'</div>' +
-              '<div class="week-bar-fill" style="height:'+Math.max(4, pct)+'%"></div>' +
-              '<div class="week-bar-label">'+d.name+'</div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-        '<div class="week-summary">' +
-          '<div><strong>'+weekTotal.toFixed(1)+'h</strong><small>This week</small></div>' +
-          '<div style="text-align:right"><strong>'+streaks.current+'d</strong><small>Streak</small></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="dash-motivation">' +
-        '<div class="dash-motivation-quote">'+esc(quote)+'</div>' +
-        '<div class="countdown"><div class="countdown-value">'+daysExam+'<small>d</small></div><div class="countdown-label">To Boards</div></div>' +
-      '</div>' +
+      '<div class="dash-weekly"><div class="dash-section-title"><h2>This Week</h2><span class="muted">'+weekTotal.toFixed(1)+' / '+weeklyTarget+'h</span></div>' +
+        '<div class="week-chart">' + weekDays.map(d => {
+          const pct = chartMax > 0 ? (d.hours/chartMax)*100 : 0;
+          return '<div class="week-bar '+(d.isToday?'today':'')+'">' +
+            '<div class="week-bar-hours">'+(d.hours>0?d.hours.toFixed(1):'')+'</div>' +
+            '<div class="week-bar-fill" style="height:'+Math.max(4, pct)+'%"></div>' +
+            '<div class="week-bar-label">'+d.name+'</div></div>';
+        }).join('') + '</div>' +
+        '<div class="week-summary"><div><strong>'+weekTotal.toFixed(1)+'h</strong><small>This week</small></div>' +
+          '<div style="text-align:right"><strong>'+streaks.current+'d</strong><small>Streak</small></div></div></div>' +
+      '<div class="dash-motivation"><div class="dash-motivation-quote">'+esc(quote)+'</div>' +
+        '<div class="countdown"><div class="countdown-value">'+daysExam+'<small>d</small></div><div class="countdown-label">To Boards</div></div></div>' +
     '</div>' +
-    '<div>' +
-      '<div class="dash-section-title"><h2>Subjects</h2><span class="muted">'+stats.doneChapters+'/'+stats.total+' chapters</span></div>' +
-      '<div class="dash-subjects">' + SUBJECTS.map(s => renderSubjectCard(s, stats)).join('') + '</div>' +
-    '</div>' +
+    '<div><div class="dash-section-title"><h2>Subjects</h2><span class="muted">'+stats.doneChapters+'/'+stats.total+' chapters</span></div>' +
+      '<div class="dash-subjects">' + SUBJECTS.map(s => renderSubjectCard(s, stats)).join('') + '</div></div>' +
   '</div>';
 }
 
-/* ============================================
-   GOALS
-============================================ */
 function goalsHTML(){
   const dateGoals = state.goals.filter(g => g.date === goalDate);
   const done = dateGoals.filter(g => g.done).length;
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(74,222,128,0.15);color:var(--green)">'+fa('fa-check-circle')+'</div>Daily Goals</div>' +
-    '<div class="page-sub">Track your daily tasks • '+done+'/'+dateGoals.length+' completed on '+formatDate(goalDate)+'</div></div>' +
-  '</div>' +
-  '<div class="card" style="margin-bottom:16px">' +
-    '<form class="goal-form" data-form="goal-add">' +
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(74,222,128,0.15);color:var(--green)">'+fa('fa-check-circle')+'</div>Daily Goals</div>' +
+    '<div class="page-sub">Track your daily tasks • '+done+'/'+dateGoals.length+' completed on '+formatDate(goalDate)+'</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><form class="goal-form" data-form="goal-add">' +
       '<input type="text" class="input grow" name="text" placeholder="What will you achieve today?" required maxlength="150">' +
       '<input type="date" class="input" name="date" value="'+goalDate+'" required>' +
       '<button type="submit" class="btn primary">'+fa('fa-plus')+' Add Goal</button>' +
-    '</form>' +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="card-head"><h3>'+formatDate(goalDate)+'</h3><input type="date" class="input" id="goalDatePicker" value="'+goalDate+'" style="width:auto;padding:6px 10px;font-size:12.5px"></div>' +
+    '</form></div>' +
+    '<div class="card"><div class="card-head"><h3>'+formatDate(goalDate)+'</h3><input type="date" class="input" id="goalDatePicker" value="'+goalDate+'" style="width:auto;padding:6px 10px;font-size:12.5px"></div>' +
     (dateGoals.length ? dateGoals.map(g =>
       '<div class="goal '+(g.done?'done':'')+'">' +
         '<button class="goal-check" data-action="goal-toggle" data-id="'+g.id+'">'+(g.done ? fa('fa-check') : '')+'</button>' +
@@ -2403,41 +2411,28 @@ function goalsHTML(){
         '<button class="icon-btn sm danger" data-action="goal-del" data-id="'+g.id+'" title="Delete">'+fa('fa-trash')+'</button>' +
       '</div>'
     ).join('') : '<div class="empty">No goals for this day. Add your first one above.</div>') +
-  '</div>';
+    '</div>';
 }
 
-/* ============================================
-   REVISION
-============================================ */
 function revisionHTML(stats){
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">'+fa('fa-book-open')+'</div>Revision Tracker</div>' +
-    '<div class="page-sub">Track R1, R2, R3 and PYQ completion across all chapters</div></div>' +
-  '</div>' +
-  '<div class="stat-grid">' +
-    statCard('fa-percent','Overall Revision', stats.revPct.toFixed(1)+'%', stats.revDone+' of '+stats.revTotal+' revisions', 'rev-pct') +
-    statCard('fa-check','Completed', stats.revDone, 'Revision rounds done', 'rev-done') +
-    statCard('fa-hourglass-half','Pending', stats.revTotal - stats.revDone, 'Still to review', 'rev-pending') +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="card-head"><h3>Revision by subject</h3></div>' +
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">'+fa('fa-book-open')+'</div>Revision Tracker</div>' +
+    '<div class="page-sub">Track R1, R2, R3 and PYQ completion across all chapters</div></div></div>' +
+    '<div class="stat-grid">' +
+      statCard('fa-percent','Overall Revision', stats.revPct.toFixed(1)+'%', stats.revDone+' of '+stats.revTotal+' revisions', 'rev-pct') +
+      statCard('fa-check','Completed', stats.revDone, 'Revision rounds done', 'rev-done') +
+      statCard('fa-hourglass-half','Pending', stats.revTotal - stats.revDone, 'Still to review', 'rev-pending') +
+    '</div>' +
+    '<div class="card"><div class="card-head"><h3>Revision by subject</h3></div>' +
     '<div class="table-wrap"><table class="table"><thead><tr><th>Subject</th><th>Progress</th></tr></thead><tbody>' +
       SUBJECTS.map(s => {
         const p = stats.per[s.id];
         return '<tr><td><span class="dot" style="background:'+s.color+'"></span>'+esc(s.name)+'</td><td><span data-revcount="'+s.id+'">'+p.revDone+'/'+p.revTotal+' • '+p.revPct.toFixed(0)+'%</span></td></tr>';
-      }).join('') +
-    '</tbody></table></div>' +
-  '</div>';
+      }).join('') + '</tbody></table></div></div>';
 }
 
-/* ============================================
-   STREAK
-============================================ */
 function heatmapHTML(study){
   const today = new Date(); today.setHours(0,0,0,0);
-  const cells = [];
-  let maxH = 0;
-  const vals = [];
+  const cells = []; let maxH = 0; const vals = [];
   for (let i = 69; i >= 0; i--) {
     const d = new Date(today.getTime() - i * 86400000);
     const h = study.byDate[dateStr(d)] || 0;
@@ -2448,10 +2443,7 @@ function heatmapHTML(study){
     let lvl = 0;
     if (v.hours > 0) {
       const ratio = v.hours / Math.max(maxH, 1);
-      if (ratio > 0.75) lvl = 4;
-      else if (ratio > 0.5) lvl = 3;
-      else if (ratio > 0.25) lvl = 2;
-      else lvl = 1;
+      if (ratio > 0.75) lvl = 4; else if (ratio > 0.5) lvl = 3; else if (ratio > 0.25) lvl = 2; else lvl = 1;
     }
     cells.push('<div class="heat-cell l'+lvl+'" title="'+formatDate(dateStr(v.date))+' — '+v.hours.toFixed(1)+'h"></div>');
   });
@@ -2460,25 +2452,18 @@ function heatmapHTML(study){
 }
 
 function streakHTML(study, streaks){
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(251,191,36,0.15);color:var(--yellow)">'+fa('fa-fire')+'</div>Study Streak</div>' +
-    '<div class="page-sub">Consistency is the key to success</div></div>' +
-  '</div>' +
-  '<div class="stat-grid">' +
-    statCard('fa-fire','Current Streak', streaks.current+' days','Keep it alive!') +
-    statCard('fa-trophy','Best Streak', streaks.best+' days','Personal record') +
-    statCard('fa-calendar','Total Study Days', Object.keys(study.byDate).length, 'Days with study logged') +
-    statCard('fa-clock','Total Hours', study.total.toFixed(1)+'h','All time') +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="card-head"><h3>Activity heatmap (last 70 days)</h3></div>' +
-    heatmapHTML(study) +
-  '</div>';
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(251,191,36,0.15);color:var(--yellow)">'+fa('fa-fire')+'</div>Study Streak</div>' +
+    '<div class="page-sub">Consistency is the key to success</div></div></div>' +
+    '<div class="stat-grid">' +
+      statCard('fa-fire','Current Streak', streaks.current+' days','Keep it alive!') +
+      statCard('fa-trophy','Best Streak', streaks.best+' days','Personal record') +
+      statCard('fa-calendar','Total Study Days', Object.keys(study.byDate).length, 'Days with study logged') +
+      statCard('fa-clock','Total Hours', study.total.toFixed(1)+'h','All time') +
+    '</div>' +
+    '<div class="card"><div class="card-head"><h3>Activity heatmap (last 70 days)</h3></div>' +
+    heatmapHTML(study) + '</div>';
 }
 
-/* ============================================
-   SUBJECTS
-============================================ */
 function subjectHTML(subj, stats){
   const p = stats.per[subj.id];
   const searchKey = 'subj:' + subj.id;
@@ -2492,55 +2477,38 @@ function subjectHTML(subj, stats){
     if (statusFilter !== '' && c.status !== Number(statusFilter)) return false;
     return true;
   });
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+fa(subj.icon)+'</div>'+esc(subj.name)+'</div>' +
-    '<div class="page-sub" id="subj-sub">'+p.done+' of '+subj.chapters.length+' chapters completed</div></div>' +
-  '</div>' +
-  '<div class="card" style="margin-bottom:16px">' +
-    '<div class="subject-summary">' +
-      '<div class="progress-wrap">' +
-        '<div class="progress-label"><span>Chapter Progress</span><b id="subj-pct">'+countHtml(p.pct, 0, '%')+'</b></div>' +
-        '<div class="progress-track"><div class="progress-fill" id="subj-fill" style="width:'+p.pct+'%"></div></div>' +
-      '</div>' +
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+fa(subj.icon)+'</div>'+esc(subj.name)+'</div>' +
+    '<div class="page-sub" id="subj-sub">'+p.done+' of '+subj.chapters.length+' chapters completed</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><div class="subject-summary">' +
+      '<div class="progress-wrap"><div class="progress-label"><span>Chapter Progress</span><b id="subj-pct">'+countHtml(p.pct, 0, '%')+'</b></div>' +
+        '<div class="progress-track"><div class="progress-fill" id="subj-fill" style="width:'+p.pct+'%"></div></div></div>' +
       '<div class="mini-stats">' +
         '<div><span id="subj-done">'+p.done+'</span><small>Done</small></div>' +
         '<div><span id="subj-rem">'+(subj.chapters.length - p.done)+'</span><small>Remaining</small></div>' +
         '<div><span id="subj-rev">'+p.revPct.toFixed(0)+'%</span><small>Revised</small></div>' +
-      '</div>' +
-    '</div>' +
-  '</div>' +
-  '<div class="toolbar">' +
-    '<input type="text" class="input search" placeholder="Search chapters..." data-search="'+searchKey+'" value="'+esc(ui.search[searchKey] || '')+'">' +
-    '<select class="input filter" data-filter="'+searchKey+'">' +
-      '<option value="">All Statuses</option>' +
-      STATUS.map(s => '<option value="'+s.v+'"'+(statusFilter === String(s.v) ? ' selected' : '')+'>'+s.label+'</option>').join('') +
-    '</select>' +
-  '</div>' +
-  '<div class="rev-hint"><i class="fas fa-info-circle"></i> Use the status dropdown and revision checkboxes to track progress. Click "+ Hub" to add notes, resources and tests.</div>' +
-  (chapters.length ? chapters.map(c => {
-    const st = STATUS[c.status] || STATUS[0];
-    return '<div class="chapter">' +
-      '<div class="ch-top">' +
+      '</div></div></div>' +
+    '<div class="toolbar">' +
+      '<input type="text" class="input search" placeholder="Search chapters..." data-search="'+searchKey+'" value="'+esc(ui.search[searchKey] || '')+'">' +
+      '<select class="input filter" data-filter="'+searchKey+'"><option value="">All Statuses</option>' +
+        STATUS.map(s => '<option value="'+s.v+'"'+(statusFilter === String(s.v) ? ' selected' : '')+'>'+s.label+'</option>').join('') +
+      '</select></div>' +
+    '<div class="rev-hint"><i class="fas fa-info-circle"></i> Use the status dropdown and revision checkboxes to track progress. Click "+ Hub" to add notes, resources and tests.</div>' +
+    (chapters.length ? chapters.map(c => {
+      return '<div class="chapter"><div class="ch-top">' +
         '<div class="ch-num">'+(c.i+1)+'</div>' +
         '<div class="ch-name">'+esc(c.name)+'</div>' +
         '<select class="ch-status" data-action="ch-status" data-subj="'+subj.id+'" data-idx="'+c.i+'">' +
           STATUS.map(s => '<option value="'+s.v+'"'+(c.status===s.v?' selected':'')+'>'+s.label+'</option>').join('') +
-        '</select>' +
-      '</div>' +
-      '<div class="ch-bottom">' +
+        '</select></div>' +
+        '<div class="ch-bottom">' +
         REV_LABELS.map((r, ri) =>
           '<label class="rev"><input type="checkbox" data-action="ch-rev" data-subj="'+subj.id+'" data-idx="'+c.i+'" data-rev="'+ri+'"'+(c.rev[ri]?' checked':'')+'>'+r.short+'</label>'
         ).join('') +
         '<button class="open-hub-btn" data-action="open-hub" data-subj="'+subj.id+'" data-idx="'+c.i+'">'+fa('fa-arrow-right-to-bracket')+' Hub</button>' +
-      '</div>' +
-    '</div>';
-  }).join('') : '<div class="empty">No chapters match your filters.</div>');
+        '</div></div>';
+    }).join('') : '<div class="empty">No chapters match your filters.</div>');
 }
 
-/* ============================================
-   CHAPTER HUB
-============================================ */
 function getHubTab(key){ return ui.hubTab[key] || 'resources'; }
 
 function hubHTML(subjId, chIdx){
@@ -2554,7 +2522,6 @@ function hubHTML(subjId, chIdx){
   const ts = calcTestStats(cdata);
   const tabKey = subjId + ':' + chIdx;
   const activeTab = getHubTab(tabKey);
-
   const tabs = [
     { id:'resources', icon:'fa-folder-open', label:'Resources' },
     { id:'checklist', icon:'fa-list-check', label:'Checklist' },
@@ -2562,28 +2529,23 @@ function hubHTML(subjId, chIdx){
     { id:'tests', icon:'fa-file-pen', label:'Tests' },
     { id:'revision', icon:'fa-rotate', label:'Revision' }
   ];
-
   return '<div class="hub-header">' +
       '<button class="icon-btn back-btn" data-action="hub-back" data-subj="'+subjId+'">'+fa('fa-arrow-left')+'</button>' +
       '<div class="hub-title-wrap">' +
         '<div class="page-title" style="font-size:22px">'+esc(chName)+'</div>' +
         '<div class="page-sub">'+esc(subj.name)+' • Chapter '+(chIdx+1)+'</div>' +
         '<span class="hub-status-badge" style="background:'+hexA(stat.color, 0.15)+';color:'+stat.color+'">'+fa(stat.icon)+' '+stat.label+'</span>' +
-      '</div>' +
-    '</div>' +
+      '</div></div>' +
     '<div class="hub-progress-card">' +
-      '<div class="hub-progress-top">' +
-        '<div class="hub-progress-title">Chapter Progress</div>' +
-        '<div class="hub-progress-pct">'+countHtml(cp.pct, 0, '%')+'</div>' +
-      '</div>' +
+      '<div class="hub-progress-top"><div class="hub-progress-title">Chapter Progress</div>' +
+        '<div class="hub-progress-pct">'+countHtml(cp.pct, 0, '%')+'</div></div>' +
       '<div class="hub-progress-bar"><div class="hub-progress-fill" style="width:'+cp.pct+'%"></div></div>' +
       '<div class="hub-progress-stats">' +
         '<div class="hub-stat"><strong>'+cp.done+'/'+cp.total+'</strong><span>Tasks</span></div>' +
         '<div class="hub-stat"><strong>'+cdata.resources.length+'</strong><span>Resources</span></div>' +
         '<div class="hub-stat"><strong>'+cdata.personalNotes.length+'</strong><span>Notes</span></div>' +
         '<div class="hub-stat"><strong>'+(ts.best !== null ? ts.best+'%' : '—')+'</strong><span>Best Test</span></div>' +
-      '</div>' +
-    '</div>' +
+      '</div></div>' +
     '<div class="hub-tabs">' + tabs.map(t =>
       '<button class="hub-tab '+(activeTab===t.id?'active':'')+'" data-action="hub-tab" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-tab="'+t.id+'">'+fa(t.icon)+' '+t.label+'</button>'
     ).join('') + '</div>' +
@@ -2603,25 +2565,14 @@ function convertToPreviewUrl(url){
   if (!url) return null;
   url = url.trim();
   if (url.startsWith('gs://')) {
-    try {
-      const parts = url.slice(5).split('/');
-      const bucket = parts[0];
-      const path = encodeURIComponent(parts.slice(1).join('/'));
-      return 'https://firebasestorage.googleapis.com/v0/b/' + bucket + '/o/' + path + '?alt=media';
-    } catch(e) { return null; }
+    try { const parts = url.slice(5).split('/'); return 'https://firebasestorage.googleapis.com/v0/b/' + parts[0] + '/o/' + encodeURIComponent(parts.slice(1).join('/')) + '?alt=media'; } catch(e) { return null; }
   }
   const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (driveMatch) {
-    return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
-  }
+  if (driveMatch) return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
   const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
-  if (docsMatch) {
-    return 'https://docs.google.com/' + docsMatch[1] + '/d/' + docsMatch[2] + '/preview';
-  }
+  if (docsMatch) return 'https://docs.google.com/' + docsMatch[1] + '/d/' + docsMatch[2] + '/preview';
   const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
-  if (driveOpenMatch) {
-    return 'https://drive.google.com/file/d/' + driveOpenMatch[1] + '/preview';
-  }
+  if (driveOpenMatch) return 'https://drive.google.com/file/d/' + driveOpenMatch[1] + '/preview';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
   return null;
 }
@@ -2630,12 +2581,7 @@ function getDownloadUrl(url){
   if (!url) return null;
   url = url.trim();
   if (url.startsWith('gs://')) {
-    try {
-      const parts = url.slice(5).split('/');
-      const bucket = parts[0];
-      const path = encodeURIComponent(parts.slice(1).join('/'));
-      return 'https://firebasestorage.googleapis.com/v0/b/' + bucket + '/o/' + path + '?alt=media';
-    } catch(e) { return null; }
+    try { const parts = url.slice(5).split('/'); return 'https://firebasestorage.googleapis.com/v0/b/' + parts[0] + '/o/' + encodeURIComponent(parts.slice(1).join('/')) + '?alt=media'; } catch(e) { return null; }
   }
   const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (driveMatch) return 'https://drive.google.com/uc?export=download&id=' + driveMatch[1];
@@ -2644,11 +2590,7 @@ function getDownloadUrl(url){
   return url;
 }
 
-function getOpenInTabUrl(url){
-  if (!url) return null;
-  if (url.startsWith('gs://')) return getDownloadUrl(url);
-  return url;
-}
+function getOpenInTabUrl(url){ if (!url) return null; if (url.startsWith('gs://')) return getDownloadUrl(url); return url; }
 
 function isPreviewableResource(r){
   if (!r || !r.url) return false;
@@ -2667,20 +2609,13 @@ function openPdfPreview(url, title){
   const loading = $('pdfPreviewLoading');
   const dl = $('pdfPreviewDownload');
   const op = $('pdfPreviewOpen');
-
   if (titleEl) titleEl.innerHTML = '<i class="fas fa-file-pdf"></i><span>'+esc(title || 'PDF Preview')+'</span>';
   if (iframe) iframe.src = previewUrl;
   if (loading) loading.classList.remove('hidden');
-  if (dl) {
-    const downloadUrl = getDownloadUrl(url);
-    dl.href = downloadUrl || url;
-    dl.setAttribute('download', '');
-  }
+  if (dl) { const downloadUrl = getDownloadUrl(url); dl.href = downloadUrl || url; dl.setAttribute('download', ''); }
   if (op) op.href = getOpenInTabUrl(url) || url;
-
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
-
   if (iframe) {
     iframe.onload = () => { if (loading) loading.classList.add('hidden'); };
     setTimeout(() => { if (loading) loading.classList.add('hidden'); }, 4000);
@@ -2707,20 +2642,15 @@ function hubResourcesHTML(subjId, chIdx, cdata){
   const tabKey = subjId + ':' + chIdx;
   const filter = ui.hubFilter[tabKey] || 'all';
   const filtered = filter === 'all' ? cdata.resources : cdata.resources.filter(r => r.category === filter);
-
-  return '<div class="hub-section-head">' +
-      '<h3>'+fa('fa-folder-open')+' Resources</h3>' +
-      '<button class="btn primary" data-action="resource-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Resource</button>' +
-    '</div>' +
+  return '<div class="hub-section-head"><h3>'+fa('fa-folder-open')+' Resources</h3>' +
+      '<button class="btn primary" data-action="resource-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Resource</button></div>' +
     '<div class="cat-filters">' +
       '<button class="cat-filter '+(filter==='all'?'active':'')+'" data-action="hub-filter" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-filter="all">'+fa('fa-layer-group')+' All ('+cdata.resources.length+')</button>' +
       RESOURCE_CATEGORIES.map(c => {
         const count = cdata.resources.filter(r => r.category === c.id).length;
         return '<button class="cat-filter '+(filter===c.id?'active':'')+'" data-action="hub-filter" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-filter="'+c.id+'">'+fa(c.icon)+' '+esc(c.name)+' ('+count+')</button>';
-      }).join('') +
-    '</div>' +
-    (filtered.length ?
-      '<div class="resource-grid">' + filtered.map(r => renderResourceCard(r, subjId, chIdx)).join('') + '</div>'
+      }).join('') + '</div>' +
+    (filtered.length ? '<div class="resource-grid">' + filtered.map(r => renderResourceCard(r, subjId, chIdx)).join('') + '</div>'
       : '<div class="empty">No resources yet. Click "+ Add Resource" to attach a PDF, note, video, or link.</div>');
 }
 
@@ -2734,8 +2664,7 @@ function renderResourceCard(r, subjId, chIdx){
       '<div class="resource-info">' +
         '<div class="resource-title">'+esc(r.title || 'Untitled')+'</div>' +
         '<div class="resource-cat">'+esc(cat.name)+'</div>' +
-      '</div>' +
-    '</div>' +
+      '</div></div>' +
     (r.description ? '<div class="resource-desc">'+esc(r.description)+'</div>' : '') +
     '<div class="resource-date"><i class="far fa-clock"></i> '+formatDate(dateStr(new Date(r.createdAt || Date.now())))+'</div>' +
     '<div class="resource-actions">' +
@@ -2743,100 +2672,68 @@ function renderResourceCard(r, subjId, chIdx){
       (safeOpenUrl ? '<a class="btn" href="'+esc(safeOpenUrl)+'" target="_blank" rel="noopener noreferrer">'+fa('fa-external-link-alt')+' Open</a>' : '') +
       '<button class="icon-btn sm" data-action="resource-edit" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
       '<button class="icon-btn sm danger" data-action="resource-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'" title="Delete">'+fa('fa-trash')+'</button>' +
-    '</div>' +
-  '</div>';
+    '</div></div>';
 }
 
 function hubChecklistHTML(subjId, chIdx, cdata){
   const cp = calcChapterProgress(cdata);
-  return '<div class="hub-section-head">' +
-      '<h3>'+fa('fa-list-check')+' Checklist ('+cp.done+'/'+cp.total+')</h3>' +
-      '<button class="btn" data-action="check-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Item</button>' +
-    '</div>' +
-    '<div class="checklist">' +
-      cdata.checklist.map(item =>
-        '<div class="check-item '+(item.done?'done':'')+'">' +
-          '<button class="check-box" data-action="check-toggle" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'">'+(item.done ? fa('fa-check') : '')+'</button>' +
-          '<div class="check-text">'+esc(item.text)+'</div>' +
-          '<button class="icon-btn sm" data-action="check-edit" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
-          '<button class="icon-btn sm danger" data-action="check-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'" title="Delete">'+fa('fa-xmark')+'</button>' +
-        '</div>'
-      ).join('') +
-    '</div>';
+  return '<div class="hub-section-head"><h3>'+fa('fa-list-check')+' Checklist ('+cp.done+'/'+cp.total+')</h3>' +
+      '<button class="btn" data-action="check-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Item</button></div>' +
+    '<div class="checklist">' + cdata.checklist.map(item =>
+      '<div class="check-item '+(item.done?'done':'')+'">' +
+        '<button class="check-box" data-action="check-toggle" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'">'+(item.done ? fa('fa-check') : '')+'</button>' +
+        '<div class="check-text">'+esc(item.text)+'</div>' +
+        '<button class="icon-btn sm" data-action="check-edit" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
+        '<button class="icon-btn sm danger" data-action="check-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+item.id+'" title="Delete">'+fa('fa-xmark')+'</button>' +
+      '</div>'
+    ).join('') + '</div>';
 }
 
 function hubNotesHTML(subjId, chIdx, cdata){
-  return '<div class="hub-section-head">' +
-      '<h3>'+fa('fa-note-sticky')+' Personal Notes</h3>' +
-      '<button class="btn primary" data-action="note-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' New Note</button>' +
-    '</div>' +
-    (cdata.personalNotes.length ?
-      cdata.personalNotes.map(n =>
-        '<div class="note-card">' +
-          '<div class="note-card-head">' +
-            '<div class="note-card-title">'+esc(n.title || 'Untitled')+'</div>' +
-            '<div class="note-card-meta">'+formatDate(dateStr(new Date(n.updatedAt || Date.now())))+'</div>' +
-            '<button class="icon-btn sm" data-action="note-edit" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+n.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
-            '<button class="icon-btn sm danger" data-action="note-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+n.id+'" title="Delete">'+fa('fa-trash')+'</button>' +
-          '</div>' +
-          '<div class="note-card-body">'+esc(n.content || '')+'</div>' +
-        '</div>'
-      ).join('')
-      : '<div class="empty">No notes yet. Add your first note.</div>');
+  return '<div class="hub-section-head"><h3>'+fa('fa-note-sticky')+' Personal Notes</h3>' +
+      '<button class="btn primary" data-action="note-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' New Note</button></div>' +
+    (cdata.personalNotes.length ? cdata.personalNotes.map(n =>
+      '<div class="note-card"><div class="note-card-head">' +
+        '<div class="note-card-title">'+esc(n.title || 'Untitled')+'</div>' +
+        '<div class="note-card-meta">'+formatDate(dateStr(new Date(n.updatedAt || Date.now())))+'</div>' +
+        '<button class="icon-btn sm" data-action="note-edit" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+n.id+'" title="Edit">'+fa('fa-pen')+'</button>' +
+        '<button class="icon-btn sm danger" data-action="note-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+n.id+'" title="Delete">'+fa('fa-trash')+'</button>' +
+      '</div>' +
+      '<div class="note-card-body">'+esc(n.content || '')+'</div></div>'
+    ).join('') : '<div class="empty">No notes yet. Add your first note.</div>');
 }
 
 function hubTestsHTML(subjId, chIdx, cdata){
   const ts = calcTestStats(cdata);
-  return '<div class="hub-section-head">' +
-      '<h3>'+fa('fa-file-pen')+' Tests ('+cdata.tests.length+')</h3>' +
-      '<button class="btn primary" data-action="test-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Test</button>' +
-    '</div>' +
-    (cdata.tests.length ?
-      '<div class="test-list">' +
-        cdata.tests.map(t => {
-          const pct = t.totalMarks > 0 ? (t.obtainedMarks / t.totalMarks) * 100 : 0;
-          const color = pct >= 75 ? '#4ade80' : pct >= 50 ? '#fbbf24' : '#f87171';
-          return '<div class="test-card">' +
-            '<div class="test-score" style="background:'+hexA(color, 0.15)+';color:'+color+'">'+Math.round(pct)+'%</div>' +
-            '<div class="test-body">' +
-              '<div class="test-name">'+esc(t.name || 'Test')+'</div>' +
-              '<div class="test-meta">'+t.obtainedMarks+'/'+t.totalMarks+' • '+formatDate(t.date)+'</div>' +
-              (t.remarks ? '<div class="test-remarks">"'+esc(t.remarks)+'"</div>' : '') +
-            '</div>' +
-            '<button class="icon-btn sm danger" data-action="test-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+t.id+'">'+fa('fa-trash')+'</button>' +
-          '</div>';
-        }).join('') +
-      '</div>'
-      : '<div class="empty">No tests yet. Add your first test result.</div>') +
+  return '<div class="hub-section-head"><h3>'+fa('fa-file-pen')+' Tests ('+cdata.tests.length+')</h3>' +
+      '<button class="btn primary" data-action="test-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Add Test</button></div>' +
+    (cdata.tests.length ? '<div class="test-list">' + cdata.tests.map(t => {
+      const pct = t.totalMarks > 0 ? (t.obtainedMarks / t.totalMarks) * 100 : 0;
+      const color = pct >= 75 ? '#4ade80' : pct >= 50 ? '#fbbf24' : '#f87171';
+      return '<div class="test-card">' +
+        '<div class="test-score" style="background:'+hexA(color, 0.15)+';color:'+color+'">'+Math.round(pct)+'%</div>' +
+        '<div class="test-body"><div class="test-name">'+esc(t.name || 'Test')+'</div>' +
+          '<div class="test-meta">'+t.obtainedMarks+'/'+t.totalMarks+' • '+formatDate(t.date)+'</div>' +
+          (t.remarks ? '<div class="test-remarks">"'+esc(t.remarks)+'"</div>' : '') + '</div>' +
+        '<button class="icon-btn sm danger" data-action="test-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+t.id+'">'+fa('fa-trash')+'</button></div>';
+    }).join('') + '</div>' : '<div class="empty">No tests yet. Add your first test result.</div>') +
     (ts.count > 0 ? '<div class="muted" style="text-align:center">Best: '+ts.best+'% • Average: '+ts.avg+'%</div>' : '');
 }
 
 function hubRevisionHTML(subjId, chIdx, cdata){
-  return '<div class="hub-section-head">' +
-      '<h3>'+fa('fa-rotate')+' Revision Schedule</h3>' +
-      '<button class="btn primary" data-action="rev-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Schedule</button>' +
-    '</div>' +
-    (cdata.revisionSchedule.length ?
-      '<div class="rev-schedule">' +
-        cdata.revisionSchedule.map(r => {
-          const overdue = !r.done && r.date < todayStr();
-          return '<div class="rev-sched-item '+(r.done?'done':'')+(overdue?' overdue':'')+'">' +
-            '<button class="check-box" data-action="rev-toggle" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'">'+(r.done ? fa('fa-check') : '')+'</button>' +
-            '<div class="rev-sched-body">' +
-              '<div class="rev-sched-date">'+formatDate(r.date)+' • '+esc(r.label || 'Revision')+'</div>' +
-              (r.note ? '<div class="rev-sched-note">'+esc(r.note)+'</div>' : '') +
-            '</div>' +
-            (overdue ? '<span class="rev-sched-badge" style="background:rgba(248,113,113,0.15);color:#f87171">Overdue</span>' : '') +
-            '<button class="icon-btn sm danger" data-action="rev-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'">'+fa('fa-trash')+'</button>' +
-          '</div>';
-        }).join('') +
-      '</div>'
-      : '<div class="empty">No revision scheduled. Add one to stay on track.</div>');
+  return '<div class="hub-section-head"><h3>'+fa('fa-rotate')+' Revision Schedule</h3>' +
+      '<button class="btn primary" data-action="rev-add" data-subj="'+subjId+'" data-idx="'+chIdx+'">'+fa('fa-plus')+' Schedule</button></div>' +
+    (cdata.revisionSchedule.length ? '<div class="rev-schedule">' + cdata.revisionSchedule.map(r => {
+      const overdue = !r.done && r.date < todayStr();
+      return '<div class="rev-sched-item '+(r.done?'done':'')+(overdue?' overdue':'')+'">' +
+        '<button class="check-box" data-action="rev-toggle" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'">'+(r.done ? fa('fa-check') : '')+'</button>' +
+        '<div class="rev-sched-body"><div class="rev-sched-date">'+formatDate(r.date)+' • '+esc(r.label || 'Revision')+'</div>' +
+          (r.note ? '<div class="rev-sched-note">'+esc(r.note)+'</div>' : '') + '</div>' +
+        (overdue ? '<span class="rev-sched-badge" style="background:rgba(248,113,113,0.15);color:#f87171">Overdue</span>' : '') +
+        '<button class="icon-btn sm danger" data-action="rev-del" data-subj="'+subjId+'" data-idx="'+chIdx+'" data-id="'+r.id+'">'+fa('fa-trash')+'</button></div>';
+    }).join('') + '</div>' : '<div class="empty">No revision scheduled. Add one to stay on track.</div>');
 }
 
-/* ============================================
-   ANALYTICS
-============================================ */
 function analyticsHTML(stats, study, streaks){
   const pred = predict(stats);
   const cons = consistencyScore(study);
@@ -2845,32 +2742,26 @@ function analyticsHTML(stats, study, streaks){
   if (pred.done) { predStr = 'Complete'; predSub = 'Syllabus done!'; }
   else if (pred.date) {
     predStr = formatDate(dateStr(pred.date));
-    if (!isNaN(pred.daysAhead)) {
-      predSub = pred.daysAhead >= 0 ? pred.daysAhead + 'd ahead of target' : (-pred.daysAhead) + 'd behind target';
-    }
+    if (!isNaN(pred.daysAhead)) predSub = pred.daysAhead >= 0 ? pred.daysAhead + 'd ahead of target' : (-pred.daysAhead) + 'd behind target';
   }
-  const totalChapters = stats.total;
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-chart-line')+'</div>Analytics</div>' +
-    '<div class="page-sub">Complete insight into your HSC 2027 preparation</div></div>' +
-  '</div>' +
-  '<div class="stat-grid">' +
-    statCard('fa-percent','Syllabus', stats.progressPct.toFixed(1)+'%', stats.doneChapters+' of '+totalChapters+' chapters') +
-    statCard('fa-clock','Total Study', study.total.toFixed(1)+'h', study.today.toFixed(1)+'h today') +
-    statCard('fa-fire','Best Streak', streaks.best+' days', 'Current: '+streaks.current) +
-    statCard('fa-bullseye','Productivity', prod+'%', 'Consistency: '+cons.toFixed(0)+'%') +
-    statCard('fa-calendar-check','Prediction', predStr, predSub) +
-    statCard('fa-star','Mastered', stats.mastered, 'Chapters mastered') +
-  '</div>' +
-  '<div class="chart-grid" style="margin-bottom:16px">' +
-    '<div class="card"><div class="card-head"><h3>Weekly study hours</h3></div><div class="chart-box"><canvas id="chartWeek"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Subject progress</h3></div><div class="chart-box"><canvas id="chartSubjects"></canvas></div></div>' +
-  '</div>' +
-  '<div class="chart-grid">' +
-    '<div class="card"><div class="card-head"><h3>Study by subject</h3></div><div class="chart-box"><canvas id="chartBreakdown"></canvas></div></div>' +
-    '<div class="card"><div class="card-head"><h3>Chapter completion</h3></div><div class="chart-box"><canvas id="chartStatus"></canvas></div></div>' +
-  '</div>';
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-chart-line')+'</div>Analytics</div>' +
+    '<div class="page-sub">Complete insight into your HSC 2027 preparation</div></div></div>' +
+    '<div class="stat-grid">' +
+      statCard('fa-percent','Syllabus', stats.progressPct.toFixed(1)+'%', stats.doneChapters+' of '+stats.total+' chapters') +
+      statCard('fa-clock','Total Study', study.total.toFixed(1)+'h', study.today.toFixed(1)+'h today') +
+      statCard('fa-fire','Best Streak', streaks.best+' days', 'Current: '+streaks.current) +
+      statCard('fa-bullseye','Productivity', prod+'%', 'Consistency: '+cons.toFixed(0)+'%') +
+      statCard('fa-calendar-check','Prediction', predStr, predSub) +
+      statCard('fa-star','Mastered', stats.mastered, 'Chapters mastered') +
+    '</div>' +
+    '<div class="chart-grid" style="margin-bottom:16px">' +
+      '<div class="card"><div class="card-head"><h3>Weekly study hours</h3></div><div class="chart-box"><canvas id="chartWeek"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>Subject progress</h3></div><div class="chart-box"><canvas id="chartSubjects"></canvas></div></div>' +
+    '</div>' +
+    '<div class="chart-grid">' +
+      '<div class="card"><div class="card-head"><h3>Study by subject</h3></div><div class="chart-box"><canvas id="chartBreakdown"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>Chapter completion</h3></div><div class="chart-box"><canvas id="chartStatus"></canvas></div></div>' +
+    '</div>';
 }
 
 function renderAnalyticsCharts(stats, study){
@@ -2885,78 +2776,51 @@ function renderAnalyticsCharts(stats, study){
     data.push(study.byDate[dateStr(d)] || 0);
   }
   const ctx1 = $('chartWeek'); if (ctx1) {
-    charts.week = new Chart(ctx1, {
-      type: 'bar',
+    charts.week = new Chart(ctx1, { type: 'bar',
       data: { labels, datasets: [{ label: 'Hours', data, backgroundColor: 'rgba(167,139,250,0.6)', borderRadius: 6, borderSkipped: false }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#9AA3B5' }, grid: { color: 'rgba(255,255,255,0.06)' } }, x: { ticks: { color: '#9AA3B5' }, grid: { display: false } } } }
-    });
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#9AA3B5' }, grid: { color: 'rgba(255,255,255,0.06)' } }, x: { ticks: { color: '#9AA3B5' }, grid: { display: false } } } } });
   }
   const ctx2 = $('chartSubjects'); if (ctx2) {
-    charts.subjects = new Chart(ctx2, {
-      type: 'radar',
-      data: {
-        labels: SUBJECTS.map(s => s.name),
-        datasets: [{ label: 'Progress %', data: SUBJECTS.map(s => stats.per[s.id].pct), backgroundColor: 'rgba(167,139,250,0.2)', borderColor: '#A78BFA', pointBackgroundColor: '#A78BFA', borderWidth: 2 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { r: { beginAtZero: true, max: 100, ticks: { color: '#9AA3B5', backdropColor: 'transparent' }, grid: { color: 'rgba(255,255,255,0.08)' }, angleLines: { color: 'rgba(255,255,255,0.08)' }, pointLabels: { color: '#E7EAF0', font: { size: 11 } } } } }
-    });
+    charts.subjects = new Chart(ctx2, { type: 'radar',
+      data: { labels: SUBJECTS.map(s => s.name), datasets: [{ label: 'Progress %', data: SUBJECTS.map(s => stats.per[s.id].pct), backgroundColor: 'rgba(167,139,250,0.2)', borderColor: '#A78BFA', pointBackgroundColor: '#A78BFA', borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { r: { beginAtZero: true, max: 100, ticks: { color: '#9AA3B5', backdropColor: 'transparent' }, grid: { color: 'rgba(255,255,255,0.08)' }, angleLines: { color: 'rgba(255,255,255,0.08)' }, pointLabels: { color: '#E7EAF0', font: { size: 11 } } } } } });
   }
   const ctx3 = $('chartBreakdown'); if (ctx3) {
-    charts.breakdown = new Chart(ctx3, {
-      type: 'doughnut',
-      data: {
-        labels: SUBJECTS.map(s => s.name),
-        datasets: [{ data: SUBJECTS.map(s => stats.per[s.id].done), backgroundColor: SUBJECTS.map(s => s.color), borderWidth: 0 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#9AA3B5', font: { size: 11 } } } }, cutout: '65%' }
-    });
+    charts.breakdown = new Chart(ctx3, { type: 'doughnut',
+      data: { labels: SUBJECTS.map(s => s.name), datasets: [{ data: SUBJECTS.map(s => stats.per[s.id].done), backgroundColor: SUBJECTS.map(s => s.color), borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#9AA3B5', font: { size: 11 } } } }, cutout: '65%' } });
   }
   const ctx4 = $('chartStatus'); if (ctx4) {
-    charts.status = new Chart(ctx4, {
-      type: 'doughnut',
-      data: {
-        labels: ['Not Started','In Progress','Completed','Mastered'],
-        datasets: [{ data: [stats.notStarted, stats.inProgress, stats.doneChapters - stats.mastered, stats.mastered], backgroundColor: ['#94a3b8','#fbbf24','#4ade80','#a78bfa'], borderWidth: 0 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#9AA3B5', font: { size: 11 } } } }, cutout: '65%' }
-    });
+    charts.status = new Chart(ctx4, { type: 'doughnut',
+      data: { labels: ['Not Started','In Progress','Completed','Mastered'], datasets: [{ data: [stats.notStarted, stats.inProgress, stats.doneChapters - stats.mastered, stats.mastered], backgroundColor: ['#94a3b8','#fbbf24','#4ade80','#a78bfa'], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#9AA3B5', font: { size: 11 } } } }, cutout: '65%' } });
   }
 }
 
-/* ============================================
-   LOGS
-============================================ */
 function logsHTML(study){
   const logs = state.logs.slice().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(45,212,191,0.15);color:var(--accent)">'+fa('fa-pen-to-square')+'</div>Study Logs</div>' +
-    '<div class="page-sub">Log your study hours and track total time</div></div>' +
-  '</div>' +
-  '<div class="card" style="margin-bottom:16px">' +
-    '<form data-form="log-add" style="display:flex;gap:10px;flex-wrap:wrap">' +
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(45,212,191,0.15);color:var(--accent)">'+fa('fa-pen-to-square')+'</div>Study Logs</div>' +
+    '<div class="page-sub">Log your study hours and track total time</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><form data-form="log-add" style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<input type="date" class="input" name="date" value="'+todayStr()+'" required style="width:auto">' +
       '<input type="number" class="input" name="hours" placeholder="Hours" min="0.1" max="24" step="0.1" required style="width:120px">' +
       '<input type="text" class="input" name="note" placeholder="What did you study? (optional)" maxlength="100" style="flex:1;min-width:150px">' +
       '<button type="submit" class="btn primary">'+fa('fa-plus')+' Log Study</button>' +
-    '</form>' +
-  '</div>' +
-  '<div class="stat-grid">' +
-    statCard('fa-clock','Total', study.total.toFixed(1)+'h','All time') +
-    statCard('fa-calendar','This Week', study.week.toFixed(1)+'h','Last 7 days') +
-    statCard('fa-calendar-days','This Month', study.month.toFixed(1)+'h','Last 30 days') +
-    statCard('fa-calendar-check','This Year', study.year.toFixed(1)+'h','Current year') +
-  '</div>' +
-  '<div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Study distribution</h3></div><div class="chart-box"><canvas id="chartLogs"></canvas></div></div>' +
-  '<div class="card"><div class="card-head"><h3>All Study Logs</h3></div>' +
-    (logs.length ?
-      '<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Hours</th><th>Note</th><th></th></tr></thead><tbody>' +
-        logs.map(l =>
-          '<tr><td>'+formatDate(l.date)+'</td><td><b>'+Number(l.hours).toFixed(1)+'h</b></td><td>'+esc(l.note || '—')+'</td>' +
-          '<td><button class="icon-btn sm danger" data-action="log-del" data-id="'+l.id+'">'+fa('fa-trash')+'</button></td></tr>'
-        ).join('') +
-      '</tbody></table></div>'
-      : '<div class="empty">No study logs yet. Add your first log above.</div>') +
-  '</div>';
+    '</form></div>' +
+    '<div class="stat-grid">' +
+      statCard('fa-clock','Total', study.total.toFixed(1)+'h','All time') +
+      statCard('fa-calendar','This Week', study.week.toFixed(1)+'h','Last 7 days') +
+      statCard('fa-calendar-days','This Month', study.month.toFixed(1)+'h','Last 30 days') +
+      statCard('fa-calendar-check','This Year', study.year.toFixed(1)+'h','Current year') +
+    '</div>' +
+    '<div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Study distribution</h3></div><div class="chart-box"><canvas id="chartLogs"></canvas></div></div>' +
+    '<div class="card"><div class="card-head"><h3>All Study Logs</h3></div>' +
+    (logs.length ? '<div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Hours</th><th>Note</th><th></th></tr></thead><tbody>' +
+      logs.map(l =>
+        '<tr><td>'+formatDate(l.date)+'</td><td><b>'+Number(l.hours).toFixed(1)+'h</b></td><td>'+esc(l.note || '—')+'</td>' +
+        '<td><button class="icon-btn sm danger" data-action="log-del" data-id="'+l.id+'">'+fa('fa-trash')+'</button></td></tr>'
+      ).join('') + '</tbody></table></div>'
+      : '<div class="empty">No study logs yet. Add your first log above.</div>') + '</div>';
 }
 
 function renderLogsChart(study){
@@ -2969,53 +2833,34 @@ function renderLogsChart(study){
     labels.push(pad(d.getDate())+'/'+pad(d.getMonth()+1));
     data.push(study.byDate[dateStr(d)] || 0);
   }
-  charts.logs = new Chart(ctx, {
-    type: 'line',
+  charts.logs = new Chart(ctx, { type: 'line',
     data: { labels, datasets: [{ label: 'Hours', data, borderColor: '#2DD4BF', backgroundColor: 'rgba(45,212,191,0.15)', fill: true, tension: 0.35, pointRadius: 2 }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#9AA3B5' }, grid: { color: 'rgba(255,255,255,0.06)' } }, x: { ticks: { color: '#9AA3B5', maxTicksLimit: 10 }, grid: { display: false } } } }
-  });
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#9AA3B5' }, grid: { color: 'rgba(255,255,255,0.06)' } }, x: { ticks: { color: '#9AA3B5', maxTicksLimit: 10 }, grid: { display: false } } } } });
 }
 
-/* ============================================
-   ACHIEVEMENTS
-============================================ */
 function achievementsHTML(stats, study, streaks){
   const unlocked = new Set(state.achievements);
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(251,191,36,0.15);color:var(--yellow)">'+fa('fa-trophy')+'</div>Achievements</div>' +
-    '<div class="page-sub">'+unlocked.size+' of '+ACHIEVEMENTS.length+' unlocked</div></div>' +
-  '</div>' +
-  '<div class="ach-grid">' +
-    ACHIEVEMENTS.map(a => {
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(251,191,36,0.15);color:var(--yellow)">'+fa('fa-trophy')+'</div>Achievements</div>' +
+    '<div class="page-sub">'+unlocked.size+' of '+ACHIEVEMENTS.length+' unlocked</div></div></div>' +
+    '<div class="ach-grid">' + ACHIEVEMENTS.map(a => {
       const isUnlocked = unlocked.has(a.id);
       return '<div class="ach '+(isUnlocked?'unlocked':'')+'">' +
         '<div class="ach-icon">'+fa(isUnlocked ? a.icon : 'fa-lock')+'</div>' +
         '<div class="ach-name">'+esc(a.name)+'</div>' +
-        '<div class="ach-desc">'+esc(a.desc)+'</div>' +
-      '</div>';
-    }).join('') +
-  '</div>';
+        '<div class="ach-desc">'+esc(a.desc)+'</div></div>';
+    }).join('') + '</div>';
 }
 
-/* ============================================
-   BACKUP
-============================================ */
 function backupHTML(){
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">'+fa('fa-database')+'</div>Backup & Restore</div>' +
-    '<div class="page-sub">Export your data or import from a backup file</div></div>' +
-  '</div>' +
-  '<div class="card" style="margin-bottom:16px">' +
-    '<div class="card-head"><h3>Export Data</h3></div>' +
-    '<p class="muted" style="margin-bottom:14px">Download a JSON file with all your progress, notes, resources, and history.</p>' +
-    '<button class="btn primary" data-action="export-data">'+fa('fa-download')+' Download Backup</button>' +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="card-head"><h3>Import Data</h3></div>' +
-    '<p class="muted" style="margin-bottom:14px">Restore from a previously exported JSON file. This will overwrite your current data.</p>' +
-    '<input type="file" id="importFile" class="input" accept=".json" style="margin-bottom:10px">' +
-    '<button class="btn" data-action="import-data">'+fa('fa-upload')+' Import Data</button>' +
-  '</div>';
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">'+fa('fa-database')+'</div>Backup & Restore</div>' +
+    '<div class="page-sub">Export your data or import from a backup file</div></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Export Data</h3></div>' +
+      '<p class="muted" style="margin-bottom:14px">Download a JSON file with all your progress, notes, resources, and history.</p>' +
+      '<button class="btn primary" data-action="export-data">'+fa('fa-download')+' Download Backup</button></div>' +
+    '<div class="card"><div class="card-head"><h3>Import Data</h3></div>' +
+      '<p class="muted" style="margin-bottom:14px">Restore from a previously exported JSON file. This will overwrite your current data.</p>' +
+      '<input type="file" id="importFile" class="input" accept=".json" style="margin-bottom:10px">' +
+      '<button class="btn" data-action="import-data">'+fa('fa-upload')+' Import Data</button></div>';
 }
 
 function exportData(){
@@ -3023,8 +2868,7 @@ function exportData(){
     const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'hsc2027-backup-'+todayStr()+'.json';
+    a.href = url; a.download = 'hsc2027-backup-'+todayStr()+'.json';
     document.body.appendChild(a); a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
@@ -3041,49 +2885,30 @@ function importData(file){
       if (!data || typeof data !== 'object') throw new Error('Invalid JSON');
       if (!confirm('Import will overwrite your current data. Continue?')) return;
       state = Object.assign(defaultState(), data);
-      save();
-      render();
+      save(); render();
       showToast('Data imported successfully');
     } catch(err){ showToast('Import failed: '+err.message); }
   };
   reader.readAsText(file);
 }
 
-/* ============================================
-   SETTINGS
-============================================ */
 function settingsHTML(){
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-gear')+'</div>Settings</div>' +
-    '<div class="page-sub">Customize your experience</div></div>' +
-  '</div>' +
-  '<div class="card">' +
-    '<div class="setting-row">' +
-      '<div><b>Theme</b><p>Switch between dark and light mode.</p></div>' +
-      '<button class="btn" data-action="toggle-theme">'+fa(state.theme === 'dark' ? 'fa-sun' : 'fa-moon')+' '+(state.theme === 'dark' ? 'Light' : 'Dark')+'</button>' +
-    '</div>' +
-    '<div class="setting-row">' +
-      '<div><b>Daily Target (hours)</b><p>Set your daily study hour goal.</p></div>' +
-      '<input type="number" class="input" id="targetHours" min="1" max="16" step="0.5" value="'+(state.dailyTargetHours || 3)+'">' +
-    '</div>' +
-    '<div class="setting-row">' +
-      '<div><b>Start Date</b><p>When you started tracking.</p></div>' +
-      '<input type="date" class="input" id="startDate" value="'+(state.startDate || todayStr())+'">' +
-    '</div>' +
-    '<div class="setting-row">' +
-      '<div><b>Cloud Sync</b><p>'+(offlineMode ? 'Currently in local mode.' : 'Syncing with Firestore.')+'</p></div>' +
-      '<button class="btn" data-action="toggle-offline">'+(offlineMode ? 'Enable Cloud' : 'Go Offline')+'</button>' +
-    '</div>' +
-    '<div class="setting-row">' +
-      '<div><b>Switch Profile</b><p>Sign out and choose another profile.</p></div>' +
-      '<button class="btn danger" data-action="logout">'+fa('fa-right-from-bracket')+' Switch Profile</button>' +
-    '</div>' +
-  '</div>';
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-gear')+'</div>Settings</div>' +
+    '<div class="page-sub">Customize your experience</div></div></div>' +
+    '<div class="card">' +
+      '<div class="setting-row"><div><b>Theme</b><p>Switch between dark and light mode.</p></div>' +
+        '<button class="btn" data-action="toggle-theme">'+fa(state.theme === 'dark' ? 'fa-sun' : 'fa-moon')+' '+(state.theme === 'dark' ? 'Light' : 'Dark')+'</button></div>' +
+      '<div class="setting-row"><div><b>Daily Target (hours)</b><p>Set your daily study hour goal.</p></div>' +
+        '<input type="number" class="input" id="targetHours" min="1" max="16" step="0.5" value="'+(state.dailyTargetHours || 3)+'"></div>' +
+      '<div class="setting-row"><div><b>Start Date</b><p>When you started tracking.</p></div>' +
+        '<input type="date" class="input" id="startDate" value="'+(state.startDate || todayStr())+'"></div>' +
+      '<div class="setting-row"><div><b>Cloud Sync</b><p>'+(offlineMode ? 'Currently in local mode.' : 'Syncing with Firestore.')+'</p></div>' +
+        '<button class="btn" data-action="toggle-offline">'+(offlineMode ? 'Enable Cloud' : 'Go Offline')+'</button></div>' +
+      '<div class="setting-row"><div><b>Switch Profile</b><p>Sign out and choose another profile.</p></div>' +
+        '<button class="btn danger" data-action="logout">'+fa('fa-right-from-bracket')+' Switch Profile</button></div>' +
+    '</div>';
 }
 
-/* ============================================
-   MORE (mobile nav)
-============================================ */
 function moreHTML(){
   const items = [
     { page:'revision', icon:'fa-book-open', label:'Revision Tracker', desc:'Track R1–R3 & PYQ completion' },
@@ -3093,38 +2918,27 @@ function moreHTML(){
     { page:'backup', icon:'fa-database', label:'Backup & Restore', desc:'Export or import your data' },
     { page:'settings', icon:'fa-gear', label:'Settings', desc:'Theme, targets, and profile options' }
   ];
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-ellipsis')+'</div>More</div>' +
-    '<div class="page-sub">Additional tools and options</div></div>' +
-  '</div>' +
-  '<div class="card" style="padding:0">' +
-    items.map((it, i) =>
+  return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(167,139,250,0.15);color:var(--primary)">'+fa('fa-ellipsis')+'</div>More</div>' +
+    '<div class="page-sub">Additional tools and options</div></div></div>' +
+    '<div class="card" style="padding:0">' + items.map((it, i) =>
       '<button style="width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;text-align:left;'+(i < items.length-1 ? 'border-bottom:1px solid var(--border);' : '')+'" data-action="goto-page" data-page="'+it.page+'">' +
         '<div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--glass-2);color:var(--primary);font-size:16px;flex-shrink:0">'+fa(it.icon)+'</div>' +
         '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:var(--text)">'+it.label+'</div><div style="font-size:11.5px;color:var(--text-faint);margin-top:2px">'+it.desc+'</div></div>' +
-        '<i class="fas fa-chevron-right" style="color:var(--text-faint);font-size:12px"></i>' +
-      '</button>'
-    ).join('') +
-  '</div>';
+        '<i class="fas fa-chevron-right" style="color:var(--text-faint);font-size:12px"></i></button>'
+    ).join('') + '</div>';
 }
 
-/* ============================================
-   MAIN RENDER
-============================================ */
 function render(){
   setTopbarTitle();
   updateNav();
   const view = $('view');
   if (!view) return;
   destroyCharts();
-
   const stats = getStats();
   const study = getStudy();
   const streaks = getStreaks();
-
   setText('side-pct', stats.progressPct.toFixed(0)+'%');
   const sf = $('side-fill'); if (sf) sf.style.width = stats.progressPct+'%';
-
   let html = '';
   if (currentPage === 'dashboard') html = dashboardHTML(stats, study, streaks);
   else if (currentPage === 'subjects') html = subjectsOverviewHTML(stats);
@@ -3137,43 +2951,25 @@ function render(){
   else if (currentPage === 'backup') html = backupHTML();
   else if (currentPage === 'settings') html = settingsHTML();
   else if (currentPage === 'more') html = moreHTML();
-  else if (currentPage.startsWith('hub:')) {
-    const parts = currentPage.split(':');
-    html = hubHTML(parts[1], Number(parts[2]));
-  } else if (['physics','chemistry','maths','biology'].includes(currentPage)) {
+  else if (currentPage.startsWith('hub:')) { const parts = currentPage.split(':'); html = hubHTML(parts[1], Number(parts[2])); }
+  else if (['physics','chemistry','maths','biology'].includes(currentPage)) {
     const subj = SUBJECTS.find(s => s.id === currentPage);
     if (subj) html = subjectHTML(subj, stats);
   }
-
   view.innerHTML = html;
-
   if (pendingSearchFocus) {
     const input = view.querySelector('[data-search="'+pendingSearchFocus+'"]');
-    if (input) {
-      try {
-        input.focus();
-        const len = input.value.length;
-        input.setSelectionRange(len, len);
-      } catch(e){}
-    }
+    if (input) { try { input.focus(); const len = input.value.length; input.setSelectionRange(len, len); } catch(e){} }
     pendingSearchFocus = null;
   }
-
   animateViewEntry();
-
   requestAnimationFrame(() => {
-    try {
-      if (currentPage === 'analytics') renderAnalyticsCharts(stats, study);
-      if (currentPage === 'logs') renderLogsChart(study);
-    } catch(e){ console.warn('Chart render error:', e); }
+    try { if (currentPage === 'analytics') renderAnalyticsCharts(stats, study); if (currentPage === 'logs') renderLogsChart(study); }
+    catch(e){ console.warn('Chart render error:', e); }
   });
-
   checkAchievements(stats, study, streaks).forEach(a => showAchievementModal(a));
 }
 
-/* ============================================
-   THEME
-============================================ */
 function applyTheme(){
   const theme = state.theme || 'dark';
   document.documentElement.setAttribute('data-theme', theme);
@@ -3182,15 +2978,8 @@ function applyTheme(){
   try { localStorage.setItem(THEME_KEY, theme); } catch(e){}
 }
 
-function toggleTheme(){
-  state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  applyTheme();
-  save();
-}
+function toggleTheme(){ state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); }
 
-/* ============================================
-   RESOURCE MODAL
-============================================ */
 function openResourceModal(subjId, chIdx, resourceId){
   resourceContext = { subjId, chIdx: Number(chIdx), resourceId: resourceId || null };
   const modal = $('resourceModal');
@@ -3208,10 +2997,7 @@ function openResourceModal(subjId, chIdx, resourceId){
       setText('resourceModalTitle', 'Edit Resource');
     }
   } else {
-    $('resTitle').value = '';
-    $('resUrl').value = '';
-    $('resCategory').value = 'notes';
-    $('resDesc').value = '';
+    $('resTitle').value = ''; $('resUrl').value = ''; $('resCategory').value = 'notes'; $('resDesc').value = '';
     setText('resourceModalTitle', 'Add Resource');
   }
   $('resError').textContent = '';
@@ -3251,9 +3037,6 @@ function saveResource(){
   showToast(resourceId ? 'Resource updated' : 'Resource added');
 }
 
-/* ============================================
-   SESSIONS
-============================================ */
 function handleSessionSubmit(form, editId){
   const fd = new FormData(form);
   const subject = fd.get('subject');
@@ -3269,169 +3052,55 @@ function handleSessionSubmit(form, editId){
   } else {
     state.studyPlan.push({ id: uid(), date, subject, chapter, startTime, duration, done: false, createdAt: Date.now() });
   }
-  sessionFormOpen = false;
-  sessionEditingId = null;
-  save();
-  render();
-  showToast(editId ? 'Session updated' : 'Session added');
+  sessionFormOpen = false; sessionEditingId = null;
+  save(); render(); showToast(editId ? 'Session updated' : 'Session added');
 }
 
-function toggleSessionDone(id){
-  if (!state.studyPlan) return;
-  const s = state.studyPlan.find(x => x.id === id);
-  if (!s) return;
-  s.done = !s.done;
-  save();
-  render();
-}
+function toggleSessionDone(id){ if (!state.studyPlan) return; const s = state.studyPlan.find(x => x.id === id); if (!s) return; s.done = !s.done; save(); render(); }
+function deleteSession(id){ if (!state.studyPlan) return; state.studyPlan = state.studyPlan.filter(x => x.id !== id); save(); render(); showToast('Session deleted'); }
 
-function deleteSession(id){
-  if (!state.studyPlan) return;
-  state.studyPlan = state.studyPlan.filter(x => x.id !== id);
-  save();
-  render();
-  showToast('Session deleted');
-}
-
-/* ============================================
-   EVENT DELEGATION
-============================================ */
 function handleViewClick(e){
   const target = e.target.closest('[data-action]');
   if (!target) return;
   const action = target.dataset.action;
 
-  if (action === 'dash-tab') {
-    dashPlanTab = target.dataset.tab;
-    sessionFormOpen = false; sessionEditingId = null;
-    render();
-  } else if (action === 'session-toggle') {
-    toggleSessionDone(target.dataset.id);
-  } else if (action === 'session-add-open') {
-    sessionFormOpen = true; sessionEditingId = null;
-    render();
-  } else if (action === 'session-edit') {
-    sessionFormOpen = true; sessionEditingId = target.dataset.id;
-    render();
-  } else if (action === 'session-del') {
-    deleteSession(target.dataset.id);
-  } else if (action === 'session-cancel') {
-    sessionFormOpen = false; sessionEditingId = null;
-    render();
-  } else if (action === 'goto-subject') {
-    navigate(target.dataset.sid);
-  } else if (action === 'open-hub') {
-    navigate('hub:' + target.dataset.subj + ':' + target.dataset.idx);
-  } else if (action === 'hub-back') {
-    navigate(target.dataset.subj);
-  } else if (action === 'hub-tab') {
-    const key = target.dataset.subj + ':' + target.dataset.idx;
-    ui.hubTab[key] = target.dataset.tab;
-    render();
-  } else if (action === 'hub-filter') {
-    const key = target.dataset.subj + ':' + target.dataset.idx;
-    ui.hubFilter[key] = target.dataset.filter;
-    render();
-  } else if (action === 'preview-pdf') {
-    openPdfPreviewById(target.dataset.subj, target.dataset.idx, target.dataset.id);
-  } else if (action === 'resource-add') {
-    openResourceModal(target.dataset.subj, target.dataset.idx);
-  } else if (action === 'resource-edit') {
-    openResourceModal(target.dataset.subj, target.dataset.idx, target.dataset.id);
-  } else if (action === 'resource-del') {
-    deleteResource(target.dataset.subj, target.dataset.idx, target.dataset.id);
-  } else if (action === 'check-toggle') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const item = cdata.checklist.find(x => x.id === target.dataset.id);
-    if (item) { item.done = !item.done; cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
-  } else if (action === 'check-add') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const text = prompt('New checklist item:'); if (!text || !text.trim()) return;
-    cdata.checklist.push({ id: uid(), text: text.trim(), done: false, custom: true });
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'check-edit') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const item = cdata.checklist.find(x => x.id === target.dataset.id);
-    if (!item) return;
-    const text = prompt('Edit checklist item:', item.text);
-    if (text && text.trim()) { item.text = text.trim(); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
-  } else if (action === 'check-del') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    cdata.checklist = cdata.checklist.filter(x => x.id !== target.dataset.id);
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'note-add') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const title = prompt('Note title:'); if (!title || !title.trim()) return;
-    const content = prompt('Note content:'); if (content === null) return;
-    cdata.personalNotes.push({ id: uid(), title: title.trim(), content: content, updatedAt: Date.now() });
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'note-edit') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const n = cdata.personalNotes.find(x => x.id === target.dataset.id);
-    if (!n) return;
-    const content = prompt('Edit note content:', n.content);
-    if (content !== null) { n.content = content; n.updatedAt = Date.now(); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
-  } else if (action === 'note-del') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    cdata.personalNotes = cdata.personalNotes.filter(x => x.id !== target.dataset.id);
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'test-add') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const name = prompt('Test name:'); if (!name || !name.trim()) return;
-    const obtained = parseFloat(prompt('Marks obtained:')); if (isNaN(obtained)) return;
-    const total = parseFloat(prompt('Total marks:')); if (isNaN(total) || total <= 0) return;
-    const date = prompt('Date (YYYY-MM-DD):', todayStr()); if (!date) return;
-    const remarks = prompt('Remarks (optional):') || '';
-    cdata.tests.push({ id: uid(), name: name.trim(), obtainedMarks: obtained, totalMarks: total, date, remarks, createdAt: Date.now() });
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'test-del') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    cdata.tests = cdata.tests.filter(x => x.id !== target.dataset.id);
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'rev-add') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const label = prompt('Revision label (e.g. R1, R2, PYQ):', 'R1'); if (!label) return;
-    const date = prompt('Date (YYYY-MM-DD):', todayStr()); if (!date) return;
-    const note = prompt('Note (optional):') || '';
-    cdata.revisionSchedule.push({ id: uid(), label: label.trim(), date, note, done: false, createdAt: Date.now() });
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'rev-toggle') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    const r = cdata.revisionSchedule.find(x => x.id === target.dataset.id);
-    if (r) { r.done = !r.done; cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
-  } else if (action === 'rev-del') {
-    const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx));
-    cdata.revisionSchedule = cdata.revisionSchedule.filter(x => x.id !== target.dataset.id);
-    cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render();
-  } else if (action === 'goal-toggle') {
-    const g = state.goals.find(x => x.id === target.dataset.id);
-    if (g) { g.done = !g.done; save(); render(); }
-  } else if (action === 'goal-del') {
-    state.goals = state.goals.filter(x => x.id !== target.dataset.id);
-    save(); render();
-  } else if (action === 'goal-edit') {
-    const g = state.goals.find(x => x.id === target.dataset.id);
-    if (!g) return;
-    const text = prompt('Edit goal:', g.text);
-    if (text && text.trim()) { g.text = text.trim(); save(); render(); }
-  } else if (action === 'log-del') {
-    state.logs = state.logs.filter(x => x.id !== target.dataset.id);
-    save(); render();
-  } else if (action === 'export-data') {
-    exportData();
-  } else if (action === 'import-data') {
-    const fileInput = $('importFile');
-    if (fileInput && fileInput.files[0]) importData(fileInput.files[0]);
-    else showToast('Please choose a file first');
-  } else if (action === 'toggle-theme') {
-    toggleTheme(); render();
-  } else if (action === 'toggle-offline') {
-    setOfflineMode(!offlineMode); render();
-  } else if (action === 'logout') {
-    logout();
-  } else if (action === 'goto-page') {
-    navigate(target.dataset.page);
-  }
+  if (action === 'dash-tab') { dashPlanTab = target.dataset.tab; sessionFormOpen = false; sessionEditingId = null; render(); }
+  else if (action === 'session-toggle') toggleSessionDone(target.dataset.id);
+  else if (action === 'session-add-open') { sessionFormOpen = true; sessionEditingId = null; render(); }
+  else if (action === 'session-edit') { sessionFormOpen = true; sessionEditingId = target.dataset.id; render(); }
+  else if (action === 'session-del') deleteSession(target.dataset.id);
+  else if (action === 'session-cancel') { sessionFormOpen = false; sessionEditingId = null; render(); }
+  else if (action === 'goto-subject') navigate(target.dataset.sid);
+  else if (action === 'open-hub') navigate('hub:' + target.dataset.subj + ':' + target.dataset.idx);
+  else if (action === 'hub-back') navigate(target.dataset.subj);
+  else if (action === 'hub-tab') { const key = target.dataset.subj + ':' + target.dataset.idx; ui.hubTab[key] = target.dataset.tab; render(); }
+  else if (action === 'hub-filter') { const key = target.dataset.subj + ':' + target.dataset.idx; ui.hubFilter[key] = target.dataset.filter; render(); }
+  else if (action === 'preview-pdf') openPdfPreviewById(target.dataset.subj, target.dataset.idx, target.dataset.id);
+  else if (action === 'resource-add') openResourceModal(target.dataset.subj, target.dataset.idx);
+  else if (action === 'resource-edit') openResourceModal(target.dataset.subj, target.dataset.idx, target.dataset.id);
+  else if (action === 'resource-del') deleteResource(target.dataset.subj, target.dataset.idx, target.dataset.id);
+  else if (action === 'check-toggle') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const item = cdata.checklist.find(x => x.id === target.dataset.id); if (item) { item.done = !item.done; cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); } }
+  else if (action === 'check-add') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const text = prompt('New checklist item:'); if (!text || !text.trim()) return; cdata.checklist.push({ id: uid(), text: text.trim(), done: false, custom: true }); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'check-edit') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const item = cdata.checklist.find(x => x.id === target.dataset.id); if (!item) return; const text = prompt('Edit checklist item:', item.text); if (text && text.trim()) { item.text = text.trim(); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); } }
+  else if (action === 'check-del') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); cdata.checklist = cdata.checklist.filter(x => x.id !== target.dataset.id); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'note-add') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const title = prompt('Note title:'); if (!title || !title.trim()) return; const content = prompt('Note content:'); if (content === null) return; cdata.personalNotes.push({ id: uid(), title: title.trim(), content, updatedAt: Date.now() }); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'note-edit') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const n = cdata.personalNotes.find(x => x.id === target.dataset.id); if (!n) return; const content = prompt('Edit note content:', n.content); if (content !== null) { n.content = content; n.updatedAt = Date.now(); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); } }
+  else if (action === 'note-del') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); cdata.personalNotes = cdata.personalNotes.filter(x => x.id !== target.dataset.id); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'test-add') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const name = prompt('Test name:'); if (!name || !name.trim()) return; const obtained = parseFloat(prompt('Marks obtained:')); if (isNaN(obtained)) return; const total = parseFloat(prompt('Total marks:')); if (isNaN(total) || total <= 0) return; const date = prompt('Date (YYYY-MM-DD):', todayStr()); if (!date) return; const remarks = prompt('Remarks (optional):') || ''; cdata.tests.push({ id: uid(), name: name.trim(), obtainedMarks: obtained, totalMarks: total, date, remarks, createdAt: Date.now() }); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'test-del') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); cdata.tests = cdata.tests.filter(x => x.id !== target.dataset.id); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'rev-add') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const label = prompt('Revision label (e.g. R1, R2, PYQ):', 'R1'); if (!label) return; const date = prompt('Date (YYYY-MM-DD):', todayStr()); if (!date) return; const note = prompt('Note (optional):') || ''; cdata.revisionSchedule.push({ id: uid(), label: label.trim(), date, note, done: false, createdAt: Date.now() }); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'rev-toggle') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); const r = cdata.revisionSchedule.find(x => x.id === target.dataset.id); if (r) { r.done = !r.done; cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); } }
+  else if (action === 'rev-del') { const cdata = getChapterData(target.dataset.subj, Number(target.dataset.idx)); cdata.revisionSchedule = cdata.revisionSchedule.filter(x => x.id !== target.dataset.id); cdata.updatedAt = Date.now(); save(); queueChapterCloudSave(target.dataset.subj, Number(target.dataset.idx)); render(); }
+  else if (action === 'goal-toggle') { const g = state.goals.find(x => x.id === target.dataset.id); if (g) { g.done = !g.done; save(); render(); } }
+  else if (action === 'goal-del') { state.goals = state.goals.filter(x => x.id !== target.dataset.id); save(); render(); }
+  else if (action === 'goal-edit') { const g = state.goals.find(x => x.id === target.dataset.id); if (!g) return; const text = prompt('Edit goal:', g.text); if (text && text.trim()) { g.text = text.trim(); save(); render(); } }
+  else if (action === 'log-del') { state.logs = state.logs.filter(x => x.id !== target.dataset.id); save(); render(); }
+  else if (action === 'export-data') exportData();
+  else if (action === 'import-data') { const fileInput = $('importFile'); if (fileInput && fileInput.files[0]) importData(fileInput.files[0]); else showToast('Please choose a file first'); }
+  else if (action === 'toggle-theme') { toggleTheme(); render(); }
+  else if (action === 'toggle-offline') { setOfflineMode(!offlineMode); render(); }
+  else if (action === 'logout') logout();
+  else if (action === 'goto-page') navigate(target.dataset.page);
 }
 
 function deleteResource(subjId, chIdx, resourceId){
@@ -3439,32 +3108,22 @@ function deleteResource(subjId, chIdx, resourceId){
   const cdata = getChapterData(subjId, Number(chIdx));
   cdata.resources = cdata.resources.filter(x => x.id !== resourceId);
   cdata.updatedAt = Date.now();
-  save();
-  queueChapterCloudSave(subjId, Number(chIdx));
-  render();
+  save(); queueChapterCloudSave(subjId, Number(chIdx)); render();
   showToast('Resource deleted');
 }
 
 function handleViewChange(e){
   const t = e.target;
   if (t.matches('[data-action="ch-status"]')) {
-    const subj = t.dataset.subj;
-    const idx = Number(t.dataset.idx);
-    const d = getCh(subj, idx);
-    d.status = Number(t.value);
-    save();
-    render();
+    const subj = t.dataset.subj; const idx = Number(t.dataset.idx);
+    const d = getCh(subj, idx); d.status = Number(t.value);
+    save(); render();
   } else if (t.matches('[data-action="ch-rev"]')) {
-    const subj = t.dataset.subj;
-    const idx = Number(t.dataset.idx);
-    const ri = Number(t.dataset.rev);
-    const d = getCh(subj, idx);
-    d.rev[ri] = t.checked;
-    save();
-    render();
+    const subj = t.dataset.subj; const idx = Number(t.dataset.idx); const ri = Number(t.dataset.rev);
+    const d = getCh(subj, idx); d.rev[ri] = t.checked;
+    save(); render();
   } else if (t.matches('[data-filter]')) {
-    ui.filter[t.dataset.filter] = t.value;
-    render();
+    ui.filter[t.dataset.filter] = t.value; render();
   } else if (t.id === 'goalDatePicker') {
     goalDate = t.value; render();
   } else if (t.id === 'targetHours') {
@@ -3490,9 +3149,7 @@ document.addEventListener('focusout', (e) => {
     setTimeout(() => {
       if (pendingSearchFocus === ds) {
         const active = document.activeElement;
-        if (!(active && active.matches && active.matches('[data-search="'+ds+'"]'))) {
-          pendingSearchFocus = null;
-        }
+        if (!(active && active.matches && active.matches('[data-search="'+ds+'"]'))) pendingSearchFocus = null;
       }
     }, 0);
   }
@@ -3501,9 +3158,8 @@ document.addEventListener('focusout', (e) => {
 function handleViewSubmit(e){
   e.preventDefault();
   const form = e.target;
-  if (form.dataset.form === 'session-save') {
-    handleSessionSubmit(form, form.dataset.editId);
-  } else if (form.dataset.form === 'goal-add') {
+  if (form.dataset.form === 'session-save') handleSessionSubmit(form, form.dataset.editId);
+  else if (form.dataset.form === 'goal-add') {
     const fd = new FormData(form);
     const text = String(fd.get('text') || '').trim();
     const date = fd.get('date');
@@ -3511,24 +3167,18 @@ function handleViewSubmit(e){
     state.goals.push({ id: uid(), text, date, done: false, createdAt: Date.now() });
     form.reset();
     if ($('goalDatePicker')) goalDate = date;
-    save(); render();
-    showToast('Goal added');
+    save(); render(); showToast('Goal added');
   } else if (form.dataset.form === 'log-add') {
     const fd = new FormData(form);
-    const date = fd.get('date');
-    const hours = Number(fd.get('hours'));
+    const date = fd.get('date'); const hours = Number(fd.get('hours'));
     const note = String(fd.get('note') || '').trim();
     if (!date || !hours || hours <= 0) return;
     state.logs.push({ id: uid(), date, hours, note, createdAt: Date.now() });
     form.reset();
-    save(); render();
-    showToast('Study log added');
+    save(); render(); showToast('Study log added');
   }
 }
 
-/* ============================================
-   GLOBAL LISTENERS
-============================================ */
 let globalListenersAttached = false;
 function attachGlobalListeners(){
   if (globalListenersAttached) return;
@@ -3540,9 +3190,7 @@ function attachGlobalListeners(){
   const lb = $('logoutBtn'); if (lb) lb.addEventListener('click', logout);
   const ac = $('achModalContinue'); if (ac) ac.addEventListener('click', closeAchievementModal);
 
-  document.querySelectorAll('.bn-item').forEach(el => {
-    el.addEventListener('click', () => navigate(el.dataset.page));
-  });
+  document.querySelectorAll('.bn-item').forEach(el => { el.addEventListener('click', () => navigate(el.dataset.page)); });
   const navEl = $('nav');
   if (navEl) navEl.addEventListener('click', (e) => {
     const item = e.target.closest('.nav-item');
@@ -3557,18 +3205,15 @@ function attachGlobalListeners(){
     view.addEventListener('submit', handleViewSubmit);
   }
 
-  // PDF preview modal
   const pc = $('pdfPreviewClose'); if (pc) pc.addEventListener('click', closePdfPreview);
   const pm = $('pdfPreviewModal');
   if (pm) pm.addEventListener('click', (e) => { if (e.target === pm) closePdfPreview(); });
 
-  // Resource modal
   const rc = $('resCancel'); if (rc) rc.addEventListener('click', closeResourceModal);
   const rs = $('resSave'); if (rs) rs.addEventListener('click', saveResource);
   const rm = $('resourceModal');
   if (rm) rm.addEventListener('click', (e) => { if (e.target === rm) closeResourceModal(); });
 
-  // Subject sheet
   const ss = $('subjectSheet');
   if (ss) ss.addEventListener('click', (e) => {
     if (e.target === ss) ss.classList.remove('show');
@@ -3576,20 +3221,16 @@ function attachGlobalListeners(){
     if (btn) { ss.classList.remove('show'); navigate(btn.dataset.subject); }
   });
 
-  // Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closePdfPreview();
-      closeResourceModal();
+      closePdfPreview(); closeResourceModal();
       const ss2 = $('subjectSheet'); if (ss2) ss2.classList.remove('show');
     }
   });
 
-  // Achievement modal backdrop click
   const am = $('achModal');
   if (am) am.addEventListener('click', (e) => { if (e.target === am) closeAchievementModal(); });
 
-  // Global ripple on all .btn elements
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn');
     if (!btn || btn.disabled) return;
@@ -3605,12 +3246,10 @@ function attachGlobalListeners(){
   });
 }
 
-/* ============================================
-   BOOTSTRAP
-============================================ */
 applyTheme();
 window.addEventListener('load', () => {
   attachGlobalListeners();
+  wireAuthScreens();
   initLogin();
 });
 
