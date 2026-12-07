@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#10131B">
+<title>Admin — HSC 2027 Study Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#10131B;--bg-2:#161B26;--panel:#202633;--surface:#252C3A;
+  --text:#E7EAF0;--text-dim:#9AA3B5;--text-faint:#697089;
+  --glass:rgba(255,255,255,0.04);--glass-2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.07);--border-2:rgba(255,255,255,0.14);
+  --shadow:0 8px 24px rgba(0,0,0,0.35);
+  --primary:#A78BFA;--primary-2:#60A5FA;--primary-hover:#8B5CF6;
+  --accent:#2DD4BF;--purple:#A78BFA;--red:#F87171;--green:#4ADE80;--yellow:#FBBF24;
+  --topbar:rgba(16,19,27,0.94);--sidebar-bg:rgba(22,27,38,0.97);
+  --radius:16px;--radius-sm:12px;--sidebar-w:252px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme="light"]{
+  --bg:#F5F7FB;--bg-2:#EBEFF7;--panel:#FFFFFF;--surface:#F8FAFC;
+  --text:#10131B;--text-dim:#5A6577;--text-faint:#8B95A8;
+  --glass:rgba(255,255,255,0.75);--glass-2:rgba(255,255,255,0.92);
+  --border:rgba(16,19,27,0.08);--border-2:rgba(16,19,27,0.15);
+  --shadow:0 8px 24px rgba(16,19,27,0.08);
+  --topbar:rgba(245,247,251,0.94);--sidebar-bg:rgba(252,253,255,0.97);
+}
+html{scroll-behavior:smooth;background-color:var(--bg)}
+body{font-family:var(--font);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:var(--safe-b)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(900px 500px at 8% -8%, rgba(167,139,250,0.12), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(96,165,250,0.10), transparent 55%),
+    radial-gradient(900px 600px at 60% 110%, rgba(45,212,191,0.08), transparent 60%);
+}
+[data-theme="light"] body::before{background-image:
+    radial-gradient(900px 500px at 8% -8%, rgba(167,139,250,0.14), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(96,165,250,0.12), transparent 55%),
+    radial-gradient(900px 600px at 60% 110%, rgba(45,212,191,0.10), transparent 60%);
+}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:var(--primary);text-decoration:none}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px}
+
+/* LOGIN */
+.login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.login-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.94}}
+.login-title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px}
+.login-sub{font-size:13px;color:var(--text-dim);margin-bottom:22px}
+.login-divider{height:1px;background:var(--border);margin:0 0 22px}
+.login-msg{font-size:12px;color:var(--text-faint);padding:12px 14px;text-align:center;line-height:1.6;border-radius:12px;margin-top:12px}
+.login-msg.error{color:var(--red);background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);text-align:left}
+
+/* APP SHELL */
+#app{display:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 14px;z-index:70;overflow-y:auto;transition:transform .28s ease}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.user-avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,0.28)}
+.brand-info{flex:1;min-width:0}
+.brand-title{font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:10.5px;color:var(--text-faint);margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-faint);font-weight:700;margin:14px 10px 6px}
+.nav-section:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s}
+.nav-item:hover{background:var(--glass-2);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1px rgba(167,139,250,0.30)}
+.nav-ico{width:20px;text-align:center;font-size:14px;flex-shrink:0}
+.sidebar-foot{padding-top:12px;margin-top:10px;border-top:1px solid var(--border)}
+.sync-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--text-dim)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0;transition:background .3s,box-shadow .3s}
+.sync-status.saving .sync-dot{background:var(--yellow);box-shadow:0 0 8px var(--yellow);animation:syncPulse 1s infinite}
+.sync-status.error .sync-dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+@keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:13px 26px;background:var(--topbar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.topbar-title{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.topbar-actions{margin-left:auto;display:flex;gap:9px}
+.icon-btn{width:38px;height:38px;border-radius:11px;background:var(--glass-2);border:1px solid var(--border);display:grid;place-items:center;font-size:15px;transition:background .18s,transform .18s;color:var(--text)}
+.icon-btn:hover{background:var(--glass);transform:translateY(-1px)}
+.icon-btn.sm{width:30px;height:30px;font-size:12px;border-radius:8px}
+.icon-btn.danger:hover{background:rgba(248,113,113,0.14);color:var(--red)}
+.hamburger{display:none;width:38px;height:38px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);font-size:16px;place-items:center;color:var(--text)}
+.view{padding:24px 28px 60px;width:100%;max-width:1420px;margin:0 auto}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
+body.sidebar-open .scrim{opacity:1;pointer-events:auto}
+
+/* COMMON */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-title{font-size:24px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+.page-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:rgba(167,139,250,0.14);color:var(--primary)}
+.page-sub{font-size:13px;color:var(--text-dim);margin-top:4px}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card-head h3{font-size:15px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.card-head h3 i{color:var(--primary)}
+.muted{color:var(--text-faint);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:11px;font-size:13.5px;font-weight:600;border:1px solid var(--border);background:var(--glass-2);color:var(--text);transition:transform .12s,background .18s;white-space:nowrap}
+.btn:hover{background:var(--glass);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(167,139,250,0.32)}
+.btn.danger{color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.1)}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.ghost{background:transparent}
+.input{background:var(--glass-2);border:1px solid var(--border);border-radius:11px;padding:10px 13px;color:var(--text);outline:none;transition:border-color .18s,box-shadow .18s;width:100%}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(167,139,250,0.16)}
+textarea.input{resize:vertical;min-height:70px;line-height:1.55}
+select.input{cursor:pointer}
+label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px;margin-bottom:18px}
+.kpi{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow:hidden;transition:transform .18s,border-color .18s}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.kpi:hover{transform:translateY(-3px);border-color:var(--border-2)}
+.kpi-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px;font-size:15px}
+.kpi-icon.purple{background:rgba(167,139,250,0.14);color:#A78BFA}
+.kpi-icon.blue{background:rgba(96,165,250,0.14);color:#60A5FA}
+.kpi-icon.teal{background:rgba(45,212,191,0.14);color:#2DD4BF}
+.kpi-icon.green{background:rgba(74,222,128,0.14);color:#4ADE80}
+.kpi-icon.yellow{background:rgba(251,191,36,0.14);color:#FBBF24}
+.kpi-icon.red{background:rgba(248,113,113,0.14);color:#F87171}
+.kpi-value{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.15;word-break:break-word}
+.kpi-label{font-size:11.5px;color:var(--text-faint);margin-top:3px;font-weight:600}
+.kpi-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
+
+/* CHART GRID */
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.chart-box{position:relative;height:270px;width:100%}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table thead th{text-align:left;padding:11px 14px;background:var(--glass-2);color:var(--text-faint);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--border)}
+.table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.table tbody tr:last-child td{border-bottom:none}
+.table tbody tr:hover{background:var(--glass-2)}
+.avatar-sm{width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#fff;vertical-align:middle;margin-right:9px}
+.progress-track{height:7px;background:var(--glass-2);border:1px solid var(--border);border-radius:6px;overflow:hidden;min-width:80px}
+.progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--primary-2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.pill.purple{background:rgba(167,139,250,0.15);color:#A78BFA}
+.pill.green{background:rgba(74,222,128,0.15);color:#4ADE80}
+.pill.yellow{background:rgba(251,191,36,0.15);color:#FBBF24}
+.pill.blue{background:rgba(96,165,250,0.15);color:#60A5FA}
+.pill.teal{background:rgba(45,212,191,0.15);color:#2DD4BF}
+.pill.red{background:rgba(248,113,113,0.15);color:#F87171}
+
+/* FORM LAYOUT */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{margin-bottom:12px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.user-checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:260px;overflow-y:auto;padding:10px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
+.user-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .15s}
+.user-check:hover{background:var(--glass)}
+.user-check input{accent-color:var(--primary);width:15px;height:15px;cursor:pointer}
+.radio-row{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer}
+.radio-row input{accent-color:var(--primary);width:15px;height:15px;cursor:pointer}
+
+/* TOAST */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid var(--border-2);color:var(--text);padding:12px 22px;border-radius:13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;z-index:1000;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.error{border-color:rgba(248,113,113,0.4)}
+
+/* EMPTY / SKELETON */
+.empty{text-align:center;color:var(--text-faint);font-size:13px;padding:32px 12px;line-height:1.7}
+.skeleton{height:120px;border-radius:16px;background:var(--glass-2);animation:shimmer 1.2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
+
+/* BACK LINK */
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-dim);padding:8px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);margin-bottom:16px;transition:background .15s}
+.back-link:hover{background:var(--glass);color:var(--text)}
+
+/* SUBJECT MINI */
+.subj-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.subj-mini{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px}
+.subj-mini-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.subj-mini-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:13px}
+.subj-mini-name{flex:1;font-size:13px;font-weight:700}
+.subj-mini-pct{font-size:14px;font-weight:800}
+.subj-mini-meta{font-size:11px;color:var(--text-faint);margin-top:6px;font-weight:600}
+
+/* RESOURCE CARD */
+.res-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+.res-item-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(167,139,250,0.14);color:#A78BFA;flex-shrink:0}
+.res-item-body{flex:1;min-width:0}
+.res-item-title{font-size:13.5px;font-weight:700;margin-bottom:2px;word-break:break-word}
+.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600}
+.res-item-desc{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.5;word-break:break-word}
+
+/* LOG LIST */
+.log-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);margin-bottom:6px;font-size:12.5px}
+.log-date{font-weight:700;min-width:90px;color:var(--text)}
+.log-hours{font-weight:800;color:var(--accent);min-width:50px}
+.log-subj{color:var(--text-dim);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  body.sidebar-open .sidebar{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}
+  .main{margin-left:0}
+  .hamburger{display:grid}
+  .scrim{display:block}
+  .view{padding:18px 16px 60px}
+  .topbar{padding:12px 16px}
+  .page-title{font-size:20px}
+  .form-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo"><i class="fas fa-shield-halved"></i></div>
+    <div class="login-title">Admin Panel</div>
+    <div class="login-sub">HSC 2027 Study Tracker</div>
+    <div class="login-divider"></div>
+    <input type="password" class="input" id="adminPwd" placeholder="Enter admin password" autocomplete="current-password" style="text-align:center">
+    <div class="login-msg error" id="loginError" style="display:none"></div>
+    <button class="btn primary" id="loginBtn" style="width:100%;margin-top:12px;padding:11px"><i class="fas fa-right-to-bracket"></i> Sign In</button>
+    <div class="login-msg" id="pwdHint">Default password: <b>admin123</b> — change it in Settings after signing in.</div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="user-avatar" style="background:linear-gradient(135deg,#A78BFA,#60A5FA)"><i class="fas fa-shield-halved"></i></div>
+      <div class="brand-info">
+        <div class="brand-title">Admin Panel</div>
+        <div class="brand-sub">HSC 2027 • Science</div>
+      </div>
+      <button class="icon-btn sm" id="logoutBtn" title="Sign out"><i class="fas fa-right-from-bracket"></i></button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="sync-status saved" id="syncStatus">
+        <span class="sync-dot"></span>
+        <span class="sync-text"><i class="fas fa-cloud"></i> Connected</span>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="refreshBtn" title="Refresh data"><i class="fas fa-rotate"></i></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   FIREBASE
+============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyB8UW8JfbHH_V6oSeg5yucNk-3cba0MomE",
+  authDomain: "study-tracker-12560.firebaseapp.com",
+  projectId: "study-tracker-12560",
+  storageBucket: "study-tracker-12560.firebasestorage.app",
+  messagingSenderId: "94320838512",
+  appId: "1:94320838512:web:042610acf445be896971b5"
+};
+
+let db = null, auth = null, firebaseReady = false;
+try {
+  if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+    firebase.initializeApp(firebaseConfig);
+    try { db = firebase.firestore(); } catch(e) { console.warn('Firestore init failed:', e); }
+    try { auth = firebase.auth(); } catch(e) { console.warn('Auth init failed:', e); }
+    firebaseReady = !!(db);
+  }
+} catch(e) { console.warn('Firebase init failed:', e); }
+
+/* ============================================================
+   CONSTANTS (mirrored from the main app)
+============================================================ */
+const SUBJECTS = [
+  { id:'physics', name:'Physics', icon:'fa-atom', color:'#38bdf8', chapters:[
+    'Rotational Dynamics','Mechanical Properties of Fluids','Kinetic Theory of Gases and Radiation',
+    'Thermodynamics','Oscillations','Superposition of Waves','Wave Optics','Electrostatics',
+    'Current Electricity','Magnetic Fields due to Electric Current','Magnetic Materials',
+    'Electromagnetic Induction','AC Circuits','Dual Nature of Radiation and Matter',
+    'Structure of Atoms and Nuclei','Semiconductor Devices'
+  ]},
+  { id:'chemistry', name:'Chemistry', icon:'fa-flask', color:'#fb923c', chapters:[
+    'Solid State','Solutions','Ionic Equilibria','Chemical Thermodynamics','Electrochemistry',
+    'Chemical Kinetics','Elements of Groups 16, 17 and 18','Transition and Inner Transition Elements',
+    'Coordination Compounds','Halogen Derivatives','Alcohols, Phenols and Ethers',
+    'Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules',
+    'Introduction to Polymer Chemistry','Green Chemistry'
+  ]},
+  { id:'maths', name:'Mathematics', icon:'fa-square-root-variable', color:'#a78bfa', chapters:[
+    'Mathematical Logic','Matrices','Trigonometric Functions','Pair of Straight Lines','Vectors',
+    'Line and Plane','Linear Programming','Differentiation','Applications of Derivatives',
+    'Indefinite Integration','Definite Integration','Application of Definite Integration',
+    'Differential Equations','Probability Distributions','Binomial Distribution'
+  ]},
+  { id:'biology', name:'Biology', icon:'fa-leaf', color:'#4ade80', chapters:[
+    'Reproduction in Lower and Higher Plants','Reproduction in Lower and Higher Animals',
+    'Inheritance and Variation','Molecular Basis of Inheritance','Origin and Evolution of Life',
+    'Plant Water Relations and Mineral Nutrition','Plant Growth and Development',
+    'Respiration and Circulation','Control and Coordination','Human Health and Diseases',
+    'Enhancement of Food Production','Biotechnology','Organisms and Populations',
+    'Ecosystems and Energy Flow','Biodiversity, Conservation and Environmental Issues'
+  ]}
+];
+
+const RESOURCE_CATEGORIES = [
+  { id:'notes',     name:'Notes / PDF',             icon:'fa-file-pdf' },
+  { id:'video',     name:'Lecture Videos',          icon:'fa-video' },
+  { id:'pyq',       name:'Previous Year Questions', icon:'fa-file-lines' },
+  { id:'formula',   name:'Formula Sheets',          icon:'fa-square-root-variable' },
+  { id:'important', name:'Important Questions',     icon:'fa-star' },
+  { id:'solutions', name:'Textbook Solutions',      icon:'fa-book-open' },
+  { id:'reference', name:'Reference Books',         icon:'fa-book' },
+  { id:'practice',  name:'Practice Questions',      icon:'fa-pen-to-square' },
+  { id:'mock',      name:'Mock Tests',              icon:'fa-file-pen' },
+  { id:'other',     name:'Other Resources',         icon:'fa-folder' }
+];
+
+const DEFAULT_CHECKLIST = [
+  'Watch lectures','Read notes','Understand concepts','Complete textbook exercises',
+  'Practice PYQs','Revise formulas','Solve important questions','Take chapter test'
+];
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function dateStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayStr(){ return dateStr(new Date()); }
+function parseDate(s){ const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function formatDate(s){ if(!s) return '—'; const d=parseDate(s); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+function formatDateTime(d){ if(!d) return '—'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) + ' • ' + d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function hexA(hex,a){ const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
+function slugify(name){ return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function nameToColor(name){ let h=0; for(let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h); return 'hsl('+(Math.abs(h)%360)+', 62%, 55%)'; }
+function initials(name){ const p=String(name||'').trim().split(/\s+/); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return (name||'?').substring(0,2).toUpperCase(); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function fa(cls){ return '<i class="fas '+cls+'"></i>'; }
+function isValidUrl(str){ if(!str) return false; try { const u = new URL(str.trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e){ return false; } }
+function tsToDate(ts){ if(!ts) return null; if(typeof ts.toDate === 'function') return ts.toDate(); if(ts.seconds) return new Date(ts.seconds*1000); if(ts instanceof Date) return ts; return null; }
+
+let toastTimer = null;
+function showToast(msg, isError){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.toggle('error', !!isError);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 3400);
+}
+function setSyncStatus(status, text){
+  const el = $('syncStatus'); if(!el) return;
+  el.className = 'sync-status ' + status;
+  const label = text || (status === 'saving' ? 'Loading…' : status === 'error' ? 'Error' : 'Connected');
+  el.querySelector('.sync-text').innerHTML = '<i class="fas ' + (status === 'saving' ? 'fa-spinner fa-spin' : status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud') + '"></i> ' + label;
+}
+
+/* ============================================================
+   STATE
+============================================================ */
+const ADMIN_PWD_KEY = 'hsc_admin_pwd';
+const DEFAULT_ADMIN_PASSWORD = 'admin123'; // <-- CHANGE THIS for production
+const THEME_KEY = 'hsc_admin_theme';
+const AUTO_REFRESH_KEY = 'hsc_admin_autorefresh';
+
+let usersCache = [];       // [{ id, name, state, createdAt, lastUpdated }]
+let statsCache = {};       // { userId: computedStats }
+let libraryCache = [];     // adminLibrary docs
+let userChDataCache = {};  // { userId: { docId: data } } lazy
+
+let currentPage = 'dashboard';
+let selectedUserId = null;
+let charts = {};
+let autoRefreshTimer = null;
+let selectedResourceTargets = null; // used to persist user selection across re-renders
+
+/* ============================================================
+   AUTH GATE
+============================================================ */
+function getAdminPassword(){ try { return localStorage.getItem(ADMIN_PWD_KEY) || DEFAULT_ADMIN_PASSWORD; } catch(e){ return DEFAULT_ADMIN_PASSWORD; } }
+function isAuthed(){ try { return localStorage.getItem('hsc_admin_authed') === '1'; } catch(e){ return false; } }
+function setAuthed(v){ try { if(v) localStorage.setItem('hsc_admin_authed','1'); else localStorage.removeItem('hsc_admin_authed'); } catch(e){} }
+
+function initLogin(){
+  $('loginScreen').style.display = 'flex';
+  $('app').style.display = 'none';
+  $('adminPwd').value = '';
+  $('loginError').style.display = 'none';
+  const hint = $('pwdHint');
+  if (getAdminPassword() !== DEFAULT_ADMIN_PASSWORD) { hint.style.display = 'none'; }
+  else { hint.style.display = 'block'; }
+  setTimeout(()=>$('adminPwd').focus(), 120);
+}
+
+function tryLogin(){
+  const pwd = $('adminPwd').value;
+  if (!pwd) { showLoginError('Please enter a password.'); return; }
+  if (pwd !== getAdminPassword()) { showLoginError('Incorrect password.'); return; }
+  setAuthed(true);
+  openApp();
+}
+function showLoginError(msg){
+  const el = $('loginError');
+  el.style.display = 'block';
+  el.textContent = msg;
+}
+
+async function openApp(){
+  $('loginScreen').style.display = 'none';
+  $('app').style.display = 'block';
+  if (!firebaseReady) {
+    showToast('Firebase failed to load. Check your internet connection.', true);
+    setSyncStatus('error', 'Firebase unavailable');
+    return;
+  }
+  // Sign in anonymously so Firestore reads/writes match the main app's auth model
+  if (auth) {
+    try {
+      await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      if (!auth.currentUser) await auth.signInAnonymously();
+    } catch(e) { console.warn('Anonymous auth failed (continuing):', e); }
+  }
+  await refreshAll();
+  render();
+  startAutoRefresh();
+}
+
+function logout(){
+  stopAutoRefresh();
+  destroyCharts();
+  setAuthed(false);
+  usersCache = []; statsCache = {}; libraryCache = []; userChDataCache = {};
+  selectedUserId = null;
+  if (auth) auth.signOut().catch(()=>{});
+  initLogin();
+}
+
+/* ============================================================
+   DATA LOADING
+============================================================ */
+async function refreshAll(silent){
+  setSyncStatus('saving');
+  try {
+    const snap = await db.collection('users').get();
+    usersCache = snap.docs.map(d => {
+      const data = d.data() || {};
+      return {
+        id: d.id,
+        name: data.name || d.id,
+        state: data.state || {},
+        createdAt: tsToDate(data.createdAt),
+        lastUpdated: tsToDate(data.lastUpdated)
+      };
+    }).sort((a,b) => (a.name||'').localeCompare(b.name||''));
+
+    statsCache = {};
+    usersCache.forEach(u => { statsCache[u.id] = computeUserStats(u.state); });
+
+    try {
+      const lsnap = await db.collection('adminLibrary').get();
+      libraryCache = lsnap.docs.map(d => {
+        const data = d.data() || {};
+        return {
+          id: d.id,
+          subjectId: data.subjectId,
+          chapterIndex: data.chapterIndex,
+          chapterTitle: data.chapterTitle,
+          resource: data.resource,
+          pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
+          createdAt: tsToDate(data.createdAt)
+        };
+      }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
+    } catch(e) { console.warn('Library load failed:', e); libraryCache = []; }
+
+    userChDataCache = {};
+    setSyncStatus('saved', 'Connected');
+    if (!silent) showToast('Data refreshed');
+  } catch(e) {
+    console.error('Refresh failed:', e);
+    setSyncStatus('error', 'Load failed');
+    showToast('Failed to load data: ' + (e.message || e), true);
+  }
+}
+
+function startAutoRefresh(){
+  stopAutoRefresh();
+  let ms = 0;
+  try { ms = Number(localStorage.getItem(AUTO_REFRESH_KEY)) || 0; } catch(e){}
+  if (!ms || ms < 15000) return;
+  autoRefreshTimer = setInterval(() => {
+    if (document.visibilityState === 'visible' && (currentPage === 'dashboard' || currentPage === 'users')) {
+      refreshAll(true).then(()=>render());
+    }
+  }, ms);
+}
+function stopAutoRefresh(){ if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; } }
+
+/* ============================================================
+   STATS COMPUTATION
+============================================================ */
+function computeStreak(logs){
+  const dates = new Set((logs||[]).filter(l => Number(l.hours) > 0).map(l => l.date));
+  if (!dates.size) return 0;
+  let cur = 0;
+  let d = new Date(); d.setHours(0,0,0,0);
+  if (!dates.has(dateStr(d))) d = new Date(d.getTime() - 86400000);
+  while (dates.has(dateStr(d))) { cur++; d = new Date(d.getTime() - 86400000); }
+  return cur;
+}
+
+function computeUserStats(state){
+  const chapters = state.chapters || {};
+  let weightSum = 0, total = 0, done = 0, mastered = 0, inProgress = 0, notStarted = 0;
+  const per = {};
+  SUBJECTS.forEach(s => {
+    let w = 0, d = 0, m = 0, inp = 0, ns = 0;
+    s.chapters.forEach((_, i) => {
+      const c = chapters[s.id + ':' + i];
+      const st = (c && c.status) || 0;
+      w += st === 0 ? 0 : st === 1 ? 0.5 : 1;
+      if (st >= 2) d++;
+      if (st === 3) m++;
+      if (st === 1) inp++;
+      if (st === 0) ns++;
+      total++;
+    });
+    weightSum += w; done += d; mastered += m; inProgress += inp; notStarted += ns;
+    per[s.id] = {
+      weight: w, done: d, total: s.chapters.length, mastered: m, inProgress: inp, notStarted: ns,
+      pct: s.chapters.length ? (w / s.chapters.length) * 100 : 0
+    };
+  });
+
+  const logs = state.logs || [];
+  let totalHours = 0, weekHours = 0, monthHours = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tStr = dateStr(today);
+  const weekStart = dateStr(new Date(today.getTime() - 6*86400000));
+  const monthStart = dateStr(new Date(today.getTime() - 29*86400000));
+  logs.forEach(l => {
+    const h = Number(l.hours) || 0;
+    if (h <= 0) return;
+    totalHours += h;
+    if (l.date >= weekStart && l.date <= tStr) weekHours += h;
+    if (l.date >= monthStart && l.date <= tStr) monthHours += h;
+  });
+
+  const goals = state.goals || [];
+  const goalsDone = goals.filter(g => g.done).length;
+
+  return {
+    progressPct: total ? (weightSum / total) * 100 : 0,
+    done, mastered, inProgress, notStarted,
+    per,
+    totalHours, weekHours, monthHours,
+    streak: computeStreak(logs),
+    goalsDone, goalsTotal: goals.length,
+    achievements: (state.achievements || []).length,
+    logs,
+    studyPlan: state.studyPlan || [],
+    sessionsDone: (state.studyPlan || []).filter(s => s.done).length,
+    sessionsTotal: (state.studyPlan || []).length
+  };
+}
+
+function studyByDate(logs, days){
+  const map = {};
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = days - 1; i >= 0; i--) {
+    map[dateStr(new Date(today.getTime() - i*86400000))] = 0;
+  }
+  (logs || []).forEach(l => {
+    if (map[l.date] !== undefined) map[l.date] += Number(l.hours) || 0;
+  });
+  return map;
+}
+
+/* ============================================================
+   NAVIGATION / RENDER
+============================================================ */
+const NAV_SECTIONS = [
+  { title:'Overview', items:[
+    { id:'dashboard', icon:'fa-chart-pie', label:'Dashboard' },
+    { id:'users',     icon:'fa-users', label:'Users' }
+  ]},
+  { title:'Management', items:[
+    { id:'resources', icon:'fa-cloud-arrow-up', label:'Resources' }
+  ]},
+  { title:'System', items:[
+    { id:'settings', icon:'fa-gear', label:'Settings' }
+  ]}
+];
+
+function buildNav(){
+  $('nav').innerHTML = NAV_SECTIONS.map(sec =>
+    '<div class="nav-section">'+sec.title+'</div>' +
+    sec.items.map(n => '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+'</button>').join('')
+  ).join('');
+  $('nav').querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => navigate(el.dataset.page));
+  });
+}
+
+function updateNav(){
+  const active = currentPage === 'user' ? 'users' : currentPage;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === active);
+  });
+}
+
+function setTopbarTitle(){
+  const titles = { dashboard:'Dashboard', users:'Users', user:'User Details', resources:'Resources', settings:'Settings' };
+  $('topbar-title').textContent = titles[currentPage] || 'Admin';
+}
+
+function navigate(page){
+  currentPage = page;
+  document.body.classList.remove('sidebar-open');
+  render();
+  window.scrollTo(0,0);
+}
+
+function destroyCharts(){
+  Object.keys(charts).forEach(k => { try { charts[k].destroy(); } catch(e){} delete charts[k]; });
+}
+
+function render(){
+  destroyCharts();
+  updateNav();
+  setTopbarTitle();
+  const view = $('view');
+  if (currentPage === 'dashboard') view.innerHTML = dashboardHTML();
+  else if (currentPage === 'users') view.innerHTML = usersHTML();
+  else if (currentPage === 'user') view.innerHTML = userDetailHTML();
+  else if (currentPage === 'resources') view.innerHTML = resourcesHTML();
+  else if (currentPage === 'settings') view.innerHTML = settingsHTML();
+  else view.innerHTML = '<div class="empty">Unknown page</div>';
+
+  if (currentPage === 'dashboard') initDashboardCharts();
+  if (currentPage === 'user') initUserCharts();
+  if (currentPage === 'resources') wireResourcesPage();
+  if (currentPage === 'users') wireUsersPage();
+}
+
+/* ============================================================
+   CHART OPTIONS
+============================================================ */
+function chartColors(){
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    text: cs.getPropertyValue('--text-dim').trim() || '#9AA3B5',
+    faint: cs.getPropertyValue('--text-faint').trim() || '#697089',
+    grid: cs.getPropertyValue('--border').trim() || 'rgba(255,255,255,0.07)'
+  };
+}
+function baseChartOptions(yTitle, min, max, showLegend){
+  const c = chartColors();
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: !!showLegend,
+        position: 'bottom',
+        labels: { color: c.text, font: { size: 11, family: 'Inter' }, boxWidth: 10, boxHeight: 10, padding: 12, usePointStyle: true }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(16,19,27,0.96)',
+        borderColor: 'rgba(167,139,250,0.4)',
+        borderWidth: 1, padding: 10,
+        titleColor: '#E7EAF0', bodyColor: '#9AA3B5',
+        titleFont: { size: 12, weight: '700' }, bodyFont: { size: 12 }
+      }
+    },
+    scales: {
+      x: { ticks: { color: c.text, font: { size: 11, family: 'Inter' } }, grid: { display: false } },
+      y: {
+        min: min, max: max,
+        title: yTitle ? { display: true, text: yTitle, color: c.faint, font: { size: 10, weight: '700' } } : undefined,
+        ticks: { color: c.text, font: { size: 11, family: 'Inter' } },
+        grid: { color: c.grid }
+      }
+    }
+  };
+}
+
+/* ============================================================
+   DASHBOARD
+============================================================ */
+function dashboardHTML(){
+  if (!usersCache.length) {
+    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">No users yet — data will appear once profiles are created in the app.</div></div></div>' +
+      '<div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users found in the database yet.</div></div>';
+  }
+
+  let totalHours = 0, totalChapters = 0, totalMastered = 0, totalInProgress = 0, totalNotStarted = 0;
+  let sumProgress = 0;
+  const subjectSums = {};
+  SUBJECTS.forEach(s => subjectSums[s.id] = 0);
+
+  usersCache.forEach(u => {
+    const st = statsCache[u.id];
+    if (!st) return;
+    totalHours += st.totalHours;
+    totalChapters += st.done;
+    totalMastered += st.mastered;
+    totalInProgress += st.inProgress;
+    totalNotStarted += st.notStarted;
+    sumProgress += st.progressPct;
+    SUBJECTS.forEach(s => { subjectSums[s.id] += st.per[s.id].pct; });
+  });
+  const avgProgress = usersCache.length ? sumProgress / usersCache.length : 0;
+  const avgSubject = {};
+  SUBJECTS.forEach(s => avgSubject[s.id] = usersCache.length ? subjectSums[s.id] / usersCache.length : 0);
+
+  const totalResources = libraryCache.reduce((sum, e) => sum + (e.pushedTo?.length || 0), 0);
+
+  // Leaderboard
+  const leaderboard = usersCache.map(u => ({
+    name: u.name,
+    pct: statsCache[u.id]?.progressPct || 0,
+    hours: statsCache[u.id]?.totalHours || 0
+  })).sort((a,b) => b.pct - a.pct).slice(0, 10);
+
+  return '<div class="page-head">' +
+    '<div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div>' +
+    '<div class="page-sub">Overview of all ' + usersCache.length + ' registered users</div></div>' +
+    '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '</div>' +
+
+    '<div class="kpi-grid">' +
+      kpiCard('purple','fa-users','Total Users', usersCache.length, 'registered profiles') +
+      kpiCard('blue','fa-clock','Total Study Hours', totalHours.toFixed(1), 'across all users') +
+      kpiCard('teal','fa-gauge-high','Avg Syllabus Progress', avgProgress.toFixed(1) + '%', 'average across users') +
+      kpiCard('green','fa-circle-check','Chapters Completed', totalChapters, 'combined completions') +
+      kpiCard('yellow','fa-star','Chapters Mastered', totalMastered, 'mastery level') +
+      kpiCard('purple','fa-cloud-arrow-up','Resources Pushed', totalResources, libraryCache.length + ' library entries') +
+    '</div>' +
+
+    '<div class="chart-grid">' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-simple')+'Average Progress by Subject</h3></div><div class="chart-box"><canvas id="chart-subjects"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-hours"></canvas></div></div>' +
+    '</div>' +
+
+    '<div class="chart-grid">' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-pie')+'Chapter Status Distribution</h3></div><div class="chart-box"><canvas id="chart-status"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-ranking-star')+'Top Users by Progress</h3></div><div class="chart-box"><canvas id="chart-leaderboard"></canvas></div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3><span class="muted">Click a row to view details</span></div>' +
+      '<div class="table-wrap"><table class="table"><thead><tr>' +
+        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Last Active</th><th></th>' +
+      '</tr></thead><tbody>' +
+      usersCache.map(u => {
+        const st = statsCache[u.id] || {};
+        const last = u.lastUpdated ? formatDateTime(u.lastUpdated) : '—';
+        return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer">' +
+          '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
+          '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
+          '<td><b>'+(st.done||0)+'</b></td>' +
+          '<td><b>'+(st.mastered||0)+'</b></td>' +
+          '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
+          '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
+          '<td class="muted" style="font-size:11.5px">'+esc(last)+'</td>' +
+          '<td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+    '</div>';
+}
+
+function kpiCard(color, icon, label, value, sub){
+  return '<div class="kpi"><div class="kpi-icon '+color+'">'+fa(icon)+'</div>' +
+    '<div class="kpi-value">'+value+'</div>' +
+    '<div class="kpi-label">'+label+'</div>' +
+    (sub ? '<div class="kpi-sub">'+sub+'</div>' : '') + '</div>';
+}
+
+function initDashboardCharts(){
+  if (!usersCache.length) return;
+
+  // 1. Subject averages
+  const subjectCanvas = $('chart-subjects');
+  if (subjectCanvas) {
+    const data = SUBJECTS.map(s => {
+      let sum = 0;
+      usersCache.forEach(u => { sum += (statsCache[u.id]?.per[s.id]?.pct || 0); });
+      return usersCache.length ? +(sum / usersCache.length).toFixed(1) : 0;
+    });
+    charts.subjects = new Chart(subjectCanvas, {
+      type: 'bar',
+      data: {
+        labels: SUBJECTS.map(s => s.name),
+        datasets: [{
+          label: 'Avg Progress %',
+          data: data,
+          backgroundColor: SUBJECTS.map(s => hexA(s.color, 0.7)),
+          borderColor: SUBJECTS.map(s => s.color),
+          borderWidth: 1.5,
+          borderRadius: 8,
+          maxBarThickness: 60
+        }]
+      },
+      options: baseChartOptions('Progress %', 0, 100)
+    });
+  }
+
+  // 2. Study hours last 14 days
+  const hoursCanvas = $('chart-hours');
+  if (hoursCanvas) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const labels = [];
+    const totals = {};
+    for (let i = 13; i >= 0; i--) {
+      const ds = dateStr(new Date(today.getTime() - i*86400000));
+      labels.push(ds.slice(5));
+      totals[ds] = 0;
+    }
+    usersCache.forEach(u => {
+      (statsCache[u.id]?.logs || []).forEach(l => {
+        if (totals[l.date] !== undefined) totals[l.date] += Number(l.hours) || 0;
+      });
+    });
+    const data = Object.keys(totals).map(k => +totals[k].toFixed(2));
+    charts.hours = new Chart(hoursCanvas, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Total hours',
+          data: data,
+          borderColor: '#A78BFA',
+          backgroundColor: 'rgba(167,139,250,0.15)',
+          fill: true, tension: .35, borderWidth: 2.5,
+          pointRadius: 3, pointBackgroundColor: '#A78BFA', pointBorderColor: '#fff', pointBorderWidth: 1.5
+        }]
+      },
+      options: baseChartOptions('Hours', undefined, undefined)
+    });
+  }
+
+  // 3. Status doughnut
+  const statusCanvas = $('chart-status');
+  if (statusCanvas) {
+    let notStarted = 0, inProgress = 0, completed = 0, mastered = 0;
+    usersCache.forEach(u => {
+      const st = statsCache[u.id]; if (!st) return;
+      notStarted += st.notStarted;
+      inProgress += st.inProgress;
+      completed += Math.max(0, st.done - st.mastered);
+      mastered += st.mastered;
+    });
+    charts.status = new Chart(statusCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: ['Not Started', 'In Progress', 'Completed', 'Mastered'],
+        datasets: [{
+          data: [notStarted, inProgress, completed, mastered],
+          backgroundColor: ['rgba(148,163,184,0.7)', 'rgba(251,191,36,0.8)', 'rgba(74,222,128,0.8)', 'rgba(167,139,250,0.85)'],
+          borderColor: 'rgba(0,0,0,0.0)',
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: chartColors().text, font: { size: 11, family: 'Inter' }, boxWidth: 10, boxHeight: 10, padding: 12, usePointStyle: true } },
+          tooltip: { backgroundColor: 'rgba(16,19,27,0.96)', borderColor: 'rgba(167,139,250,0.4)', borderWidth: 1, padding: 10 }
+        }
+      }
+    });
+  }
+
+  // 4. Leaderboard
+  const lbCanvas = $('chart-leaderboard');
+  if (lbCanvas) {
+    const lb = usersCache.map(u => ({ name: u.name, pct: statsCache[u.id]?.progressPct || 0 }))
+      .sort((a,b) => b.pct - a.pct).slice(0, 10);
+    charts.leaderboard = new Chart(lbCanvas, {
+      type: 'bar',
+      data: {
+        labels: lb.map(x => x.name),
+        datasets: [{
+          label: 'Progress %',
+          data: lb.map(x => +x.pct.toFixed(1)),
+          backgroundColor: lb.map((_, i) => i === 0 ? 'rgba(251,191,36,0.85)' : i === 1 ? 'rgba(167,139,250,0.75)' : i === 2 ? 'rgba(96,165,250,0.7)' : 'rgba(45,212,191,0.55)'),
+          borderRadius: 6,
+          maxBarThickness: 24
+        }]
+      },
+      options: Object.assign(baseChartOptions('Progress %', 0, 100), { indexAxis: 'y' })
+    });
+    // Apply to horizontal orientation
+    charts.leaderboard.options.indexAxis = 'y';
+  }
+
+  // wire row clicks
+  document.querySelectorAll('[data-user-row]').forEach(row => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('[data-view-user]')) return;
+      openUser(row.dataset.userRow);
+    });
+  });
+  document.querySelectorAll('[data-view-user]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openUser(btn.dataset.viewUser); });
+  });
+  const csvBtn = $('dashExportCsv');
+  if (csvBtn) csvBtn.addEventListener('click', exportUsersCSV);
+}
+
+function openUser(userId){
+  selectedUserId = userId;
+  currentPage = 'user';
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   USERS PAGE
+============================================================ */
+let usersSort = 'name';
+let usersQuery = '';
+
+function usersHTML(){
+  if (!usersCache.length) {
+    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div><div class="page-sub">No profiles yet</div></div></div>' +
+      '<div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users found in the database.<br>Users can be created from the main app.</div></div>';
+  }
+
+  let list = usersCache.slice();
+  if (usersQuery) {
+    const q = usersQuery.toLowerCase();
+    list = list.filter(u => (u.name || '').toLowerCase().includes(q) || u.id.toLowerCase().includes(q));
+  }
+  if (usersSort === 'name') list.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  else if (usersSort === 'progress') list.sort((a,b) => (statsCache[b.id]?.progressPct || 0) - (statsCache[a.id]?.progressPct || 0));
+  else if (usersSort === 'hours') list.sort((a,b) => (statsCache[b.id]?.totalHours || 0) - (statsCache[a.id]?.totalHours || 0));
+  else if (usersSort === 'lastActive') list.sort((a,b) => (b.lastUpdated?.getTime() || 0) - (a.lastUpdated?.getTime() || 0));
+
+  return '<div class="page-head">' +
+    '<div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div>' +
+    '<div class="page-sub">' + usersCache.length + ' registered profiles</div></div>' +
+    '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="form-row" style="grid-template-columns:1fr 220px">' +
+        '<input type="text" class="input" id="userSearch" placeholder="Search by name or id…" value="'+esc(usersQuery)+'">' +
+        '<select class="input" id="userSort">' +
+          '<option value="name"'+(usersSort==='name'?' selected':'')+'>Sort: Name (A–Z)</option>' +
+          '<option value="progress"'+(usersSort==='progress'?' selected':'')+'>Sort: Progress (high → low)</option>' +
+          '<option value="hours"'+(usersSort==='hours'?' selected':'')+'>Sort: Study hours (high → low)</option>' +
+          '<option value="lastActive"'+(usersSort==='lastActive'?' selected':'')+'>Sort: Last active (recent)</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="table-wrap"><table class="table"><thead><tr>' +
+        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Last Active</th><th>Actions</th>' +
+      '</tr></thead><tbody>' +
+      (list.length ? list.map(u => {
+        const st = statsCache[u.id] || {};
+        return '<tr>' +
+          '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
+          '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
+          '<td><b>'+(st.done||0)+'</b></td>' +
+          '<td><b>'+(st.mastered||0)+'</b></td>' +
+          '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
+          '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
+          '<td><span class="pill green">'+(st.goalsDone||0)+'/'+(st.goalsTotal||0)+'</span></td>' +
+          '<td class="muted" style="font-size:11.5px">'+(u.lastUpdated ? formatDateTime(u.lastUpdated) : '—')+'</td>' +
+          '<td style="white-space:nowrap">' +
+            '<button class="btn sm" data-view-user="'+esc(u.id)+'">View</button> ' +
+            '<button class="btn sm danger" data-delete-user="'+esc(u.id)+'">Delete</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="9"><div class="empty">No users match your search.</div></td></tr>') +
+      '</tbody></table></div>' +
+    '</div>';
+}
+
+function wireUsersPage(){
+  const search = $('userSearch');
+  if (search) {
+    let deb;
+    search.addEventListener('input', () => {
+      clearTimeout(deb);
+      deb = setTimeout(() => { usersQuery = search.value; render(); const s = $('userSearch'); if (s) { s.focus(); s.selectionStart = s.selectionEnd = s.value.length; } }, 200);
+    });
+  }
+  const sortSel = $('userSort');
+  if (sortSel) sortSel.addEventListener('change', () => { usersSort = sortSel.value; render(); });
+  document.querySelectorAll('[data-view-user]').forEach(btn => {
+    btn.addEventListener('click', () => openUser(btn.dataset.viewUser));
+  });
+  document.querySelectorAll('[data-delete-user]').forEach(btn => {
+    btn.addEventListener('click', () => deleteUser(btn.dataset.deleteUser));
+  });
+  const exportBtn = $('usersExportCsv');
+  if (exportBtn) exportBtn.addEventListener('click', exportUsersCSV);
+}
+
+async function deleteUser(userId){
+  const u = usersCache.find(x => x.id === userId);
+  if (!u) return;
+  if (!confirm('Permanently delete user "' + u.name + '"?\n\nThis removes their progress, logs, chapter notes, resources and all related data. This cannot be undone.')) return;
+  if (!confirm('Are you absolutely sure? Last chance — click OK to permanently delete "' + u.name + '".')) return;
+  try {
+    setSyncStatus('saving', 'Deleting…');
+    const sub = await db.collection('users').doc(userId).collection('chapterData').get();
+    let batch = db.batch();
+    let ops = 0;
+    sub.docs.forEach(d => { batch.delete(d.ref); ops++; });
+    batch.delete(db.collection('users').doc(userId)); ops++;
+    if (ops > 0) await batch.commit();
+    showToast('User "' + u.name + '" deleted');
+    await refreshAll(true);
+    render();
+  } catch(e) {
+    console.error(e);
+    showToast('Delete failed: ' + (e.message || e), true);
+    setSyncStatus('error', 'Delete failed');
+  }
+}
+
+/* ============================================================
+   USER DETAIL
+============================================================ */
+function userDetailHTML(){
+  const u = usersCache.find(x => x.id === selectedUserId);
+  if (!u) return '<div class="empty">User not found.</div>';
+  const st = statsCache[u.id] || computeUserStats(u.state);
+
+  return '<a href="#" class="back-link" id="backToUsers">'+fa('fa-arrow-left')+' Back to Users</a>' +
+
+    '<div class="page-head">' +
+      '<div style="display:flex;align-items:center;gap:14px">' +
+        '<div class="user-avatar" style="width:56px;height:56px;border-radius:16px;font-size:20px;background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</div>' +
+        '<div><div class="page-title" style="font-size:22px">'+esc(u.name)+'</div>' +
+        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn" id="exportUserBtn"><i class="fas fa-download"></i> Export JSON</button>' +
+        '<button class="btn danger" id="deleteUserBtn"><i class="fas fa-trash"></i> Delete User</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="kpi-grid">' +
+      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' / '+st.done + ' chapters weighted') +
+      kpiCard('green','fa-circle-check','Chapters Done', st.done, 'of ' + (st.done + st.inProgress + st.notStarted) + ' total') +
+      kpiCard('yellow','fa-star','Mastered', st.mastered, 'at mastery level') +
+      kpiCard('blue','fa-clock','Total Study Hours', st.totalHours.toFixed(1), st.weekHours.toFixed(1) + 'h this week') +
+      kpiCard('teal','fa-fire','Current Streak', st.streak + 'd', 'consecutive study days') +
+      kpiCard('purple','fa-bullseye','Goals Completed', st.goalsDone + '/' + st.goalsTotal, 'daily goals') +
+    '</div>' +
+
+    '<div class="chart-grid">' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-radar')+'Subject Progress</h3></div><div class="chart-box"><canvas id="chart-user-radar"></canvas></div></div>' +
+      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-user-hours"></canvas></div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-book')+'Subject Breakdown</h3></div>' +
+      '<div class="subj-mini-grid">' +
+        SUBJECTS.map(s => {
+          const p = st.per[s.id];
+          return '<div class="subj-mini">' +
+            '<div class="subj-mini-head">' +
+              '<div class="subj-mini-icon" style="background:'+hexA(s.color,0.16)+';color:'+s.color+'">'+fa(s.icon)+'</div>' +
+              '<div class="subj-mini-name">'+s.name+'</div>' +
+              '<div class="subj-mini-pct" style="color:'+s.color+'">'+p.pct.toFixed(0)+'%</div>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:'+p.pct+'%;background:'+s.color+'"></div></div>' +
+            '<div class="subj-mini-meta">'+p.done+' / '+p.total+' done • '+p.mastered+' mastered</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-cloud')+'Chapter Resources</h3><button class="btn sm" id="loadUserResources">'+fa('fa-rotate')+' Load</button></div>' +
+      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore.</div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-calendar-days')+'Recent Study Logs</h3></div>' +
+      (st.logs.length ? st.logs.slice().sort((a,b) => (b.date||'').localeCompare(a.date||'')).slice(0, 15).map(l => {
+        const subj = SUBJECTS.find(s => s.id === l.subject);
+        return '<div class="log-item">' +
+          '<span class="log-date">'+esc(l.date || '')+'</span>' +
+          '<span class="log-hours">'+(Number(l.hours)||0).toFixed(1)+'h</span>' +
+          '<span class="log-subj">'+esc(subj ? subj.name : (l.subject || 'General')) + (l.chapter ? ' — ' + esc(l.chapter) : '') + '</span>' +
+        '</div>';
+      }).join('') : '<div class="empty">No study logs yet.</div>') +
+    '</div>';
+}
+
+function initUserCharts(){
+  const u = usersCache.find(x => x.id === selectedUserId);
+  if (!u) return;
+  const st = statsCache[u.id];
+  if (!st) return;
+
+  const radarCanvas = $('chart-user-radar');
+  if (radarCanvas) {
+    const c = chartColors();
+    charts['user-radar'] = new Chart(radarCanvas, {
+      type: 'radar',
+      data: {
+        labels: SUBJECTS.map(s => s.name),
+        datasets: [{
+          label: 'Progress %',
+          data: SUBJECTS.map(s => +st.per[s.id].pct.toFixed(1)),
+          backgroundColor: 'rgba(167,139,250,0.18)',
+          borderColor: '#A78BFA',
+          borderWidth: 2,
+          pointBackgroundColor: '#A78BFA',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 1.5,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: 'rgba(16,19,27,0.96)', borderColor: 'rgba(167,139,250,0.4)', borderWidth: 1, padding: 10 }
+        },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            angleLines: { color: c.grid },
+            grid: { color: c.grid },
+            pointLabels: { color: c.text, font: { size: 11, family: 'Inter' } },
+            ticks: { display: false, stepSize: 25 }
+          }
+        }
+      }
+    });
+  }
+
+  const hoursCanvas = $('chart-user-hours');
+  if (hoursCanvas) {
+    const map = studyByDate(st.logs, 14);
+    const labels = Object.keys(map).map(k => k.slice(5));
+    const data = Object.values(map).map(v => +v.toFixed(2));
+    charts['user-hours'] = new Chart(hoursCanvas, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Hours',
+          data: data,
+          borderColor: '#2DD4BF',
+          backgroundColor: 'rgba(45,212,191,0.15)',
+          fill: true, tension: .35, borderWidth: 2.5,
+          pointRadius: 3, pointBackgroundColor: '#2DD4BF', pointBorderColor: '#fff', pointBorderWidth: 1.5
+        }]
+      },
+      options: baseChartOptions('Hours', undefined, undefined)
+    });
+  }
+
+  // Buttons
+  const back = $('backToUsers');
+  if (back) back.addEventListener('click', (e) => { e.preventDefault(); navigate('users'); });
+
+  const delBtn = $('deleteUserBtn');
+  if (delBtn) delBtn.addEventListener('click', () => deleteUser(u.id));
+
+  const expBtn = $('exportUserBtn');
+  if (expBtn) expBtn.addEventListener('click', () => {
+    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state });
+  });
+
+  const loadBtn = $('loadUserResources');
+  if (loadBtn) loadBtn.addEventListener('click', () => loadUserResources(u.id));
+}
+
+async function loadUserResources(userId){
+  const area = $('userResourcesArea');
+  if (!area) return;
+  area.innerHTML = '<div class="muted"><i class="fas fa-spinner fa-spin"></i> Loading chapter resources…</div>';
+  try {
+    const snap = await db.collection('users').doc(userId).collection('chapterData').get();
+    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!docs.length) {
+      area.innerHTML = '<div class="empty">No chapter data found for this user yet.</div>';
+      return;
+    }
+    let totalRes = 0, totalNotes = 0, totalTests = 0;
+    const html = docs.map(doc => {
+      const subj = SUBJECTS.find(s => s.id === doc.subjectId);
+      const chapterTitle = subj ? (subj.chapters[doc.chapterIndex] || 'Chapter') : 'Chapter';
+      const resources = Array.isArray(doc.resources) ? doc.resources : [];
+      const notes = Array.isArray(doc.personalNotes) ? doc.personalNotes : [];
+      const tests = Array.isArray(doc.tests) ? doc.tests : [];
+      totalRes += resources.length;
+      totalNotes += notes.length;
+      totalTests += tests.length;
+      const checklistDone = (doc.checklist || []).filter(c => c.done).length;
+      const checklistTotal = (doc.checklist || []).length;
+      return '<div class="card" style="margin-bottom:10px;padding:14px">' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">' +
+          (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '') +
+          '<b style="font-size:13.5px">'+esc(chapterTitle)+'</b>' +
+          '<span class="muted" style="margin-left:auto;font-size:11px">'+checklistDone+'/'+checklistTotal+' checklist • '+resources.length+' resources • '+notes.length+' notes • '+tests.length+' tests</span>' +
+        '</div>' +
+        (resources.length ? resources.map(r => {
+          const cat = RESOURCE_CATEGORIES.find(c => c.id === r.category);
+          return '<div class="res-item">' +
+            '<div class="res-item-icon">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
+            '<div class="res-item-body">' +
+              '<div class="res-item-title">'+esc(r.title || 'Untitled')+'</div>' +
+              '<div class="res-item-meta">'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '') + '</div>' +
+              (r.description ? '<div class="res-item-desc">'+esc(r.description)+'</div>' : '') +
+            '</div>' +
+            (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" class="btn sm">Open</a>' : '') +
+          '</div>';
+        }).join('') : '<div class="muted" style="font-size:12px">No resources in this chapter.</div>') +
+      '</div>';
+    }).join('');
+    area.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<span class="pill purple">'+totalRes+' resources</span>' +
+        '<span class="pill blue">'+totalNotes+' notes</span>' +
+        '<span class="pill green">'+totalTests+' tests</span>' +
+        '<span class="pill teal">'+docs.length+' chapters tracked</span>' +
+      '</div>' + html;
+  } catch(e) {
+    console.error(e);
+    area.innerHTML = '<div class="empty">Failed to load resources: ' + esc(e.message || String(e)) + '</div>';
+  }
+}
+
+/* ============================================================
+   RESOURCES PAGE
+============================================================ */
+function resourcesHTML(){
+  const subjectOptions = SUBJECTS.map(s => '<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');
+  const categoryOptions = RESOURCE_CATEGORIES.map(c => '<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+  const userChecks = usersCache.map(u =>
+    '<label class="user-check"><input type="checkbox" value="'+esc(u.id)+'" data-user-option> <span>'+esc(u.name)+'</span></label>'
+  ).join('');
+
+  return '<div class="page-head">' +
+    '<div><div class="page-title"><div class="page-icon">'+fa('fa-cloud-arrow-up')+'</div>Resources</div>' +
+    '<div class="page-sub">Push resources to all users or a custom selection</div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-plus-circle')+'Push a New Resource</h3></div>' +
+
+      '<div class="form-row">' +
+        '<div><label class="lbl">Subject</label><select class="input" id="resSubject">' + subjectOptions + '</select></div>' +
+        '<div><label class="lbl">Chapter</label><select class="input" id="resChapter"></select></div>' +
+      '</div>' +
+
+      '<div class="form-row">' +
+        '<div><label class="lbl">Title</label><input type="text" class="input" id="resTitle" placeholder="e.g. Chapter Notes PDF" maxlength="120"></div>' +
+        '<div><label class="lbl">Category</label><select class="input" id="resCategory">' + categoryOptions + '</select></div>' +
+      '</div>' +
+
+      '<div class="form-group"><label class="lbl">URL (link to resource)</label><input type="url" class="input" id="resUrl" placeholder="https://drive.google.com/…"></div>' +
+      '<div class="form-group"><label class="lbl">Description (optional)</label><textarea class="input" id="resDesc" placeholder="What is this resource about?" maxlength="500"></textarea></div>' +
+
+      '<div class="form-group">' +
+        '<label class="lbl">Push to</label>' +
+        '<div class="radio-row">' +
+          '<label><input type="radio" name="resTarget" value="all" checked> All users ('+usersCache.length+')</label>' +
+          '<label><input type="radio" name="resTarget" value="select"> Select users</label>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="userSelectWrap" style="display:none">' +
+        '<label class="lbl">Choose users</label>' +
+        (usersCache.length ? '<div class="user-checklist" id="userChecklist">' + userChecks + '</div>' : '<div class="empty" style="padding:16px">No users available.</div>') +
+      '</div>' +
+
+      '<div class="form-actions">' +
+        '<button class="btn" id="resResetBtn"><i class="fas fa-rotate-left"></i> Reset</button>' +
+        '<button class="btn primary" id="pushResourceBtn"><i class="fas fa-rocket"></i> Push Resource</button>' +
+      '</div>' +
+
+      '<div id="pushProgress" style="display:none;margin-top:14px">' +
+        '<div class="progress-track" style="height:9px"><div class="progress-fill" id="pushFill" style="width:0%"></div></div>' +
+        '<div class="muted" id="pushStatus" style="margin-top:8px">Ready</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries</span></div>' +
+      '<div id="libraryArea">' + libraryHTML() + '</div>' +
+    '</div>';
+}
+
+function libraryHTML(){
+  if (!libraryCache.length) {
+    return '<div class="empty">'+fa('fa-box-open')+'<br><br>No resources have been pushed yet.<br>Add one using the form above.</div>';
+  }
+  return '<div class="table-wrap"><table class="table"><thead><tr>' +
+    '<th>Resource</th><th>Subject</th><th>Chapter</th><th>Category</th><th>Pushed To</th><th>Date</th><th>Actions</th>' +
+  '</tr></thead><tbody>' +
+  libraryCache.map(entry => {
+    const subj = SUBJECTS.find(s => s.id === entry.subjectId);
+    const cat = RESOURCE_CATEGORIES.find(c => c.id === entry.resource?.category);
+    return '<tr>' +
+      '<td><b>'+esc(entry.resource?.title || 'Untitled')+'</b>' + (entry.resource?.url ? ' <a href="'+esc(entry.resource.url)+'" target="_blank" rel="noopener" style="font-size:11px">open</a>' : '') + '</td>' +
+      '<td>' + (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '—') + '</td>' +
+      '<td class="muted">'+esc(entry.chapterTitle || '—')+'</td>' +
+      '<td class="muted">'+esc(cat ? cat.name : (entry.resource?.category || '—'))+'</td>' +
+      '<td><span class="pill blue">'+(entry.pushedTo?.length || 0)+' users</span></td>' +
+      '<td class="muted" style="font-size:11.5px">'+(entry.createdAt ? formatDateTime(entry.createdAt) : '—')+'</td>' +
+      '<td><button class="btn sm danger" data-del-library="'+esc(entry.id)+'">Remove</button></td>' +
+    '</tr>';
+  }).join('') +
+  '</tbody></table></div>';
+}
+
+function wireResourcesPage(){
+  const subjSel = $('resSubject');
+  const chSel = $('resChapter');
+  if (subjSel && chSel) {
+    const populate = () => {
+      const subj = SUBJECTS.find(s => s.id === subjSel.value);
+      chSel.innerHTML = subj ? subj.chapters.map((c, i) => '<option value="'+i+'">'+esc(c)+'</option>').join('') : '';
+    };
+    subjSel.addEventListener('change', populate);
+    populate();
+  }
+
+  document.querySelectorAll('input[name="resTarget"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const wrap = $('userSelectWrap');
+      if (!wrap) return;
+      const checked = document.querySelector('input[name="resTarget"]:checked');
+      wrap.style.display = checked && checked.value === 'select' ? 'block' : 'none';
+    });
+  });
+
+  const resetBtn = $('resResetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    $('resTitle').value = '';
+    $('resUrl').value = '';
+    $('resDesc').value = '';
+    $('resSubject').selectedIndex = 0;
+    $('resSubject').dispatchEvent(new Event('change'));
+    $('resCategory').selectedIndex = 0;
+    document.querySelector('input[name="resTarget"][value="all"]').checked = true;
+    $('userSelectWrap').style.display = 'none';
+    document.querySelectorAll('[data-user-option]').forEach(c => c.checked = false);
+    $('pushProgress').style.display = 'none';
+  });
+
+  const pushBtn = $('pushResourceBtn');
+  if (pushBtn) pushBtn.addEventListener('click', pushResource);
+
+  document.querySelectorAll('[data-del-library]').forEach(btn => {
+    btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
+  });
+}
+
+async function pushResource(){
+  const subjId = $('resSubject').value;
+  const chapterIdx = Number($('resChapter').value);
+  const title = $('resTitle').value.trim();
+  const category = $('resCategory').value;
+  const url = $('resUrl').value.trim();
+  const description = $('resDesc').value.trim();
+  const targetRadio = document.querySelector('input[name="resTarget"]:checked');
+  const targetAll = !targetRadio || targetRadio.value === 'all';
+
+  if (!subjId || isNaN(chapterIdx)) return showToast('Please select a subject and chapter.', true);
+  if (!title) return showToast('Please enter a title for the resource.', true);
+  if (!url) return showToast('Please enter a URL for the resource.', true);
+  if (!isValidUrl(url)) return showToast('Please enter a valid http(s) URL.', true);
+
+  let targetUsers;
+  if (targetAll) {
+    targetUsers = usersCache.map(u => u.id);
+  } else {
+    targetUsers = Array.from(document.querySelectorAll('[data-user-option]:checked')).map(c => c.value);
+  }
+  if (!targetUsers.length) return showToast('No users selected.', true);
+
+  const subj = SUBJECTS.find(s => s.id === subjId);
+  const chapterTitle = subj.chapters[chapterIdx];
+
+  const resource = {
+    id: uid(),
+    title: title,
+    category: category,
+    url: url,
+    description: description,
+    addedAt: Date.now(),
+    dateAdded: Date.now(),
+    addedBy: 'admin'
+  };
+
+  const pushBtn = $('pushResourceBtn');
+  const progressWrap = $('pushProgress');
+  const fill = $('pushFill');
+  const status = $('pushStatus');
+  pushBtn.disabled = true;
+  progressWrap.style.display = 'block';
+  fill.style.width = '0%';
+  status.textContent = 'Starting…';
+
+  let succeeded = 0;
+  const failed = [];
+
+  for (let i = 0; i < targetUsers.length; i++) {
+    const userId = targetUsers[i];
+    const userName = usersCache.find(u => u.id === userId)?.name || userId;
+    status.textContent = 'Pushing to ' + userName + ' (' + (i+1) + '/' + targetUsers.length + ')…';
+    try {
+      await pushResourceToUser(userId, subjId, chapterIdx, resource);
+      succeeded++;
+    } catch(e) {
+      console.warn('Push failed for', userId, e);
+      failed.push(userName);
+    }
+    fill.style.width = (((i+1) / targetUsers.length) * 100).toFixed(0) + '%';
+  }
+
+  // Record in admin library
+  try {
+    await db.collection('adminLibrary').add({
+      subjectId: subjId,
+      chapterIndex: chapterIdx,
+      chapterTitle: chapterTitle,
+      resource: resource,
+      pushedTo: targetUsers.filter((_, i) => !failed.includes(usersCache.find(u => u.id === targetUsers[i])?.name || targetUsers[i])),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  } catch(e) {
+    console.warn('Library record failed:', e);
+  }
+
+  status.textContent = 'Done — pushed to ' + succeeded + ' user(s)' + (failed.length ? ', ' + failed.length + ' failed' : '');
+  pushBtn.disabled = false;
+  if (failed.length) {
+    showToast('Pushed to ' + succeeded + ' users. Failed for: ' + failed.join(', '), true);
+  } else {
+    showToast('Resource pushed to ' + succeeded + ' user(s).');
+  }
+  // reset form fields
+  $('resTitle').value = '';
+  $('resUrl').value = '';
+  $('resDesc').value = '';
+  // Reload library list
+  try {
+    const lsnap = await db.collection('adminLibrary').get();
+    libraryCache = lsnap.docs.map(d => {
+      const data = d.data() || {};
+      return {
+        id: d.id,
+        subjectId: data.subjectId,
+        chapterIndex: data.chapterIndex,
+        chapterTitle: data.chapterTitle,
+        resource: data.resource,
+        pushedTo: data.pushedTo || [],
+        createdAt: tsToDate(data.createdAt)
+      };
+    }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
+    const area = $('libraryArea');
+    if (area) {
+      area.innerHTML = libraryHTML();
+      area.querySelectorAll('[data-del-library]').forEach(btn => {
+        btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
+      });
+    }
+  } catch(e) { console.warn(e); }
+}
+
+async function pushResourceToUser(userId, subjId, chapterIdx, resource){
+  const subj = SUBJECTS.find(s => s.id === subjId);
+  if (!subj) throw new Error('Unknown subject');
+  const slug = slugify(subj.chapters[chapterIdx]);
+  const docId = subjId + '_' + slug;
+  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
+  const snap = await ref.get();
+  if (snap.exists) {
+    const data = snap.data() || {};
+    const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
+    // avoid duplicate id (extremely unlikely)
+    if (!resources.some(r => r.id === resource.id)) resources.push(resource);
+    await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
+  } else {
+    // Create full default doc matching the main app's getChapterData()
+    await ref.set({
+      stableId: slug,
+      subjectId: subjId,
+      chapterIndex: chapterIdx,
+      resources: [resource],
+      checklist: DEFAULT_CHECKLIST.map((text, i) => ({ id: 'def_' + i, text: text, done: false, custom: false })),
+      personalNotes: [],
+      tests: [],
+      revisionSchedule: [],
+      updatedAt: Date.now()
+    });
+  }
+}
+
+async function removeLibraryEntry(libraryId){
+  const entry = libraryCache.find(e => e.id === libraryId);
+  if (!entry) return;
+  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource.')) return;
+
+  const progressWrap = $('pushProgress');
+  const fill = $('pushFill');
+  const status = $('pushStatus');
+  if (progressWrap) progressWrap.style.display = 'block';
+  if (fill) fill.style.width = '0%';
+  if (status) status.textContent = 'Removing…';
+
+  let removed = 0;
+  const failed = [];
+  const users = entry.pushedTo || [];
+  for (let i = 0; i < users.length; i++) {
+    const userId = users[i];
+    try {
+      await removeResourceFromUser(userId, entry.subjectId, entry.chapterIndex, entry.resource.id);
+      removed++;
+    } catch(e) {
+      console.warn('Remove failed for', userId, e);
+      failed.push(userId);
+    }
+    if (fill) fill.style.width = (((i+1)/Math.max(1,users.length))*100).toFixed(0) + '%';
+  }
+
+  try {
+    await db.collection('adminLibrary').doc(libraryId).delete();
+  } catch(e) { console.warn(e); }
+
+  libraryCache = libraryCache.filter(e => e.id !== libraryId);
+  const area = $('libraryArea');
+  if (area) {
+    area.innerHTML = libraryHTML();
+    area.querySelectorAll('[data-del-library]').forEach(btn => {
+      btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
+    });
+  }
+  if (status) status.textContent = 'Removed from ' + removed + ' user(s)';
+  showToast('Resource removed from ' + removed + ' user(s)' + (failed.length ? ' (' + failed.length + ' failed)' : ''));
+}
+
+async function removeResourceFromUser(userId, subjId, chapterIdx, resourceId){
+  const subj = SUBJECTS.find(s => s.id === subjId);
+  if (!subj) throw new Error('Unknown subject');
+  const slug = slugify(subj.chapters[chapterIdx]);
+  const docId = subjId + '_' + slug;
+  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
+  const snap = await ref.get();
+  if (!snap.exists) return;
+  const data = snap.data() || {};
+  const resources = (Array.isArray(data.resources) ? data.resources : []).filter(r => r.id !== resourceId);
+  await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
+}
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+function settingsHTML(){
+  let currentRefresh = 0;
+  try { currentRefresh = Number(localStorage.getItem(AUTO_REFRESH_KEY)) || 0; } catch(e){}
+  const isDefaultPwd = getAdminPassword() === DEFAULT_ADMIN_PASSWORD;
+
+  return '<div class="page-head">' +
+    '<div><div class="page-title"><div class="page-icon">'+fa('fa-gear')+'</div>Settings</div>' +
+    '<div class="page-sub">Admin panel configuration</div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-lock')+'Admin Password</h3></div>' +
+      (isDefaultPwd ? '<div class="login-msg error" style="margin-bottom:14px;text-align:left"><i class="fas fa-triangle-exclamation"></i> You are still using the default password. Change it now.</div>' : '') +
+      '<div class="form-row">' +
+        '<div><label class="lbl">New password</label><input type="password" class="input" id="newPwd" placeholder="At least 4 characters"></div>' +
+        '<div><label class="lbl">Confirm password</label><input type="password" class="input" id="newPwd2" placeholder="Repeat new password"></div>' +
+      '</div>' +
+      '<div class="form-actions"><button class="btn primary" id="changePwdBtn"><i class="fas fa-key"></i> Update Password</button></div>' +
+      '<p class="muted" style="margin-top:12px;font-size:11.5px;line-height:1.6">Note: this password only protects the admin UI. Real protection comes from Firestore security rules. For production, secure your rules in Firebase Console.</p>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-rotate')+'Auto Refresh</h3></div>' +
+      '<label class="lbl">Automatically reload user data every…</label>' +
+      '<select class="input" id="autoRefreshSel" style="max-width:280px">' +
+        '<option value="0"'+(currentRefresh===0?' selected':'')+'>Off</option>' +
+        '<option value="30000"'+(currentRefresh===30000?' selected':'')+'>30 seconds</option>' +
+        '<option value="60000"'+(currentRefresh===60000?' selected':'')+'>1 minute</option>' +
+        '<option value="300000"'+(currentRefresh===300000?' selected':'')+'>5 minutes</option>' +
+        '<option value="600000"'+(currentRefresh===600000?' selected':'')+'>10 minutes</option>' +
+      '</select>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-database')+'Data & Maintenance</h3></div>' +
+      '<div style="display:flex;flex-direction:column;gap:10px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
+          '<div><b style="font-size:13.5px">Refresh all data</b><p class="muted">Reload users and library from Firestore.</p></div>' +
+          '<button class="btn" id="refreshAllBtn"><i class="fas fa-rotate"></i> Refresh</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
+          '<div><b style="font-size:13.5px">Export all users (JSON)</b><p class="muted">Download every user\'s full data as a JSON file.</p></div>' +
+          '<button class="btn" id="exportAllJsonBtn"><i class="fas fa-download"></i> Download</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
+          '<div><b style="font-size:13.5px">Export user stats (CSV)</b><p class="muted">A compact spreadsheet of every user\'s progress.</p></div>' +
+          '<button class="btn" id="exportAllCsvBtn"><i class="fas fa-file-csv"></i> Download</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0">' +
+          '<div><b style="font-size:13.5px;color:var(--red)">Sign out</b><p class="muted">Exit the admin panel.</p></div>' +
+          '<button class="btn danger" id="signOutBtn"><i class="fas fa-right-from-bracket"></i> Sign Out</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-circle-info')+'About</h3></div>' +
+      '<p class="muted" style="line-height:1.7;font-size:12.5px">' +
+        'Admin panel for <b>HSC 2027 Study Tracker</b>. This panel reads and writes to the same Firestore project as the student app. ' +
+        'Resources pushed here appear in each student\'s Chapter Hub after they reload the app.' +
+      '</p>' +
+      '<p class="muted" style="line-height:1.7;font-size:12.5px;margin-top:10px">' +
+        '<b>Note:</b> If a student has edited a chapter locally after you push a resource, the cloud version (with your resource) may be overwritten by their next save. ' +
+        'For best results, push resources when users are inactive.' +
+      '</p>' +
+    '</div>';
+}
+
+function wireSettingsPage(){
+  const changeBtn = $('changePwdBtn');
+  if (changeBtn) changeBtn.addEventListener('click', () => {
+    const p1 = $('newPwd').value;
+    const p2 = $('newPwd2').value;
+    if (p1.length < 4) return showToast('Password must be at least 4 characters.', true);
+    if (p1 !== p2) return showToast('Passwords do not match.', true);
+    try { localStorage.setItem(ADMIN_PWD_KEY, p1); } catch(e){}
+    $('newPwd').value = ''; $('newPwd2').value = '';
+    showToast('Admin password updated');
+    render();
+  });
+
+  const autoSel = $('autoRefreshSel');
+  if (autoSel) autoSel.addEventListener('change', () => {
+    try { localStorage.setItem(AUTO_REFRESH_KEY, autoSel.value); } catch(e){}
+    startAutoRefresh();
+    showToast(autoSel.value === '0' ? 'Auto-refresh disabled' : 'Auto-refresh updated');
+  });
+
+  const refreshBtn = $('refreshAllBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', async () => {
+    refreshBtn.disabled = true;
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing…';
+    await refreshAll(true);
+    render();
+  });
+
+  const exportJsonBtn = $('exportAllJsonBtn');
+  if (exportJsonBtn) exportJsonBtn.addEventListener('click', () => {
+    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache);
+  });
+
+  const exportCsvBtn = $('exportAllCsvBtn');
+  if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportUsersCSV);
+
+  const signOutBtn = $('signOutBtn');
+  if (signOutBtn) signOutBtn.addEventListener('click', () => { if (confirm('Sign out of the admin panel?')) logout(); });
+}
+
+/* ============================================================
+   EXPORTS
+============================================================ */
+function downloadBlob(filename, content, mime){
+  const blob = new Blob([content], { type: mime || 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 100);
+}
+function downloadJSON(filename, data){
+  downloadBlob(filename, JSON.stringify(data, null, 2), 'application/json');
+}
+function exportUsersCSV(){
+  if (!usersCache.length) { showToast('No users to export.', true); return; }
+  const rows = [['Name','User ID','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
+  usersCache.forEach(u => {
+    const st = statsCache[u.id] || {};
+    rows.push([
+      u.name, u.id,
+      (st.progressPct || 0).toFixed(1),
+      st.done || 0, st.mastered || 0, st.inProgress || 0, st.notStarted || 0,
+      (st.totalHours || 0).toFixed(1),
+      (st.weekHours || 0).toFixed(1),
+      st.streak || 0,
+      st.goalsDone || 0, st.goalsTotal || 0,
+      st.achievements || 0,
+      u.lastUpdated ? u.lastUpdated.toISOString() : ''
+    ]);
+  });
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  downloadBlob('hsc-users-' + todayStr() + '.csv', csv, 'text/csv');
+  showToast('CSV exported');
+}
+
+/* ============================================================
+   THEME
+============================================================ */
+function applyTheme(){
+  let t = 'dark';
+  try { t = localStorage.getItem(THEME_KEY) || 'dark'; } catch(e){}
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = $('themeBtn');
+  if (btn) btn.innerHTML = t === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  applyTheme();
+  // rebuild charts with new colors
+  if (currentPage === 'dashboard' || currentPage === 'user') {
+    destroyCharts();
+    if (currentPage === 'dashboard') initDashboardCharts();
+    else if (currentPage === 'user') initUserCharts();
+  }
+}
+
+/* ============================================================
+   BOOT
+============================================================ */
+function boot(){
+  applyTheme();
+  buildNav();
+
+  // event listeners
+  $('loginBtn').addEventListener('click', tryLogin);
+  $('adminPwd').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+  $('logoutBtn').addEventListener('click', () => { if (confirm('Sign out of the admin panel?')) logout(); });
+  $('themeBtn').addEventListener('click', toggleTheme);
+  $('refreshBtn').addEventListener('click', async () => {
+    const btn = $('refreshBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    await refreshAll(true);
+    render();
+  });
+  $('hamburger').addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
+  $('scrim').addEventListener('click', () => document.body.classList.remove('sidebar-open'));
+
+  if (isAuthed()) {
+    openApp();
+  } else {
+    initLogin();
+  }
+}
+
+boot();
+
+})();
+</script>
+</body>
+</html>
