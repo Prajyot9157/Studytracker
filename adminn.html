@@ -204,7 +204,7 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .res-item-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(167,139,250,0.14);color:#A78BFA;flex-shrink:0}
 .res-item-body{flex:1;min-width:0}
 .res-item-title{font-size:13.5px;font-weight:700;margin-bottom:2px;word-break:break-word}
-.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600}
+.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .res-item-desc{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.5;word-break:break-word}
 
 /* LOG LIST */
@@ -212,6 +212,10 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .log-date{font-weight:700;min-width:90px;color:var(--text)}
 .log-hours{font-weight:800;color:var(--accent);min-width:50px}
 .log-subj{color:var(--text-dim);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* PASSWORD CODE */
+.pwd-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--glass-2);padding:3px 8px;border-radius:6px;border:1px solid var(--border);display:inline-block;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.pwd-code.big{font-size:13px;padding:5px 10px;max-width:none}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -381,6 +385,29 @@ function fa(cls){ return '<i class="fas '+cls+'"></i>'; }
 function isValidUrl(str){ if(!str) return false; try { const u = new URL(str.trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e){ return false; } }
 function tsToDate(ts){ if(!ts) return null; if(typeof ts.toDate === 'function') return ts.toDate(); if(ts.seconds) return new Date(ts.seconds*1000); if(ts instanceof Date) return ts; return null; }
 
+/* Extract user's password from wherever it lives in the Firestore user doc.
+   Checks common field names at root level and inside state/profile. */
+function getUserPassword(u){
+  if (!u) return '—';
+  const candidates = [
+    u.raw && u.raw.password,
+    u.raw && u.raw.pin,
+    u.raw && u.raw.passcode,
+    u.raw && u.raw.pwd,
+    u.raw && u.raw.pass,
+    u.state && u.state.password,
+    u.state && u.state.pin,
+    u.state && u.state.passcode,
+    u.state && u.state.pwd,
+    u.state && u.state.profile && u.state.profile.password,
+    u.state && u.state.profile && u.state.profile.pin
+  ];
+  for (const c of candidates) {
+    if (c !== undefined && c !== null && String(c).length > 0) return String(c);
+  }
+  return '—';
+}
+
 let toastTimer = null;
 function showToast(msg, isError){
   const el = $('toast');
@@ -396,6 +423,18 @@ function setSyncStatus(status, text){
   const label = text || (status === 'saving' ? 'Loading…' : status === 'error' ? 'Error' : 'Connected');
   el.querySelector('.sync-text').innerHTML = '<i class="fas ' + (status === 'saving' ? 'fa-spinner fa-spin' : status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud') + '"></i> ' + label;
 }
+async function copyText(text){
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    showToast('Copied to clipboard');
+  } catch(e) { showToast('Copy failed', true); }
+}
 
 /* ============================================================
    STATE
@@ -405,7 +444,7 @@ const DEFAULT_ADMIN_PASSWORD = 'admin123'; // <-- CHANGE THIS for production
 const THEME_KEY = 'hsc_admin_theme';
 const AUTO_REFRESH_KEY = 'hsc_admin_autorefresh';
 
-let usersCache = [];       // [{ id, name, state, createdAt, lastUpdated }]
+let usersCache = [];       // [{ id, name, state, createdAt, lastUpdated, raw }]
 let statsCache = {};       // { userId: computedStats }
 let libraryCache = [];     // adminLibrary docs
 let userChDataCache = {};  // { userId: { docId: data } } lazy
@@ -414,7 +453,6 @@ let currentPage = 'dashboard';
 let selectedUserId = null;
 let charts = {};
 let autoRefreshTimer = null;
-let selectedResourceTargets = null; // used to persist user selection across re-renders
 
 /* ============================================================
    AUTH GATE
@@ -455,7 +493,6 @@ async function openApp(){
     setSyncStatus('error', 'Firebase unavailable');
     return;
   }
-  // Sign in anonymously so Firestore reads/writes match the main app's auth model
   if (auth) {
     try {
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
@@ -491,7 +528,8 @@ async function refreshAll(silent){
         name: data.name || d.id,
         state: data.state || {},
         createdAt: tsToDate(data.createdAt),
-        lastUpdated: tsToDate(data.lastUpdated)
+        lastUpdated: tsToDate(data.lastUpdated),
+        raw: data
       };
     }).sort((a,b) => (a.name||'').localeCompare(b.name||''));
 
@@ -682,6 +720,17 @@ function render(){
   if (currentPage === 'user') initUserCharts();
   if (currentPage === 'resources') wireResourcesPage();
   if (currentPage === 'users') wireUsersPage();
+  if (currentPage === 'settings') wireSettingsPage();
+
+  // Global copy-password wiring for any element with [data-copy-pwd]
+  document.querySelectorAll('[data-copy-pwd]').forEach(btn => {
+    if (btn.dataset.copyWired) return;
+    btn.dataset.copyWired = '1';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      copyText(btn.dataset.copyPwd);
+    });
+  });
 }
 
 /* ============================================================
@@ -752,22 +801,16 @@ function dashboardHTML(){
     SUBJECTS.forEach(s => { subjectSums[s.id] += st.per[s.id].pct; });
   });
   const avgProgress = usersCache.length ? sumProgress / usersCache.length : 0;
-  const avgSubject = {};
-  SUBJECTS.forEach(s => avgSubject[s.id] = usersCache.length ? subjectSums[s.id] / usersCache.length : 0);
 
   const totalResources = libraryCache.reduce((sum, e) => sum + (e.pushedTo?.length || 0), 0);
-
-  // Leaderboard
-  const leaderboard = usersCache.map(u => ({
-    name: u.name,
-    pct: statsCache[u.id]?.progressPct || 0,
-    hours: statsCache[u.id]?.totalHours || 0
-  })).sort((a,b) => b.pct - a.pct).slice(0, 10);
 
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div>' +
     '<div class="page-sub">Overview of all ' + usersCache.length + ' registered users</div></div>' +
-    '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn" id="dashSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
+      '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '</div>' +
     '</div>' +
 
     '<div class="kpi-grid">' +
@@ -792,11 +835,12 @@ function dashboardHTML(){
     '<div class="card">' +
       '<div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3><span class="muted">Click a row to view details</span></div>' +
       '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Last Active</th><th></th>' +
+        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Password</th><th>Last Active</th><th></th>' +
       '</tr></thead><tbody>' +
       usersCache.map(u => {
         const st = statsCache[u.id] || {};
         const last = u.lastUpdated ? formatDateTime(u.lastUpdated) : '—';
+        const pwd = getUserPassword(u);
         return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer">' +
           '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
@@ -804,6 +848,7 @@ function dashboardHTML(){
           '<td><b>'+(st.mastered||0)+'</b></td>' +
           '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
           '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
+          '<td><span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span></td>' +
           '<td class="muted" style="font-size:11.5px">'+esc(last)+'</td>' +
           '<td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td>' +
         '</tr>';
@@ -822,7 +867,6 @@ function kpiCard(color, icon, label, value, sub){
 function initDashboardCharts(){
   if (!usersCache.length) return;
 
-  // 1. Subject averages
   const subjectCanvas = $('chart-subjects');
   if (subjectCanvas) {
     const data = SUBJECTS.map(s => {
@@ -848,7 +892,6 @@ function initDashboardCharts(){
     });
   }
 
-  // 2. Study hours last 14 days
   const hoursCanvas = $('chart-hours');
   if (hoursCanvas) {
     const today = new Date(); today.setHours(0,0,0,0);
@@ -882,7 +925,6 @@ function initDashboardCharts(){
     });
   }
 
-  // 3. Status doughnut
   const statusCanvas = $('chart-status');
   if (statusCanvas) {
     let notStarted = 0, inProgress = 0, completed = 0, mastered = 0;
@@ -916,7 +958,6 @@ function initDashboardCharts(){
     });
   }
 
-  // 4. Leaderboard
   const lbCanvas = $('chart-leaderboard');
   if (lbCanvas) {
     const lb = usersCache.map(u => ({ name: u.name, pct: statsCache[u.id]?.progressPct || 0 }))
@@ -935,11 +976,9 @@ function initDashboardCharts(){
       },
       options: Object.assign(baseChartOptions('Progress %', 0, 100), { indexAxis: 'y' })
     });
-    // Apply to horizontal orientation
     charts.leaderboard.options.indexAxis = 'y';
   }
 
-  // wire row clicks
   document.querySelectorAll('[data-user-row]').forEach(row => {
     row.addEventListener('click', (e) => {
       if (e.target.closest('[data-view-user]')) return;
@@ -951,6 +990,8 @@ function initDashboardCharts(){
   });
   const csvBtn = $('dashExportCsv');
   if (csvBtn) csvBtn.addEventListener('click', exportUsersCSV);
+  const syncBtn = $('dashSyncBtn');
+  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
 }
 
 function openUser(userId){
@@ -985,7 +1026,10 @@ function usersHTML(){
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div>' +
     '<div class="page-sub">' + usersCache.length + ' registered profiles</div></div>' +
-    '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn" id="syncAllUsersBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
+      '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
+    '</div>' +
     '</div>' +
 
     '<div class="card">' +
@@ -998,11 +1042,16 @@ function usersHTML(){
           '<option value="lastActive"'+(usersSort==='lastActive'?' selected':'')+'>Sort: Last active (recent)</option>' +
         '</select>' +
       '</div>' +
+      '<div id="syncProgress" style="display:none;margin:10px 0 14px">' +
+        '<div class="progress-track" style="height:9px"><div class="progress-fill" id="syncFill" style="width:0%"></div></div>' +
+        '<div class="muted" id="syncStatus" style="margin-top:8px">Ready</div>' +
+      '</div>' +
       '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Last Active</th><th>Actions</th>' +
+        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Password</th><th>Last Active</th><th>Actions</th>' +
       '</tr></thead><tbody>' +
       (list.length ? list.map(u => {
         const st = statsCache[u.id] || {};
+        const pwd = getUserPassword(u);
         return '<tr>' +
           '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
@@ -1011,13 +1060,18 @@ function usersHTML(){
           '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
           '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
           '<td><span class="pill green">'+(st.goalsDone||0)+'/'+(st.goalsTotal||0)+'</span></td>' +
+          '<td><div style="display:flex;align-items:center;gap:5px">' +
+            '<span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span>' +
+            (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
+          '</div></td>' +
           '<td class="muted" style="font-size:11.5px">'+(u.lastUpdated ? formatDateTime(u.lastUpdated) : '—')+'</td>' +
           '<td style="white-space:nowrap">' +
             '<button class="btn sm" data-view-user="'+esc(u.id)+'">View</button> ' +
+            '<button class="btn sm" data-sync-user="'+esc(u.id)+'" title="Sync admin resources to this user"><i class="fas fa-arrows-rotate"></i></button> ' +
             '<button class="btn sm danger" data-delete-user="'+esc(u.id)+'">Delete</button>' +
           '</td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="9"><div class="empty">No users match your search.</div></td></tr>') +
+      }).join('') : '<tr><td colspan="10"><div class="empty">No users match your search.</div></td></tr>') +
       '</tbody></table></div>' +
     '</div>';
 }
@@ -1039,8 +1093,13 @@ function wireUsersPage(){
   document.querySelectorAll('[data-delete-user]').forEach(btn => {
     btn.addEventListener('click', () => deleteUser(btn.dataset.deleteUser));
   });
+  document.querySelectorAll('[data-sync-user]').forEach(btn => {
+    btn.addEventListener('click', () => syncOneUser(btn.dataset.syncUser));
+  });
   const exportBtn = $('usersExportCsv');
   if (exportBtn) exportBtn.addEventListener('click', exportUsersCSV);
+  const syncAllBtn = $('syncAllUsersBtn');
+  if (syncAllBtn) syncAllBtn.addEventListener('click', () => runSyncAllUsers(syncAllBtn, 'syncProgress', 'syncFill', 'syncStatus'));
 }
 
 async function deleteUser(userId){
@@ -1067,12 +1126,180 @@ async function deleteUser(userId){
 }
 
 /* ============================================================
+   SYNC: push every adminLibrary entry to users.
+   Only touches admin-pushed resources (addedBy:'admin' or matching id).
+   Never removes user-created resources.
+============================================================ */
+async function syncResourceToUser(userId, entry){
+  const subj = SUBJECTS.find(s => s.id === entry.subjectId);
+  if (!subj) return 'skipped';
+  const chapterTitle = subj.chapters[entry.chapterIndex];
+  if (!chapterTitle) return 'skipped';
+  const resource = entry.resource;
+  if (!resource || !resource.id) return 'skipped';
+
+  const slug = slugify(chapterTitle);
+  const docId = entry.subjectId + '_' + slug;
+  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
+  const snap = await ref.get();
+
+  const stampResource = Object.assign({}, resource, { addedBy: 'admin' });
+
+  if (snap.exists) {
+    const data = snap.data() || {};
+    const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
+    const idx = resources.findIndex(r => r.id === resource.id);
+    if (idx >= 0) {
+      const cur = resources[idx];
+      const changed = cur.title !== resource.title
+        || cur.url !== resource.url
+        || (cur.description || '') !== (resource.description || '')
+        || cur.category !== resource.category
+        || cur.addedBy !== 'admin';
+      if (changed) {
+        resources[idx] = Object.assign({}, cur, {
+          title: resource.title,
+          url: resource.url,
+          description: resource.description || '',
+          category: resource.category,
+          addedBy: 'admin'
+        });
+        await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
+        return 'updated';
+      }
+      return 'skipped';
+    }
+    // Not found by id — avoid duplicating a resource with same title+url
+    const dup = resources.some(r => r.title === resource.title && r.url === resource.url);
+    if (dup) return 'skipped';
+    resources.push(stampResource);
+    await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
+    return 'added';
+  } else {
+    await ref.set({
+      stableId: slug,
+      subjectId: entry.subjectId,
+      chapterIndex: entry.chapterIndex,
+      resources: [stampResource],
+      checklist: DEFAULT_CHECKLIST.map((text, i) => ({ id: 'def_' + i, text: text, done: false, custom: false })),
+      personalNotes: [],
+      tests: [],
+      revisionSchedule: [],
+      updatedAt: Date.now()
+    });
+    return 'added';
+  }
+}
+
+async function runSyncAllUsers(btn, progressId, fillId, statusId){
+  if (!usersCache.length) return showToast('No users to sync.', true);
+  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
+
+  const confirmMsg = 'Sync ' + libraryCache.length + ' admin resource(s) to all ' + usersCache.length + ' user(s)?\n\n'
+    + '• Only admin-pushed resources are synced\n'
+    + '• User-created resources are NOT modified\n'
+    + '• Missing admin resources are added to each user\n'
+    + '• Existing admin resources are updated if they changed';
+  if (!confirm(confirmMsg)) return;
+
+  if (btn) btn.disabled = true;
+  const progressWrap = progressId ? $(progressId) : null;
+  const fill = fillId ? $(fillId) : null;
+  const status = statusId ? $(statusId) : null;
+  if (progressWrap) progressWrap.style.display = 'block';
+  if (fill) fill.style.width = '0%';
+  if (status) status.textContent = 'Syncing…';
+
+  const totalOps = libraryCache.length * usersCache.length;
+  let done = 0, added = 0, updated = 0, skipped = 0, failed = 0;
+  const allUserIds = usersCache.map(u => u.id);
+
+  // Track per-entry outcome so we can update pushedTo accurately
+  const entryOutcomes = {};
+
+  for (const entry of libraryCache) {
+    entryOutcomes[entry.id] = { added: 0, updated: 0, skipped: 0, failed: 0, succeededUserIds: [] };
+    for (const user of usersCache) {
+      try {
+        const result = await syncResourceToUser(user.id, entry);
+        if (result === 'added') { added++; entryOutcomes[entry.id].added++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
+        else if (result === 'updated') { updated++; entryOutcomes[entry.id].updated++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
+        else { skipped++; entryOutcomes[entry.id].skipped++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
+      } catch(e) {
+        console.warn('Sync failed for', user.id, entry.id, e);
+        failed++; entryOutcomes[entry.id].failed++;
+      }
+      done++;
+      if (fill) fill.style.width = ((done/totalOps)*100).toFixed(0) + '%';
+      if (status) status.textContent = 'Syncing… ' + done + '/' + totalOps + ' — ' + (entry.chapterTitle || entry.subjectId);
+    }
+  }
+
+  // Update pushedTo to include all users who now have the resource
+  for (const entry of libraryCache) {
+    const oc = entryOutcomes[entry.id];
+    if (!oc) continue;
+    const merged = Array.from(new Set([].concat(entry.pushedTo || [], oc.succeededUserIds)));
+    if (merged.length === allUserIds.length || oc.succeededUserIds.length > 0) {
+      try {
+        await db.collection('adminLibrary').doc(entry.id).update({ pushedTo: merged });
+      } catch(e) { console.warn('pushedTo update failed:', entry.id, e); }
+    }
+  }
+
+  if (status) status.textContent = 'Sync complete — ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already current' + (failed ? ', ' + failed + ' failed' : '');
+  if (btn) btn.disabled = false;
+  showToast('Sync complete: ' + added + ' added, ' + updated + ' updated across users.');
+
+  // Refresh library + stats quietly
+  try {
+    const lsnap = await db.collection('adminLibrary').get();
+    libraryCache = lsnap.docs.map(d => {
+      const data = d.data() || {};
+      return {
+        id: d.id,
+        subjectId: data.subjectId,
+        chapterIndex: data.chapterIndex,
+        chapterTitle: data.chapterTitle,
+        resource: data.resource,
+        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
+        createdAt: tsToDate(data.createdAt)
+      };
+    }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
+  } catch(e) { console.warn(e); }
+}
+
+async function syncOneUser(userId){
+  const user = usersCache.find(u => u.id === userId);
+  if (!user) return;
+  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
+  if (!confirm('Sync all ' + libraryCache.length + ' admin resource(s) to "' + user.name + '"?\n\nOnly admin-pushed resources are touched. User-created resources stay intact.')) return;
+
+  showToast('Syncing "' + user.name + '"…');
+  let added = 0, updated = 0, skipped = 0, failed = 0;
+  for (const entry of libraryCache) {
+    try {
+      const r = await syncResourceToUser(userId, entry);
+      if (r === 'added') added++;
+      else if (r === 'updated') updated++;
+      else skipped++;
+    } catch(e) { failed++; console.warn(e); }
+  }
+  showToast('Synced "' + user.name + '": ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already present' + (failed ? ', ' + failed + ' failed' : ''));
+}
+
+async function syncOneUserFromDetail(userId){
+  return syncOneUser(userId);
+}
+
+/* ============================================================
    USER DETAIL
 ============================================================ */
 function userDetailHTML(){
   const u = usersCache.find(x => x.id === selectedUserId);
   if (!u) return '<div class="empty">User not found.</div>';
   const st = statsCache[u.id] || computeUserStats(u.state);
+  const pwd = getUserPassword(u);
 
   return '<a href="#" class="back-link" id="backToUsers">'+fa('fa-arrow-left')+' Back to Users</a>' +
 
@@ -1080,16 +1307,23 @@ function userDetailHTML(){
       '<div style="display:flex;align-items:center;gap:14px">' +
         '<div class="user-avatar" style="width:56px;height:56px;border-radius:16px;font-size:20px;background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</div>' +
         '<div><div class="page-title" style="font-size:22px">'+esc(u.name)+'</div>' +
-        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div></div>' +
+        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div>' +
+        '<div class="page-sub" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<b>Password:</b>' +
+          '<code class="pwd-code big" id="userPwdDisplay" title="'+esc(pwd)+'">'+esc(pwd)+'</code>' +
+          (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
+          '<span class="muted" style="font-size:11px">User ID: '+esc(u.id)+'</span>' +
+        '</div></div>' +
       '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn" id="syncUserBtn"><i class="fas fa-arrows-rotate"></i> Sync Admin Resources</button>' +
         '<button class="btn" id="exportUserBtn"><i class="fas fa-download"></i> Export JSON</button>' +
         '<button class="btn danger" id="deleteUserBtn"><i class="fas fa-trash"></i> Delete User</button>' +
       '</div>' +
     '</div>' +
 
     '<div class="kpi-grid">' +
-      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' / '+st.done + ' chapters weighted') +
+      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' chapters weighted') +
       kpiCard('green','fa-circle-check','Chapters Done', st.done, 'of ' + (st.done + st.inProgress + st.notStarted) + ' total') +
       kpiCard('yellow','fa-star','Mastered', st.mastered, 'at mastery level') +
       kpiCard('blue','fa-clock','Total Study Hours', st.totalHours.toFixed(1), st.weekHours.toFixed(1) + 'h this week') +
@@ -1122,7 +1356,7 @@ function userDetailHTML(){
 
     '<div class="card">' +
       '<div class="card-head"><h3>'+fa('fa-cloud')+'Chapter Resources</h3><button class="btn sm" id="loadUserResources">'+fa('fa-rotate')+' Load</button></div>' +
-      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore.</div></div>' +
+      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore. Admin-pushed resources are marked with a purple badge.</div></div>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1204,7 +1438,6 @@ function initUserCharts(){
     });
   }
 
-  // Buttons
   const back = $('backToUsers');
   if (back) back.addEventListener('click', (e) => { e.preventDefault(); navigate('users'); });
 
@@ -1213,11 +1446,14 @@ function initUserCharts(){
 
   const expBtn = $('exportUserBtn');
   if (expBtn) expBtn.addEventListener('click', () => {
-    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state });
+    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state, raw: u.raw });
   });
 
   const loadBtn = $('loadUserResources');
   if (loadBtn) loadBtn.addEventListener('click', () => loadUserResources(u.id));
+
+  const syncBtn = $('syncUserBtn');
+  if (syncBtn) syncBtn.addEventListener('click', () => syncOneUser(u.id));
 }
 
 async function loadUserResources(userId){
@@ -1231,14 +1467,16 @@ async function loadUserResources(userId){
       area.innerHTML = '<div class="empty">No chapter data found for this user yet.</div>';
       return;
     }
-    let totalRes = 0, totalNotes = 0, totalTests = 0;
+    let totalRes = 0, totalAdmin = 0, totalNotes = 0, totalTests = 0;
     const html = docs.map(doc => {
       const subj = SUBJECTS.find(s => s.id === doc.subjectId);
       const chapterTitle = subj ? (subj.chapters[doc.chapterIndex] || 'Chapter') : 'Chapter';
       const resources = Array.isArray(doc.resources) ? doc.resources : [];
       const notes = Array.isArray(doc.personalNotes) ? doc.personalNotes : [];
       const tests = Array.isArray(doc.tests) ? doc.tests : [];
+      const adminCount = resources.filter(r => r.addedBy === 'admin').length;
       totalRes += resources.length;
+      totalAdmin += adminCount;
       totalNotes += notes.length;
       totalTests += tests.length;
       const checklistDone = (doc.checklist || []).filter(c => c.done).length;
@@ -1247,15 +1485,20 @@ async function loadUserResources(userId){
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">' +
           (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '') +
           '<b style="font-size:13.5px">'+esc(chapterTitle)+'</b>' +
+          (adminCount ? '<span class="pill purple" style="font-size:10px">'+adminCount+' admin</span>' : '') +
           '<span class="muted" style="margin-left:auto;font-size:11px">'+checklistDone+'/'+checklistTotal+' checklist • '+resources.length+' resources • '+notes.length+' notes • '+tests.length+' tests</span>' +
         '</div>' +
         (resources.length ? resources.map(r => {
           const cat = RESOURCE_CATEGORIES.find(c => c.id === r.category);
+          const isAdmin = r.addedBy === 'admin';
           return '<div class="res-item">' +
-            '<div class="res-item-icon">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
+            '<div class="res-item-icon" style="'+(isAdmin?'':'background:rgba(96,165,250,0.14);color:#60A5FA')+'">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
             '<div class="res-item-body">' +
               '<div class="res-item-title">'+esc(r.title || 'Untitled')+'</div>' +
-              '<div class="res-item-meta">'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '') + '</div>' +
+              '<div class="res-item-meta">' +
+                (isAdmin ? '<span class="pill purple" style="font-size:9.5px">Admin</span>' : '<span class="pill blue" style="font-size:9.5px">User</span>') +
+                '<span>'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '')+'</span>' +
+              '</div>' +
               (r.description ? '<div class="res-item-desc">'+esc(r.description)+'</div>' : '') +
             '</div>' +
             (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" class="btn sm">Open</a>' : '') +
@@ -1264,10 +1507,11 @@ async function loadUserResources(userId){
       '</div>';
     }).join('');
     area.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
-        '<span class="pill purple">'+totalRes+' resources</span>' +
-        '<span class="pill blue">'+totalNotes+' notes</span>' +
+        '<span class="pill purple">'+totalAdmin+' admin resources</span>' +
+        '<span class="pill blue">'+(totalRes - totalAdmin)+' user resources</span>' +
+        '<span class="pill teal">'+totalNotes+' notes</span>' +
         '<span class="pill green">'+totalTests+' tests</span>' +
-        '<span class="pill teal">'+docs.length+' chapters tracked</span>' +
+        '<span class="pill">'+docs.length+' chapters tracked</span>' +
       '</div>' + html;
   } catch(e) {
     console.error(e);
@@ -1288,6 +1532,7 @@ function resourcesHTML(){
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-cloud-arrow-up')+'</div>Resources</div>' +
     '<div class="page-sub">Push resources to all users or a custom selection</div></div>' +
+    '<button class="btn" id="syncFromLibraryBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1331,7 +1576,7 @@ function resourcesHTML(){
     '</div>' +
 
     '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries</span></div>' +
+      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries • all synced to every user via "Sync All Users"</span></div>' +
       '<div id="libraryArea">' + libraryHTML() + '</div>' +
     '</div>';
 }
@@ -1397,6 +1642,9 @@ function wireResourcesPage(){
   const pushBtn = $('pushResourceBtn');
   if (pushBtn) pushBtn.addEventListener('click', pushResource);
 
+  const syncBtn = $('syncFromLibraryBtn');
+  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn, 'pushProgress', 'pushFill', 'pushStatus'));
+
   document.querySelectorAll('[data-del-library]').forEach(btn => {
     btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
   });
@@ -1450,6 +1698,7 @@ async function pushResource(){
 
   let succeeded = 0;
   const failed = [];
+  const succeededIds = [];
 
   for (let i = 0; i < targetUsers.length; i++) {
     const userId = targetUsers[i];
@@ -1458,6 +1707,7 @@ async function pushResource(){
     try {
       await pushResourceToUser(userId, subjId, chapterIdx, resource);
       succeeded++;
+      succeededIds.push(userId);
     } catch(e) {
       console.warn('Push failed for', userId, e);
       failed.push(userName);
@@ -1465,14 +1715,13 @@ async function pushResource(){
     fill.style.width = (((i+1) / targetUsers.length) * 100).toFixed(0) + '%';
   }
 
-  // Record in admin library
   try {
     await db.collection('adminLibrary').add({
       subjectId: subjId,
       chapterIndex: chapterIdx,
       chapterTitle: chapterTitle,
       resource: resource,
-      pushedTo: targetUsers.filter((_, i) => !failed.includes(usersCache.find(u => u.id === targetUsers[i])?.name || targetUsers[i])),
+      pushedTo: succeededIds,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   } catch(e) {
@@ -1486,11 +1735,9 @@ async function pushResource(){
   } else {
     showToast('Resource pushed to ' + succeeded + ' user(s).');
   }
-  // reset form fields
   $('resTitle').value = '';
   $('resUrl').value = '';
   $('resDesc').value = '';
-  // Reload library list
   try {
     const lsnap = await db.collection('adminLibrary').get();
     libraryCache = lsnap.docs.map(d => {
@@ -1501,7 +1748,7 @@ async function pushResource(){
         chapterIndex: data.chapterIndex,
         chapterTitle: data.chapterTitle,
         resource: data.resource,
-        pushedTo: data.pushedTo || [],
+        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
         createdAt: tsToDate(data.createdAt)
       };
     }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
@@ -1525,11 +1772,9 @@ async function pushResourceToUser(userId, subjId, chapterIdx, resource){
   if (snap.exists) {
     const data = snap.data() || {};
     const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
-    // avoid duplicate id (extremely unlikely)
     if (!resources.some(r => r.id === resource.id)) resources.push(resource);
     await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
   } else {
-    // Create full default doc matching the main app's getChapterData()
     await ref.set({
       stableId: slug,
       subjectId: subjId,
@@ -1547,7 +1792,7 @@ async function pushResourceToUser(userId, subjId, chapterIdx, resource){
 async function removeLibraryEntry(libraryId){
   const entry = libraryCache.find(e => e.id === libraryId);
   if (!entry) return;
-  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource.')) return;
+  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource. User-created resources are not affected.')) return;
 
   const progressWrap = $('pushProgress');
   const fill = $('pushFill');
@@ -1625,6 +1870,14 @@ function settingsHTML(){
     '</div>' +
 
     '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-arrows-rotate')+'Data Sync</h3></div>' +
+      '<p class="muted" style="font-size:12.5px;line-height:1.6;margin-bottom:14px">Sync every admin-pushed resource to all users. This adds missing admin resources and updates existing admin ones. User-created resources are never touched.</p>' +
+      '<div class="form-actions" style="justify-content:flex-start">' +
+        '<button class="btn primary" id="settingsSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users Now</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card">' +
       '<div class="card-head"><h3>'+fa('fa-rotate')+'Auto Refresh</h3></div>' +
       '<label class="lbl">Automatically reload user data every…</label>' +
       '<select class="input" id="autoRefreshSel" style="max-width:280px">' +
@@ -1665,8 +1918,8 @@ function settingsHTML(){
         'Resources pushed here appear in each student\'s Chapter Hub after they reload the app.' +
       '</p>' +
       '<p class="muted" style="line-height:1.7;font-size:12.5px;margin-top:10px">' +
-        '<b>Note:</b> If a student has edited a chapter locally after you push a resource, the cloud version (with your resource) may be overwritten by their next save. ' +
-        'For best results, push resources when users are inactive.' +
+        '<b>Sync behavior:</b> "Sync All Users" adds any missing admin resources to every user and updates existing admin ones. ' +
+        'It does <b>not</b> delete user-created resources or personal notes/tests.' +
       '</p>' +
     '</div>';
 }
@@ -1699,9 +1952,15 @@ function wireSettingsPage(){
     render();
   });
 
+  const syncBtn = $('settingsSyncBtn');
+  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
+
   const exportJsonBtn = $('exportAllJsonBtn');
   if (exportJsonBtn) exportJsonBtn.addEventListener('click', () => {
-    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache);
+    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache.map(u => ({
+      id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated,
+      password: getUserPassword(u), state: u.state, raw: u.raw
+    })));
   });
 
   const exportCsvBtn = $('exportAllCsvBtn');
@@ -1727,11 +1986,11 @@ function downloadJSON(filename, data){
 }
 function exportUsersCSV(){
   if (!usersCache.length) { showToast('No users to export.', true); return; }
-  const rows = [['Name','User ID','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
+  const rows = [['Name','User ID','Password','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
   usersCache.forEach(u => {
     const st = statsCache[u.id] || {};
     rows.push([
-      u.name, u.id,
+      u.name, u.id, getUserPassword(u),
       (st.progressPct || 0).toFixed(1),
       st.done || 0, st.mastered || 0, st.inProgress || 0, st.notStarted || 0,
       (st.totalHours || 0).toFixed(1),
@@ -1763,7 +2022,6 @@ function toggleTheme(){
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem(THEME_KEY, next); } catch(e){}
   applyTheme();
-  // rebuild charts with new colors
   if (currentPage === 'dashboard' || currentPage === 'user') {
     destroyCharts();
     if (currentPage === 'dashboard') initDashboardCharts();
@@ -1778,7 +2036,6 @@ function boot(){
   applyTheme();
   buildNav();
 
-  // event listeners
   $('loginBtn').addEventListener('click', tryLogin);
   $('adminPwd').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
   $('logoutBtn').addEventListener('click', () => { if (confirm('Sign out of the admin panel?')) logout(); });
