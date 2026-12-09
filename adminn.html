@@ -15,60 +15,30 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#10131B;--bg-2:#161B26;--panel:#202633;--surface:#252C3A;
-  --text:#E7EAF0;--text-dim:#9AA3B5;--text-faint:#697089;
-  --glass:rgba(255,255,255,0.04);--glass-2:rgba(255,255,255,0.07);
-  --border:rgba(255,255,255,0.07);--border-2:rgba(255,255,255,0.14);
-  --shadow:0 8px 24px rgba(0,0,0,0.35);
-  --primary:#A78BFA;--primary-2:#60A5FA;--primary-hover:#8B5CF6;
-  --accent:#2DD4BF;--purple:#A78BFA;--red:#F87171;--green:#4ADE80;--yellow:#FBBF24;
-  --topbar:rgba(16,19,27,0.94);--sidebar-bg:rgba(22,27,38,0.97);
-  --radius:16px;--radius-sm:12px;--sidebar-w:252px;
-  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --safe-b:env(safe-area-inset-bottom,0px);
-}
-[data-theme="light"]{
-  --bg:#F5F7FB;--bg-2:#EBEFF7;--panel:#FFFFFF;--surface:#F8FAFC;
-  --text:#10131B;--text-dim:#5A6577;--text-faint:#8B95A8;
-  --glass:rgba(255,255,255,0.75);--glass-2:rgba(255,255,255,0.92);
-  --border:rgba(16,19,27,0.08);--border-2:rgba(16,19,27,0.15);
-  --shadow:0 8px 24px rgba(16,19,27,0.08);
-  --topbar:rgba(245,247,251,0.94);--sidebar-bg:rgba(252,253,255,0.97);
-}
+:root{--bg:#10131B;--bg-2:#161B26;--panel:#202633;--surface:#252C3A;--text:#E7EAF0;--text-dim:#9AA3B5;--text-faint:#697089;--glass:rgba(255,255,255,0.04);--glass-2:rgba(255,255,255,0.07);--border:rgba(255,255,255,0.07);--border-2:rgba(255,255,255,0.14);--shadow:0 8px 24px rgba(0,0,0,0.35);--primary:#A78BFA;--primary-2:#60A5FA;--accent:#2DD4BF;--red:#F87171;--green:#4ADE80;--yellow:#FBBF24;--topbar:rgba(16,19,27,0.94);--sidebar-bg:rgba(22,27,38,0.97);--radius:16px;--sidebar-w:252px;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--safe-b:env(safe-area-inset-bottom,0px)}
+[data-theme="light"]{--bg:#F5F7FB;--bg-2:#EBEFF7;--panel:#FFFFFF;--surface:#F8FAFC;--text:#10131B;--text-dim:#5A6577;--text-faint:#8B95A8;--glass:rgba(255,255,255,0.75);--glass-2:rgba(255,255,255,0.92);--border:rgba(16,19,27,0.08);--border-2:rgba(16,19,27,0.15);--shadow:0 8px 24px rgba(16,19,27,0.08);--topbar:rgba(245,247,251,0.94);--sidebar-bg:rgba(252,253,255,0.97)}
 html{scroll-behavior:smooth;background-color:var(--bg)}
 body{font-family:var(--font);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:var(--safe-b)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    radial-gradient(900px 500px at 8% -8%, rgba(167,139,250,0.12), transparent 60%),
-    radial-gradient(800px 500px at 100% 0%, rgba(96,165,250,0.10), transparent 55%),
-    radial-gradient(900px 600px at 60% 110%, rgba(45,212,191,0.08), transparent 60%);
-}
-[data-theme="light"] body::before{background-image:
-    radial-gradient(900px 500px at 8% -8%, rgba(167,139,250,0.14), transparent 60%),
-    radial-gradient(800px 500px at 100% 0%, rgba(96,165,250,0.12), transparent 55%),
-    radial-gradient(900px 600px at 60% 110%, rgba(45,212,191,0.10), transparent 60%);
-}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(900px 500px at 8% -8%,rgba(167,139,250,0.12),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(96,165,250,0.10),transparent 55%),radial-gradient(900px 600px at 60% 110%,rgba(45,212,191,0.08),transparent 60%)}
+[data-theme="light"] body::before{background-image:radial-gradient(900px 500px at 8% -8%,rgba(167,139,250,0.14),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(96,165,250,0.12),transparent 55%),radial-gradient(900px 600px at 60% 110%,rgba(45,212,191,0.10),transparent 60%)}
 button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
 button{cursor:pointer;background:none;border:none}
 a{color:var(--primary);text-decoration:none}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px}
 
-/* LOGIN */
-.login-screen{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.login-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:36px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
+/* LOADING SPLASH */
+#bootSplash{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);transition:opacity .35s ease}
+#bootSplash.hide{opacity:0;pointer-events:none}
+.boot-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:40px 28px 32px;text-align:center;box-shadow:var(--shadow);animation:loginIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.login-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.94}}
-.login-title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px}
-.login-sub{font-size:13px;color:var(--text-dim);margin-bottom:22px}
-.login-divider{height:1px;background:var(--border);margin:0 0 22px}
-.login-msg{font-size:12px;color:var(--text-faint);padding:12px 14px;text-align:center;line-height:1.6;border-radius:12px;margin-top:12px}
-.login-msg.error{color:var(--red);background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);text-align:left}
+.boot-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 12px 32px rgba(167,139,250,0.42);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.92}}
+.boot-title{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:5px}
+.boot-sub{font-size:13px;color:var(--text-dim);margin-bottom:24px}
+.boot-spinner{display:inline-block;width:24px;height:24px;border:2.5px solid var(--border-2);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-msg{font-size:12px;color:var(--text-faint);margin-top:14px;font-weight:600}
 
-/* APP SHELL */
 #app{display:none}
 .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 14px;z-index:70;overflow-y:auto;transition:transform .28s ease}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 6px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}
@@ -79,10 +49,11 @@ a{color:var(--primary);text-decoration:none}
 .nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-faint);font-weight:700;margin:14px 10px 6px}
 .nav-section:first-child{margin-top:0}
-.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s;position:relative}
 .nav-item:hover{background:var(--glass-2);color:var(--text)}
 .nav-item.active{background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1px rgba(167,139,250,0.30)}
 .nav-ico{width:20px;text-align:center;font-size:14px;flex-shrink:0}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:800;background:var(--yellow);color:#1a1a1a;padding:2px 7px;border-radius:20px;min-width:20px;text-align:center}
 .sidebar-foot{padding-top:12px;margin-top:10px;border-top:1px solid var(--border)}
 .sync-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--text-dim)}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0;transition:background .3s,box-shadow .3s}
@@ -101,8 +72,6 @@ a{color:var(--primary);text-decoration:none}
 .view{padding:24px 28px 60px;width:100%;max-width:1420px;margin:0 auto}
 .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .28s}
 body.sidebar-open .scrim{opacity:1;pointer-events:auto}
-
-/* COMMON */
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .page-title{font-size:24px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
 .page-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:rgba(167,139,250,0.14);color:var(--primary)}
@@ -118,6 +87,7 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(167,139,250,0.32)}
 .btn.danger{color:var(--red);border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.1)}
+.btn.success{color:var(--green);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.1)}
 .btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
 .btn.ghost{background:transparent}
 .input{background:var(--glass-2);border:1px solid var(--border);border-radius:11px;padding:10px 13px;color:var(--text);outline:none;transition:border-color .18s,box-shadow .18s;width:100%}
@@ -125,8 +95,6 @@ body.sidebar-open .scrim{opacity:1;pointer-events:auto}
 textarea.input{resize:vertical;min-height:70px;line-height:1.55}
 select.input{cursor:pointer}
 label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-
-/* KPI */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px;margin-bottom:18px}
 .kpi{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow:hidden;transition:transform .18s,border-color .18s}
 .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
@@ -141,12 +109,8 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .kpi-value{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.15;word-break:break-word}
 .kpi-label{font-size:11.5px;color:var(--text-faint);margin-top:3px;font-weight:600}
 .kpi-sub{font-size:11px;color:var(--text-faint);margin-top:4px}
-
-/* CHART GRID */
 .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
 .chart-box{position:relative;height:270px;width:100%}
-
-/* TABLE */
 .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
 .table{width:100%;border-collapse:collapse;font-size:13px}
 .table thead th{text-align:left;padding:11px 14px;background:var(--glass-2);color:var(--text-faint);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--border)}
@@ -163,11 +127,10 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .pill.blue{background:rgba(96,165,250,0.15);color:#60A5FA}
 .pill.teal{background:rgba(45,212,191,0.15);color:#2DD4BF}
 .pill.red{background:rgba(248,113,113,0.15);color:#F87171}
-
-/* FORM LAYOUT */
+.pill.gray{background:rgba(148,163,184,0.15);color:#94a3b8}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .form-group{margin-bottom:12px}
-.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
 .user-checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:260px;overflow-y:auto;padding:10px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
 .user-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .15s}
 .user-check:hover{background:var(--glass)}
@@ -175,22 +138,12 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .radio-row{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap}
 .radio-row label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer}
 .radio-row input{accent-color:var(--primary);width:15px;height:15px;cursor:pointer}
-
-/* TOAST */
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel);border:1px solid var(--border-2);color:var(--text);padding:12px 22px;border-radius:13px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;z-index:1000;max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .toast.error{border-color:rgba(248,113,113,0.4)}
-
-/* EMPTY / SKELETON */
 .empty{text-align:center;color:var(--text-faint);font-size:13px;padding:32px 12px;line-height:1.7}
-.skeleton{height:120px;border-radius:16px;background:var(--glass-2);animation:shimmer 1.2s ease-in-out infinite}
-@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
-
-/* BACK LINK */
 .back-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-dim);padding:8px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);margin-bottom:16px;transition:background .15s}
 .back-link:hover{background:var(--glass);color:var(--text)}
-
-/* SUBJECT MINI */
 .subj-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px}
 .subj-mini{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px}
 .subj-mini-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
@@ -198,59 +151,48 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .subj-mini-name{flex:1;font-size:13px;font-weight:700}
 .subj-mini-pct{font-size:14px;font-weight:800}
 .subj-mini-meta{font-size:11px;color:var(--text-faint);margin-top:6px;font-weight:600}
-
-/* RESOURCE CARD */
 .res-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
 .res-item-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(167,139,250,0.14);color:#A78BFA;flex-shrink:0}
 .res-item-body{flex:1;min-width:0}
 .res-item-title{font-size:13.5px;font-weight:700;margin-bottom:2px;word-break:break-word}
-.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600}
 .res-item-desc{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.5;word-break:break-word}
-
-/* LOG LIST */
 .log-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border);margin-bottom:6px;font-size:12.5px}
 .log-date{font-weight:700;min-width:90px;color:var(--text)}
 .log-hours{font-weight:800;color:var(--accent);min-width:50px}
 .log-subj{color:var(--text-dim);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* PASSWORD CODE */
-.pwd-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--glass-2);padding:3px 8px;border-radius:6px;border:1px solid var(--border);display:inline-block;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-.pwd-code.big{font-size:13px;padding:5px 10px;max-width:none}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  .sidebar{transform:translateX(-100%)}
-  body.sidebar-open .sidebar{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}
-  .main{margin-left:0}
-  .hamburger{display:grid}
-  .scrim{display:block}
-  .view{padding:18px 16px 60px}
-  .topbar{padding:12px 16px}
-  .page-title{font-size:20px}
-  .form-row{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-}
+.info-banner{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.25);border-radius:12px;margin-bottom:16px;font-size:12.5px;line-height:1.6;color:var(--text-dim)}
+.info-banner i{color:var(--primary-2);font-size:16px;margin-top:1px;flex-shrink:0}
+.info-banner b{color:var(--text)}
+.warn-banner{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);border-radius:12px;margin-bottom:16px;font-size:12.5px;line-height:1.6;color:var(--text-dim)}
+.warn-banner i{color:var(--yellow);font-size:16px;margin-top:1px;flex-shrink:0}
+.warn-banner b{color:var(--text)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:600;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal-backdrop.show{display:flex;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--border-2);border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:modalPop .25s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 40px);overflow-y:auto}
+@keyframes modalPop{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.modal h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.modal p{font-size:12.5px;color:var(--text-dim);margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.modal-error{font-size:12px;color:var(--red);min-height:16px;margin:8px 0;font-weight:600}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}body.sidebar-open .sidebar{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.6)}.main{margin-left:0}.hamburger{display:grid}.scrim{display:block}.view{padding:18px 16px 60px}.topbar{padding:12px 16px}.page-title{font-size:20px}.form-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}}
 </style>
 </head>
 <body>
 
-<!-- ================= LOGIN ================= -->
-<div class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <div class="login-logo"><i class="fas fa-shield-halved"></i></div>
-    <div class="login-title">Admin Panel</div>
-    <div class="login-sub">HSC 2027 Study Tracker</div>
-    <div class="login-divider"></div>
-    <input type="password" class="input" id="adminPwd" placeholder="Enter admin password" autocomplete="current-password" style="text-align:center">
-    <div class="login-msg error" id="loginError" style="display:none"></div>
-    <button class="btn primary" id="loginBtn" style="width:100%;margin-top:12px;padding:11px"><i class="fas fa-right-to-bracket"></i> Sign In</button>
-    <div class="login-msg" id="pwdHint">Default password: <b>admin123</b> — change it in Settings after signing in.</div>
+<!-- BOOT SPLASH -->
+<div id="bootSplash">
+  <div class="boot-card">
+    <div class="boot-logo"><i class="fas fa-shield-halved"></i></div>
+    <div class="boot-title">Admin Panel</div>
+    <div class="boot-sub">HSC 2027 Study Tracker</div>
+    <div class="boot-spinner"></div>
+    <div class="boot-msg" id="bootMsg">Connecting to database…</div>
   </div>
 </div>
 
-<!-- ================= APP ================= -->
 <div id="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -259,7 +201,6 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
         <div class="brand-title">Admin Panel</div>
         <div class="brand-sub">HSC 2027 • Science</div>
       </div>
-      <button class="icon-btn sm" id="logoutBtn" title="Sign out"><i class="fas fa-right-from-bracket"></i></button>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="sidebar-foot">
@@ -284,6 +225,41 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
   </main>
 </div>
 
+<!-- PYQ EDIT MODAL -->
+<div class="modal-backdrop" id="pyqEditModal">
+  <div class="modal">
+    <h3 id="pyqEditTitle">Add PYQ Paper</h3>
+    <p>Add a previous year question paper. Students will see it in the PYQ Tracker.</p>
+    <div class="form-row">
+      <div><label class="lbl">Year</label><input type="number" class="input" id="pyqYear" placeholder="e.g. 2024" min="2000" max="2100"></div>
+      <div><label class="lbl">Subject</label><select class="input" id="pyqSubject"></select></div>
+    </div>
+    <div class="form-group"><label class="lbl">Title</label><input type="text" class="input" id="pyqTitle" placeholder="e.g. Physics 2024 Board Paper" maxlength="120"></div>
+    <div class="form-group"><label class="lbl">Category</label><select class="input" id="pyqCategory"></select></div>
+    <div class="form-group"><label class="lbl">PDF URL</label><input type="url" class="input" id="pyqPdfUrl" placeholder="https://drive.google.com/… or Firebase Storage link"></div>
+    <div class="form-group"><label class="lbl">Description (optional)</label><textarea class="input" id="pyqDescription" placeholder="What's in this paper?" maxlength="300"></textarea></div>
+    <div class="modal-error" id="pyqError"></div>
+    <div class="modal-actions">
+      <button class="btn" id="pyqCancel">Cancel</button>
+      <button class="btn primary" id="pyqSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- PYQ BULK MODAL -->
+<div class="modal-backdrop" id="pyqBulkModal">
+  <div class="modal">
+    <h3>Bulk Import PYQ Papers</h3>
+    <p>Paste one paper per line: <code>year,subject,title,pdfUrl,category</code></p>
+    <div class="form-group"><label class="lbl">Papers (CSV, one per line)</label><textarea class="input" id="pyqBulkText" placeholder="2024,physics,Physics 2024 Board Paper,https://drive.google.com/...,board&#10;2024,chemistry,Chemistry 2024 Board Paper,https://...,board&#10;2023,maths,Maths 2023 Board Paper,https://...,board" style="min-height:180px;font-family:monospace;font-size:12px"></textarea></div>
+    <div class="modal-error" id="pyqBulkError"></div>
+    <div class="modal-actions">
+      <button class="btn" id="pyqBulkCancel">Cancel</button>
+      <button class="btn primary" id="pyqBulkSave"><i class="fas fa-cloud-arrow-up"></i> Import</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -293,1771 +269,508 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 /* ============================================================
    FIREBASE
 ============================================================ */
-const firebaseConfig = {
-  apiKey: "AIzaSyB8UW8JfbHH_V6oSeg5yucNk-3cba0MomE",
-  authDomain: "study-tracker-12560.firebaseapp.com",
-  projectId: "study-tracker-12560",
-  storageBucket: "study-tracker-12560.firebasestorage.app",
-  messagingSenderId: "94320838512",
-  appId: "1:94320838512:web:042610acf445be896971b5"
-};
-
-let db = null, auth = null, firebaseReady = false;
-try {
-  if (typeof firebase !== 'undefined' && firebase.initializeApp) {
-    firebase.initializeApp(firebaseConfig);
-    try { db = firebase.firestore(); } catch(e) { console.warn('Firestore init failed:', e); }
-    try { auth = firebase.auth(); } catch(e) { console.warn('Auth init failed:', e); }
-    firebaseReady = !!(db);
-  }
-} catch(e) { console.warn('Firebase init failed:', e); }
+const firebaseConfig={apiKey:"AIzaSyB8UW8JfbHH_V6oSeg5yucNk-3cba0MomE",authDomain:"study-tracker-12560.firebaseapp.com",projectId:"study-tracker-12560",storageBucket:"study-tracker-12560.firebasestorage.app",messagingSenderId:"94320838512",appId:"1:94320838512:web:042610acf445be896971b5"};
+let db=null,auth=null,firebaseReady=false;
+try{if(typeof firebase!=='undefined'&&firebase.initializeApp){firebase.initializeApp(firebaseConfig);try{db=firebase.firestore();}catch(e){console.warn('Firestore init failed:',e);}try{auth=firebase.auth();}catch(e){console.warn('Auth init failed:',e);}firebaseReady=!!(db);}}catch(e){console.warn('Firebase init failed:',e);}
 
 /* ============================================================
-   CONSTANTS (mirrored from the main app)
+   CONSTANTS
 ============================================================ */
-const SUBJECTS = [
-  { id:'physics', name:'Physics', icon:'fa-atom', color:'#38bdf8', chapters:[
-    'Rotational Dynamics','Mechanical Properties of Fluids','Kinetic Theory of Gases and Radiation',
-    'Thermodynamics','Oscillations','Superposition of Waves','Wave Optics','Electrostatics',
-    'Current Electricity','Magnetic Fields due to Electric Current','Magnetic Materials',
-    'Electromagnetic Induction','AC Circuits','Dual Nature of Radiation and Matter',
-    'Structure of Atoms and Nuclei','Semiconductor Devices'
-  ]},
-  { id:'chemistry', name:'Chemistry', icon:'fa-flask', color:'#fb923c', chapters:[
-    'Solid State','Solutions','Ionic Equilibria','Chemical Thermodynamics','Electrochemistry',
-    'Chemical Kinetics','Elements of Groups 16, 17 and 18','Transition and Inner Transition Elements',
-    'Coordination Compounds','Halogen Derivatives','Alcohols, Phenols and Ethers',
-    'Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules',
-    'Introduction to Polymer Chemistry','Green Chemistry'
-  ]},
-  { id:'maths', name:'Mathematics', icon:'fa-square-root-variable', color:'#a78bfa', chapters:[
-    'Mathematical Logic','Matrices','Trigonometric Functions','Pair of Straight Lines','Vectors',
-    'Line and Plane','Linear Programming','Differentiation','Applications of Derivatives',
-    'Indefinite Integration','Definite Integration','Application of Definite Integration',
-    'Differential Equations','Probability Distributions','Binomial Distribution'
-  ]},
-  { id:'biology', name:'Biology', icon:'fa-leaf', color:'#4ade80', chapters:[
-    'Reproduction in Lower and Higher Plants','Reproduction in Lower and Higher Animals',
-    'Inheritance and Variation','Molecular Basis of Inheritance','Origin and Evolution of Life',
-    'Plant Water Relations and Mineral Nutrition','Plant Growth and Development',
-    'Respiration and Circulation','Control and Coordination','Human Health and Diseases',
-    'Enhancement of Food Production','Biotechnology','Organisms and Populations',
-    'Ecosystems and Energy Flow','Biodiversity, Conservation and Environmental Issues'
-  ]}
+const SUBJECTS=[
+{id:'physics',name:'Physics',icon:'fa-atom',color:'#38bdf8',chapters:['Rotational Dynamics','Mechanical Properties of Fluids','Kinetic Theory of Gases and Radiation','Thermodynamics','Oscillations','Superposition of Waves','Wave Optics','Electrostatics','Current Electricity','Magnetic Fields due to Electric Current','Magnetic Materials','Electromagnetic Induction','AC Circuits','Dual Nature of Radiation and Matter','Structure of Atoms and Nuclei','Semiconductor Devices']},
+{id:'chemistry',name:'Chemistry',icon:'fa-flask',color:'#fb923c',chapters:['Solid State','Solutions','Ionic Equilibria','Chemical Thermodynamics','Electrochemistry','Chemical Kinetics','Elements of Groups 16, 17 and 18','Transition and Inner Transition Elements','Coordination Compounds','Halogen Derivatives','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules','Introduction to Polymer Chemistry','Green Chemistry']},
+{id:'maths',name:'Mathematics',icon:'fa-square-root-variable',color:'#a78bfa',chapters:['Mathematical Logic','Matrices','Trigonometric Functions','Pair of Straight Lines','Vectors','Line and Plane','Linear Programming','Differentiation','Applications of Derivatives','Indefinite Integration','Definite Integration','Application of Definite Integration','Differential Equations','Probability Distributions','Binomial Distribution']},
+{id:'biology',name:'Biology',icon:'fa-leaf',color:'#4ade80',chapters:['Reproduction in Lower and Higher Plants','Reproduction in Lower and Higher Animals','Inheritance and Variation','Molecular Basis of Inheritance','Origin and Evolution of Life','Plant Water Relations and Mineral Nutrition','Plant Growth and Development','Respiration and Circulation','Control and Coordination','Human Health and Diseases','Enhancement of Food Production','Biotechnology','Organisms and Populations','Ecosystems and Energy Flow','Biodiversity, Conservation and Environmental Issues']}
 ];
 
-const RESOURCE_CATEGORIES = [
-  { id:'notes',     name:'Notes / PDF',             icon:'fa-file-pdf' },
-  { id:'video',     name:'Lecture Videos',          icon:'fa-video' },
-  { id:'pyq',       name:'Previous Year Questions', icon:'fa-file-lines' },
-  { id:'formula',   name:'Formula Sheets',          icon:'fa-square-root-variable' },
-  { id:'important', name:'Important Questions',     icon:'fa-star' },
-  { id:'solutions', name:'Textbook Solutions',      icon:'fa-book-open' },
-  { id:'reference', name:'Reference Books',         icon:'fa-book' },
-  { id:'practice',  name:'Practice Questions',      icon:'fa-pen-to-square' },
-  { id:'mock',      name:'Mock Tests',              icon:'fa-file-pen' },
-  { id:'other',     name:'Other Resources',         icon:'fa-folder' }
+const PYQ_CATEGORIES=[
+{id:'board',name:'Board Paper',icon:'fa-file-lines'},
+{id:'sample',name:'Sample Paper',icon:'fa-file-pen'},
+{id:'practice',name:'Practice',icon:'fa-pen-to-square'},
+{id:'solution',name:'Solutions',icon:'fa-book-open'},
+{id:'other',name:'Other',icon:'fa-folder'}
 ];
 
-const DEFAULT_CHECKLIST = [
-  'Watch lectures','Read notes','Understand concepts','Complete textbook exercises',
-  'Practice PYQs','Revise formulas','Solve important questions','Take chapter test'
+const RESOURCE_CATEGORIES=[
+{id:'notes',name:'Notes / PDF',icon:'fa-file-pdf'},{id:'video',name:'Lecture Videos',icon:'fa-video'},{id:'pyq',name:'Previous Year Questions',icon:'fa-file-lines'},{id:'formula',name:'Formula Sheets',icon:'fa-square-root-variable'},{id:'important',name:'Important Questions',icon:'fa-star'},{id:'solutions',name:'Textbook Solutions',icon:'fa-book-open'},{id:'reference',name:'Reference Books',icon:'fa-book'},{id:'practice',name:'Practice Questions',icon:'fa-pen-to-square'},{id:'mock',name:'Mock Tests',icon:'fa-file-pen'},{id:'other',name:'Other Resources',icon:'fa-folder'}
 ];
+
+const DEFAULT_CHECKLIST=['Watch lectures','Read notes','Understand concepts','Complete textbook exercises','Practice PYQs','Revise formulas','Solve important questions','Take chapter test'];
+
+const THEME_KEY='hsc_admin_theme';
+const AUTO_REFRESH_KEY='hsc_admin_autorefresh';
+const ALLOWED_COLLECTION='allowedPhones';
 
 /* ============================================================
    HELPERS
 ============================================================ */
-const $ = id => document.getElementById(id);
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function pad(n){ return String(n).padStart(2,'0'); }
-function dateStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function todayStr(){ return dateStr(new Date()); }
-function parseDate(s){ const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
-function formatDate(s){ if(!s) return '—'; const d=parseDate(s); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
-function formatDateTime(d){ if(!d) return '—'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) + ' • ' + d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
-function daysBetween(a,b){ return Math.round((b-a)/86400000); }
-function hexA(hex,a){ const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
-function slugify(name){ return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
-function nameToColor(name){ let h=0; for(let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h); return 'hsl('+(Math.abs(h)%360)+', 62%, 55%)'; }
-function initials(name){ const p=String(name||'').trim().split(/\s+/); if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase(); return (name||'?').substring(0,2).toUpperCase(); }
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
-function fa(cls){ return '<i class="fas '+cls+'"></i>'; }
-function isValidUrl(str){ if(!str) return false; try { const u = new URL(str.trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e){ return false; } }
-function tsToDate(ts){ if(!ts) return null; if(typeof ts.toDate === 'function') return ts.toDate(); if(ts.seconds) return new Date(ts.seconds*1000); if(ts instanceof Date) return ts; return null; }
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pad(n){return String(n).padStart(2,'0');}
+function dateStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function todayStr(){return dateStr(new Date());}
+function parseDate(s){const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function formatDate(s){if(!s)return '—';const d=parseDate(s);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function formatDateTime(d){if(!d)return '—';return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+function hexA(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return 'rgba('+r+','+g+','+b+','+a+')';}
+function slugify(name){return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function nameToColor(name){let h=0;for(let i=0;i<name.length;i++)h=name.charCodeAt(i)+((h<<5)-h);return 'hsl('+(Math.abs(h)%360)+', 62%, 55%)';}
+function initials(name){const p=String(name||'').trim().split(/\s+/);if(p.length>=2)return (p[0][0]+p[1][0]).toUpperCase();return (name||'?').substring(0,2).toUpperCase();}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function fa(cls){return '<i class="fas '+cls+'"></i>';}
+function isValidUrl(str){if(!str)return false;try{const u=new URL(str.trim());return u.protocol==='http:'||u.protocol==='https:';}catch(e){return false;}}
+function tsToDate(ts){if(!ts)return null;if(typeof ts.toDate==='function')return ts.toDate();if(ts.seconds)return new Date(ts.seconds*1000);if(ts instanceof Date)return ts;return null;}
+function normalizePhone(phone){let digits=String(phone||'').replace(/\D/g,'');if(digits.length===12&&digits.startsWith('91'))digits=digits.slice(2);else if(digits.length===11&&digits.startsWith('0'))digits=digits.slice(1);return digits;}
+function isValidPhone(phone){const n=normalizePhone(phone);return n.length>=10&&n.length<=15;}
 
-/* Extract user's password from wherever it lives in the Firestore user doc.
-   Checks common field names at root level and inside state/profile. */
-function getUserPassword(u){
-  if (!u) return '—';
-  const candidates = [
-    u.raw && u.raw.password,
-    u.raw && u.raw.pin,
-    u.raw && u.raw.passcode,
-    u.raw && u.raw.pwd,
-    u.raw && u.raw.pass,
-    u.state && u.state.password,
-    u.state && u.state.pin,
-    u.state && u.state.passcode,
-    u.state && u.state.pwd,
-    u.state && u.state.profile && u.state.profile.password,
-    u.state && u.state.profile && u.state.profile.pin
-  ];
-  for (const c of candidates) {
-    if (c !== undefined && c !== null && String(c).length > 0) return String(c);
-  }
-  return '—';
-}
-
-let toastTimer = null;
-function showToast(msg, isError){
-  const el = $('toast');
-  el.textContent = msg;
-  el.classList.toggle('error', !!isError);
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 3400);
-}
-function setSyncStatus(status, text){
-  const el = $('syncStatus'); if(!el) return;
-  el.className = 'sync-status ' + status;
-  const label = text || (status === 'saving' ? 'Loading…' : status === 'error' ? 'Error' : 'Connected');
-  el.querySelector('.sync-text').innerHTML = '<i class="fas ' + (status === 'saving' ? 'fa-spinner fa-spin' : status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud') + '"></i> ' + label;
-}
-async function copyText(text){
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    }
-    showToast('Copied to clipboard');
-  } catch(e) { showToast('Copy failed', true); }
-}
+let toastTimer=null;
+function showToast(msg,isError){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.toggle('error',!!isError);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400);}
+function setSyncStatus(status,text){const el=$('syncStatus');if(!el)return;el.className='sync-status '+status;const label=text||(status==='saving'?'Loading…':status==='error'?'Error':'Connected');el.querySelector('.sync-text').innerHTML='<i class="fas '+(status==='saving'?'fa-spinner fa-spin':status==='error'?'fa-triangle-exclamation':'fa-cloud')+'"></i> '+label;}
 
 /* ============================================================
    STATE
 ============================================================ */
-const ADMIN_PWD_KEY = 'hsc_admin_pwd';
-const DEFAULT_ADMIN_PASSWORD = 'admin123'; // <-- CHANGE THIS for production
-const THEME_KEY = 'hsc_admin_theme';
-const AUTO_REFRESH_KEY = 'hsc_admin_autorefresh';
+let usersCache=[];
+let statsCache={};
+let libraryCache=[];
+let allowedPhonesCache=[];
+let pyqCache=[];
 
-let usersCache = [];       // [{ id, name, state, createdAt, lastUpdated, raw }]
-let statsCache = {};       // { userId: computedStats }
-let libraryCache = [];     // adminLibrary docs
-let userChDataCache = {};  // { userId: { docId: data } } lazy
-
-let currentPage = 'dashboard';
-let selectedUserId = null;
-let charts = {};
-let autoRefreshTimer = null;
+let currentPage='dashboard';
+let selectedUserId=null;
+let charts={};
+let autoRefreshTimer=null;
+let pyqFilter={subject:'all',year:'all',search:''};
 
 /* ============================================================
-   AUTH GATE
+   APP BOOT — no password, direct open
 ============================================================ */
-function getAdminPassword(){ try { return localStorage.getItem(ADMIN_PWD_KEY) || DEFAULT_ADMIN_PASSWORD; } catch(e){ return DEFAULT_ADMIN_PASSWORD; } }
-function isAuthed(){ try { return localStorage.getItem('hsc_admin_authed') === '1'; } catch(e){ return false; } }
-function setAuthed(v){ try { if(v) localStorage.setItem('hsc_admin_authed','1'); else localStorage.removeItem('hsc_admin_authed'); } catch(e){} }
-
-function initLogin(){
-  $('loginScreen').style.display = 'flex';
-  $('app').style.display = 'none';
-  $('adminPwd').value = '';
-  $('loginError').style.display = 'none';
-  const hint = $('pwdHint');
-  if (getAdminPassword() !== DEFAULT_ADMIN_PASSWORD) { hint.style.display = 'none'; }
-  else { hint.style.display = 'block'; }
-  setTimeout(()=>$('adminPwd').focus(), 120);
-}
-
-function tryLogin(){
-  const pwd = $('adminPwd').value;
-  if (!pwd) { showLoginError('Please enter a password.'); return; }
-  if (pwd !== getAdminPassword()) { showLoginError('Incorrect password.'); return; }
-  setAuthed(true);
-  openApp();
-}
-function showLoginError(msg){
-  const el = $('loginError');
-  el.style.display = 'block';
-  el.textContent = msg;
-}
-
 async function openApp(){
-  $('loginScreen').style.display = 'none';
-  $('app').style.display = 'block';
-  if (!firebaseReady) {
-    showToast('Firebase failed to load. Check your internet connection.', true);
-    setSyncStatus('error', 'Firebase unavailable');
+  const splash=$('bootSplash');
+  const bootMsg=$('bootMsg');
+  if(!firebaseReady){
+    if(bootMsg)bootMsg.textContent='Firebase failed to load. Check your connection.';
+    showToast('Firebase failed to load. Check your internet connection.',true);
+    setSyncStatus('error','Firebase unavailable');
     return;
   }
-  if (auth) {
-    try {
+  if(bootMsg)bootMsg.textContent='Signing in…';
+  if(auth){
+    try{
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-      if (!auth.currentUser) await auth.signInAnonymously();
-    } catch(e) { console.warn('Anonymous auth failed (continuing):', e); }
+      if(!auth.currentUser)await auth.signInAnonymously();
+    }catch(e){console.warn('Anonymous auth failed:',e);}
   }
-  await refreshAll();
+  if(bootMsg)bootMsg.textContent='Loading data…';
+  await refreshAll(true);
+  if(splash)splash.classList.add('hide');
+  $('app').style.display='block';
+  setTimeout(()=>{ if(splash) splash.style.display='none'; }, 400);
   render();
   startAutoRefresh();
 }
 
-function logout(){
-  stopAutoRefresh();
-  destroyCharts();
-  setAuthed(false);
-  usersCache = []; statsCache = {}; libraryCache = []; userChDataCache = {};
-  selectedUserId = null;
-  if (auth) auth.signOut().catch(()=>{});
-  initLogin();
-}
+function stopAutoRefresh(){if(autoRefreshTimer){clearInterval(autoRefreshTimer);autoRefreshTimer=null;}}
+function startAutoRefresh(){stopAutoRefresh();let ms=0;try{ms=Number(localStorage.getItem(AUTO_REFRESH_KEY))||0;}catch(e){}if(!ms||ms<15000)return;autoRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'){refreshAll(true).then(()=>render());}},ms);}
 
 /* ============================================================
    DATA LOADING
 ============================================================ */
 async function refreshAll(silent){
   setSyncStatus('saving');
-  try {
-    const snap = await db.collection('users').get();
-    usersCache = snap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        id: d.id,
-        name: data.name || d.id,
-        state: data.state || {},
-        createdAt: tsToDate(data.createdAt),
-        lastUpdated: tsToDate(data.lastUpdated),
-        raw: data
-      };
-    }).sort((a,b) => (a.name||'').localeCompare(b.name||''));
-
-    statsCache = {};
-    usersCache.forEach(u => { statsCache[u.id] = computeUserStats(u.state); });
-
-    try {
-      const lsnap = await db.collection('adminLibrary').get();
-      libraryCache = lsnap.docs.map(d => {
-        const data = d.data() || {};
-        return {
-          id: d.id,
-          subjectId: data.subjectId,
-          chapterIndex: data.chapterIndex,
-          chapterTitle: data.chapterTitle,
-          resource: data.resource,
-          pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
-          createdAt: tsToDate(data.createdAt)
-        };
-      }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
-    } catch(e) { console.warn('Library load failed:', e); libraryCache = []; }
-
-    userChDataCache = {};
-    setSyncStatus('saved', 'Connected');
-    if (!silent) showToast('Data refreshed');
-  } catch(e) {
-    console.error('Refresh failed:', e);
-    setSyncStatus('error', 'Load failed');
-    showToast('Failed to load data: ' + (e.message || e), true);
+  try{
+    const snap=await db.collection('users').get();
+    usersCache=snap.docs.map(d=>{const data=d.data()||{};return {id:d.id,name:data.name||d.id,phone:data.phone||'',state:data.state||{},createdAt:tsToDate(data.createdAt),lastUpdated:tsToDate(data.lastUpdated)};}).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    statsCache={};usersCache.forEach(u=>{statsCache[u.id]=computeUserStats(u.state);});
+    try{const lsnap=await db.collection('adminLibrary').get();libraryCache=lsnap.docs.map(d=>{const data=d.data()||{};return {id:d.id,subjectId:data.subjectId,chapterIndex:data.chapterIndex,chapterTitle:data.chapterTitle,resource:data.resource,pushedTo:Array.isArray(data.pushedTo)?data.pushedTo:[],createdAt:tsToDate(data.createdAt)};}).sort((a,b)=>(b.createdAt?.getTime()||0)-(a.createdAt?.getTime()||0));}catch(e){libraryCache=[];}
+    try{const asnap=await db.collection(ALLOWED_COLLECTION).get();allowedPhonesCache=asnap.docs.map(d=>{const data=d.data()||{};return {id:d.id,phone:d.id,name:data.name||'',notes:data.notes||'',status:data.status||'pending',userId:data.userId||null,addedAt:tsToDate(data.addedAt),usedAt:tsToDate(data.usedAt),revokedAt:tsToDate(data.revokedAt)};}).sort((a,b)=>(b.addedAt?.getTime()||0)-(a.addedAt?.getTime()||0));}catch(e){allowedPhonesCache=[];}
+    try{const psnap=await db.collection('pyqPapers').get();pyqCache=psnap.docs.map(d=>({id:d.id,...d.data(),createdAt:tsToDate(d.data().createdAt),updatedAt:tsToDate(d.data().updatedAt)}));pyqCache.sort((a,b)=>(b.year||0)-(a.year||0));}catch(e){pyqCache=[];}
+    setSyncStatus('saved','Connected');
+    if(!silent)showToast('Data refreshed');
+  }catch(e){
+    console.error('Refresh failed:',e);
+    setSyncStatus('error','Load failed');
+    if(!silent)showToast('Failed to load data: '+(e.message||e),true);
   }
 }
-
-function startAutoRefresh(){
-  stopAutoRefresh();
-  let ms = 0;
-  try { ms = Number(localStorage.getItem(AUTO_REFRESH_KEY)) || 0; } catch(e){}
-  if (!ms || ms < 15000) return;
-  autoRefreshTimer = setInterval(() => {
-    if (document.visibilityState === 'visible' && (currentPage === 'dashboard' || currentPage === 'users')) {
-      refreshAll(true).then(()=>render());
-    }
-  }, ms);
-}
-function stopAutoRefresh(){ if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; } }
 
 /* ============================================================
    STATS COMPUTATION
 ============================================================ */
-function computeStreak(logs){
-  const dates = new Set((logs||[]).filter(l => Number(l.hours) > 0).map(l => l.date));
-  if (!dates.size) return 0;
-  let cur = 0;
-  let d = new Date(); d.setHours(0,0,0,0);
-  if (!dates.has(dateStr(d))) d = new Date(d.getTime() - 86400000);
-  while (dates.has(dateStr(d))) { cur++; d = new Date(d.getTime() - 86400000); }
-  return cur;
-}
+function computeStreak(logs){const dates=new Set((logs||[]).filter(l=>Number(l.hours)>0).map(l=>l.date));if(!dates.size)return 0;let cur=0;let d=new Date();d.setHours(0,0,0,0);if(!dates.has(dateStr(d)))d=new Date(d.getTime()-86400000);while(dates.has(dateStr(d))){cur++;d=new Date(d.getTime()-86400000);}return cur;}
 
 function computeUserStats(state){
-  const chapters = state.chapters || {};
-  let weightSum = 0, total = 0, done = 0, mastered = 0, inProgress = 0, notStarted = 0;
-  const per = {};
-  SUBJECTS.forEach(s => {
-    let w = 0, d = 0, m = 0, inp = 0, ns = 0;
-    s.chapters.forEach((_, i) => {
-      const c = chapters[s.id + ':' + i];
-      const st = (c && c.status) || 0;
-      w += st === 0 ? 0 : st === 1 ? 0.5 : 1;
-      if (st >= 2) d++;
-      if (st === 3) m++;
-      if (st === 1) inp++;
-      if (st === 0) ns++;
-      total++;
-    });
-    weightSum += w; done += d; mastered += m; inProgress += inp; notStarted += ns;
-    per[s.id] = {
-      weight: w, done: d, total: s.chapters.length, mastered: m, inProgress: inp, notStarted: ns,
-      pct: s.chapters.length ? (w / s.chapters.length) * 100 : 0
-    };
-  });
-
-  const logs = state.logs || [];
-  let totalHours = 0, weekHours = 0, monthHours = 0;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const tStr = dateStr(today);
-  const weekStart = dateStr(new Date(today.getTime() - 6*86400000));
-  const monthStart = dateStr(new Date(today.getTime() - 29*86400000));
-  logs.forEach(l => {
-    const h = Number(l.hours) || 0;
-    if (h <= 0) return;
-    totalHours += h;
-    if (l.date >= weekStart && l.date <= tStr) weekHours += h;
-    if (l.date >= monthStart && l.date <= tStr) monthHours += h;
-  });
-
-  const goals = state.goals || [];
-  const goalsDone = goals.filter(g => g.done).length;
-
-  return {
-    progressPct: total ? (weightSum / total) * 100 : 0,
-    done, mastered, inProgress, notStarted,
-    per,
-    totalHours, weekHours, monthHours,
-    streak: computeStreak(logs),
-    goalsDone, goalsTotal: goals.length,
-    achievements: (state.achievements || []).length,
-    logs,
-    studyPlan: state.studyPlan || [],
-    sessionsDone: (state.studyPlan || []).filter(s => s.done).length,
-    sessionsTotal: (state.studyPlan || []).length
-  };
+  const chapters=state.chapters||{};
+  let weightSum=0,total=0,done=0,mastered=0,inProgress=0,notStarted=0;const per={};
+  SUBJECTS.forEach(s=>{let w=0,d=0,m=0,inp=0,ns=0;s.chapters.forEach((_,i)=>{const c=chapters[s.id+':'+i];const st=(c&&c.status)||0;w+=st===0?0:st===1?0.5:1;if(st>=2)d++;if(st===3)m++;if(st===1)inp++;if(st===0)ns++;total++;});weightSum+=w;done+=d;mastered+=m;inProgress+=inp;notStarted+=ns;per[s.id]={weight:w,done:d,total:s.chapters.length,mastered:m,inProgress:inp,notStarted:ns,pct:s.chapters.length?(w/s.chapters.length)*100:0};});
+  const logs=state.logs||[];let totalHours=0,weekHours=0,monthHours=0;const today=new Date();today.setHours(0,0,0,0);const tStr=dateStr(today);const weekStart=dateStr(new Date(today.getTime()-6*86400000));const monthStart=dateStr(new Date(today.getTime()-29*86400000));
+  logs.forEach(l=>{const h=Number(l.hours)||0;if(h<=0)return;totalHours+=h;if(l.date>=weekStart&&l.date<=tStr)weekHours+=h;if(l.date>=monthStart&&l.date<=tStr)monthHours+=h;});
+  const goals=state.goals||[];const goalsDone=goals.filter(g=>g.done).length;
+  return {progressPct:total?(weightSum/total)*100:0,done,mastered,inProgress,notStarted,per,totalHours,weekHours,monthHours,streak:computeStreak(logs),goalsDone,goalsTotal:goals.length,achievements:(state.achievements||[]).length,logs,studyPlan:state.studyPlan||[],sessionsDone:(state.studyPlan||[]).filter(s=>s.done).length,sessionsTotal:(state.studyPlan||[]).length};
 }
 
-function studyByDate(logs, days){
-  const map = {};
-  const today = new Date(); today.setHours(0,0,0,0);
-  for (let i = days - 1; i >= 0; i--) {
-    map[dateStr(new Date(today.getTime() - i*86400000))] = 0;
-  }
-  (logs || []).forEach(l => {
-    if (map[l.date] !== undefined) map[l.date] += Number(l.hours) || 0;
-  });
-  return map;
-}
+function studyByDate(logs,days){const map={};const today=new Date();today.setHours(0,0,0,0);for(let i=days-1;i>=0;i--)map[dateStr(new Date(today.getTime()-i*86400000))]=0;(logs||[]).forEach(l=>{if(map[l.date]!==undefined)map[l.date]+=Number(l.hours)||0;});return map;}
 
 /* ============================================================
-   NAVIGATION / RENDER
+   NAV
 ============================================================ */
-const NAV_SECTIONS = [
-  { title:'Overview', items:[
-    { id:'dashboard', icon:'fa-chart-pie', label:'Dashboard' },
-    { id:'users',     icon:'fa-users', label:'Users' }
-  ]},
-  { title:'Management', items:[
-    { id:'resources', icon:'fa-cloud-arrow-up', label:'Resources' }
-  ]},
-  { title:'System', items:[
-    { id:'settings', icon:'fa-gear', label:'Settings' }
-  ]}
+const NAV_SECTIONS=[
+{title:'Overview',items:[{id:'dashboard',icon:'fa-chart-pie',label:'Dashboard'},{id:'users',icon:'fa-users',label:'Users'},{id:'allowed',icon:'fa-user-plus',label:'Allowed Phones'}]},
+{title:'Management',items:[{id:'pyq',icon:'fa-file-circle-question',label:'PYQ Papers'},{id:'resources',icon:'fa-cloud-arrow-up',label:'Resources'}]},
+{title:'System',items:[{id:'settings',icon:'fa-gear',label:'Settings'}]}
 ];
 
-function buildNav(){
-  $('nav').innerHTML = NAV_SECTIONS.map(sec =>
-    '<div class="nav-section">'+sec.title+'</div>' +
-    sec.items.map(n => '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+'</button>').join('')
-  ).join('');
-  $('nav').querySelectorAll('.nav-item').forEach(el => {
-    el.addEventListener('click', () => navigate(el.dataset.page));
-  });
-}
+function buildNav(){const pendingCount=allowedPhonesCache.filter(a=>a.status==='pending').length;const pyqCount=pyqCache.length;
+$('nav').innerHTML=NAV_SECTIONS.map(sec=>'<div class="nav-section">'+sec.title+'</div>'+sec.items.map(n=>{let badge='';if(n.id==='allowed'&&pendingCount>0)badge='<span class="nav-badge">'+pendingCount+'</span>';else if(n.id==='pyq'&&pyqCount>0)badge='<span class="nav-badge" style="background:var(--primary);color:#fff">'+pyqCount+'</span>';return '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+badge+'</button>';}).join('')).join('');
+$('nav').querySelectorAll('.nav-item').forEach(el=>{el.addEventListener('click',()=>navigate(el.dataset.page));});}
 
-function updateNav(){
-  const active = currentPage === 'user' ? 'users' : currentPage;
-  document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.page === active);
-  });
-}
+function updateNav(){const active=currentPage==='user'?'users':currentPage;document.querySelectorAll('.nav-item').forEach(el=>{el.classList.toggle('active',el.dataset.page===active);});}
+function setTopbarTitle(){const titles={dashboard:'Dashboard',users:'Users',user:'User Details',allowed:'Allowed Phones',pyq:'PYQ Papers',resources:'Resources',settings:'Settings'};$('topbar-title').textContent=titles[currentPage]||'Admin';}
+function navigate(page){currentPage=page;document.body.classList.remove('sidebar-open');render();window.scrollTo(0,0);}
+function destroyCharts(){Object.keys(charts).forEach(k=>{try{charts[k].destroy();}catch(e){}delete charts[k];});}
 
-function setTopbarTitle(){
-  const titles = { dashboard:'Dashboard', users:'Users', user:'User Details', resources:'Resources', settings:'Settings' };
-  $('topbar-title').textContent = titles[currentPage] || 'Admin';
-}
-
-function navigate(page){
-  currentPage = page;
-  document.body.classList.remove('sidebar-open');
-  render();
-  window.scrollTo(0,0);
-}
-
-function destroyCharts(){
-  Object.keys(charts).forEach(k => { try { charts[k].destroy(); } catch(e){} delete charts[k]; });
-}
-
-function render(){
-  destroyCharts();
-  updateNav();
-  setTopbarTitle();
-  const view = $('view');
-  if (currentPage === 'dashboard') view.innerHTML = dashboardHTML();
-  else if (currentPage === 'users') view.innerHTML = usersHTML();
-  else if (currentPage === 'user') view.innerHTML = userDetailHTML();
-  else if (currentPage === 'resources') view.innerHTML = resourcesHTML();
-  else if (currentPage === 'settings') view.innerHTML = settingsHTML();
-  else view.innerHTML = '<div class="empty">Unknown page</div>';
-
-  if (currentPage === 'dashboard') initDashboardCharts();
-  if (currentPage === 'user') initUserCharts();
-  if (currentPage === 'resources') wireResourcesPage();
-  if (currentPage === 'users') wireUsersPage();
-  if (currentPage === 'settings') wireSettingsPage();
-
-  // Global copy-password wiring for any element with [data-copy-pwd]
-  document.querySelectorAll('[data-copy-pwd]').forEach(btn => {
-    if (btn.dataset.copyWired) return;
-    btn.dataset.copyWired = '1';
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      copyText(btn.dataset.copyPwd);
-    });
-  });
-}
+function render(){destroyCharts();buildNav();updateNav();setTopbarTitle();const view=$('view');
+if(currentPage==='dashboard')view.innerHTML=dashboardHTML();
+else if(currentPage==='users')view.innerHTML=usersHTML();
+else if(currentPage==='user')view.innerHTML=userDetailHTML();
+else if(currentPage==='allowed')view.innerHTML=allowedPhonesHTML();
+else if(currentPage==='pyq')view.innerHTML=pyqPapersHTML();
+else if(currentPage==='resources')view.innerHTML=resourcesHTML();
+else if(currentPage==='settings')view.innerHTML=settingsHTML();
+else view.innerHTML='<div class="empty">Unknown page</div>';
+if(currentPage==='dashboard')initDashboardCharts();
+if(currentPage==='user')initUserCharts();
+if(currentPage==='allowed')wireAllowedPhonesPage();
+if(currentPage==='pyq')wirePyqPage();
+if(currentPage==='resources')wireResourcesPage();
+if(currentPage==='users')wireUsersPage();
+if(currentPage==='settings')wireSettingsPage();}
 
 /* ============================================================
-   CHART OPTIONS
+   CHART HELPERS
 ============================================================ */
-function chartColors(){
-  const cs = getComputedStyle(document.documentElement);
-  return {
-    text: cs.getPropertyValue('--text-dim').trim() || '#9AA3B5',
-    faint: cs.getPropertyValue('--text-faint').trim() || '#697089',
-    grid: cs.getPropertyValue('--border').trim() || 'rgba(255,255,255,0.07)'
-  };
-}
-function baseChartOptions(yTitle, min, max, showLegend){
-  const c = chartColors();
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: !!showLegend,
-        position: 'bottom',
-        labels: { color: c.text, font: { size: 11, family: 'Inter' }, boxWidth: 10, boxHeight: 10, padding: 12, usePointStyle: true }
-      },
-      tooltip: {
-        backgroundColor: 'rgba(16,19,27,0.96)',
-        borderColor: 'rgba(167,139,250,0.4)',
-        borderWidth: 1, padding: 10,
-        titleColor: '#E7EAF0', bodyColor: '#9AA3B5',
-        titleFont: { size: 12, weight: '700' }, bodyFont: { size: 12 }
-      }
-    },
-    scales: {
-      x: { ticks: { color: c.text, font: { size: 11, family: 'Inter' } }, grid: { display: false } },
-      y: {
-        min: min, max: max,
-        title: yTitle ? { display: true, text: yTitle, color: c.faint, font: { size: 10, weight: '700' } } : undefined,
-        ticks: { color: c.text, font: { size: 11, family: 'Inter' } },
-        grid: { color: c.grid }
-      }
-    }
-  };
-}
+function chartColors(){const cs=getComputedStyle(document.documentElement);return {text:cs.getPropertyValue('--text-dim').trim()||'#9AA3B5',faint:cs.getPropertyValue('--text-faint').trim()||'#697089',grid:cs.getPropertyValue('--border').trim()||'rgba(255,255,255,0.07)'};}
+function baseChartOptions(yTitle,min,max,showLegend){const c=chartColors();return {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:!!showLegend,position:'bottom',labels:{color:c.text,font:{size:11,family:'Inter'},boxWidth:10,boxHeight:10,padding:12,usePointStyle:true}},tooltip:{backgroundColor:'rgba(16,19,27,0.96)',borderColor:'rgba(167,139,250,0.4)',borderWidth:1,padding:10,titleColor:'#E7EAF0',bodyColor:'#9AA3B5'}},scales:{x:{ticks:{color:c.text,font:{size:11}},grid:{display:false}},y:{min,max,title:yTitle?{display:true,text:yTitle,color:c.faint,font:{size:10,weight:'700'}}:undefined,ticks:{color:c.text,font:{size:11}},grid:{color:c.grid}}}};}
+function kpiCard(color,icon,label,value,sub){return '<div class="kpi"><div class="kpi-icon '+color+'">'+fa(icon)+'</div><div class="kpi-value">'+value+'</div><div class="kpi-label">'+label+'</div>'+(sub?'<div class="kpi-sub">'+sub+'</div>':'')+'</div>';}
 
 /* ============================================================
    DASHBOARD
 ============================================================ */
-function dashboardHTML(){
-  if (!usersCache.length) {
-    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">No users yet — data will appear once profiles are created in the app.</div></div></div>' +
-      '<div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users found in the database yet.</div></div>';
-  }
+function dashboardHTML(){if(!usersCache.length){return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">No users yet</div></div></div><div class="info-banner">'+fa('fa-circle-info')+'<div><b>Getting started:</b> Add a phone number in <b>Allowed Phones</b>, then students can sign up.</div></div><div class="card"><div class="empty">'+fa('fa-user-plus')+'<br><br>No users yet.</div></div>';}
+let totalHours=0,totalChapters=0,totalMastered=0,sumProgress=0;const subjectSums={};SUBJECTS.forEach(s=>subjectSums[s.id]=0);
+usersCache.forEach(u=>{const st=statsCache[u.id];if(!st)return;totalHours+=st.totalHours;totalChapters+=st.done;totalMastered+=st.mastered;sumProgress+=st.progressPct;SUBJECTS.forEach(s=>{subjectSums[s.id]+=st.per[s.id].pct;});});
+const avgProgress=usersCache.length?sumProgress/usersCache.length:0;
+const totalResources=libraryCache.reduce((sum,e)=>sum+(e.pushedTo?.length||0),0);
+const pendingInvites=allowedPhonesCache.filter(a=>a.status==='pending').length;
+const activeWhitelist=allowedPhonesCache.filter(a=>a.status==='active').length;
 
-  let totalHours = 0, totalChapters = 0, totalMastered = 0, totalInProgress = 0, totalNotStarted = 0;
-  let sumProgress = 0;
-  const subjectSums = {};
-  SUBJECTS.forEach(s => subjectSums[s.id] = 0);
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">Overview of all '+usersCache.length+' registered users</div></div><button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button></div>'+
+(pendingInvites>0?'<div class="warn-banner">'+fa('fa-user-plus')+'<div><b>'+pendingInvites+' pending invite(s)</b> waiting. <a href="#" id="gotoPending" style="font-weight:700;text-decoration:underline">View them →</a></div></div>':'')+
+'<div class="kpi-grid">'+kpiCard('purple','fa-users','Total Users',usersCache.length,'registered')+kpiCard('yellow','fa-hourglass-half','Pending Invites',pendingInvites,'not signed up')+kpiCard('green','fa-circle-check','Active Whitelist',activeWhitelist,'signed up via WL')+kpiCard('blue','fa-clock','Total Study Hours',totalHours.toFixed(1),'across all users')+kpiCard('teal','fa-gauge-high','Avg Progress',avgProgress.toFixed(1)+'%','average')+kpiCard('purple','fa-file-circle-question','PYQ Papers',pyqCache.length,'available papers')+'</div>'+
+'<div class="chart-grid"><div class="card"><div class="card-head"><h3>'+fa('fa-chart-simple')+'Average Progress by Subject</h3></div><div class="chart-box"><canvas id="chart-subjects"></canvas></div></div><div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-hours"></canvas></div></div></div>'+
+'<div class="chart-grid"><div class="card"><div class="card-head"><h3>'+fa('fa-chart-pie')+'Chapter Status Distribution</h3></div><div class="chart-box"><canvas id="chart-status"></canvas></div></div><div class="card"><div class="card-head"><h3>'+fa('fa-ranking-star')+'Top Users by Progress</h3></div><div class="chart-box"><canvas id="chart-leaderboard"></canvas></div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3></div><div class="table-wrap"><table class="table"><thead><tr><th>User</th><th>Phone</th><th>Progress</th><th>Done</th><th>Hours</th><th>Streak</th><th>Last Active</th><th></th></tr></thead><tbody>'+usersCache.map(u=>{const st=statsCache[u.id]||{};const last=u.lastUpdated?formatDateTime(u.lastUpdated):'—';return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer"><td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td><td class="muted" style="font-size:12px">'+(u.phone?esc(u.phone):'<span class="pill gray">none</span>')+'</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td><td><b>'+(st.done||0)+'</b></td><td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td><td><span class="pill yellow">'+(st.streak||0)+'d</span></td><td class="muted" style="font-size:11.5px">'+esc(last)+'</td><td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td></tr>';}).join('')+'</tbody></table></div></div>';}
 
-  usersCache.forEach(u => {
-    const st = statsCache[u.id];
-    if (!st) return;
-    totalHours += st.totalHours;
-    totalChapters += st.done;
-    totalMastered += st.mastered;
-    totalInProgress += st.inProgress;
-    totalNotStarted += st.notStarted;
-    sumProgress += st.progressPct;
-    SUBJECTS.forEach(s => { subjectSums[s.id] += st.per[s.id].pct; });
-  });
-  const avgProgress = usersCache.length ? sumProgress / usersCache.length : 0;
+function initDashboardCharts(){if(!usersCache.length)return;
+const subjectCanvas=$('chart-subjects');if(subjectCanvas){const data=SUBJECTS.map(s=>{let sum=0;usersCache.forEach(u=>{sum+=(statsCache[u.id]?.per[s.id]?.pct||0);});return usersCache.length?+(sum/usersCache.length).toFixed(1):0;});charts.subjects=new Chart(subjectCanvas,{type:'bar',data:{labels:SUBJECTS.map(s=>s.name),datasets:[{label:'Avg Progress %',data,backgroundColor:SUBJECTS.map(s=>hexA(s.color,0.7)),borderColor:SUBJECTS.map(s=>s.color),borderWidth:1.5,borderRadius:8,maxBarThickness:60}]},options:baseChartOptions('Progress %',0,100)});}
+const hoursCanvas=$('chart-hours');if(hoursCanvas){const today=new Date();today.setHours(0,0,0,0);const labels=[];const totals={};for(let i=13;i>=0;i--){const ds=dateStr(new Date(today.getTime()-i*86400000));labels.push(ds.slice(5));totals[ds]=0;}usersCache.forEach(u=>{(statsCache[u.id]?.logs||[]).forEach(l=>{if(totals[l.date]!==undefined)totals[l.date]+=Number(l.hours)||0;});});const data=Object.keys(totals).map(k=>+totals[k].toFixed(2));charts.hours=new Chart(hoursCanvas,{type:'line',data:{labels,datasets:[{label:'Total hours',data,borderColor:'#A78BFA',backgroundColor:'rgba(167,139,250,0.15)',fill:true,tension:.35,borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#A78BFA'}]},options:baseChartOptions('Hours')});}
+const statusCanvas=$('chart-status');if(statusCanvas){let notStarted=0,inProgress=0,completed=0,mastered=0;usersCache.forEach(u=>{const st=statsCache[u.id];if(!st)return;notStarted+=st.notStarted;inProgress+=st.inProgress;completed+=Math.max(0,st.done-st.mastered);mastered+=st.mastered;});charts.status=new Chart(statusCanvas,{type:'doughnut',data:{labels:['Not Started','In Progress','Completed','Mastered'],datasets:[{data:[notStarted,inProgress,completed,mastered],backgroundColor:['rgba(239,68,68,0.7)','rgba(251,191,36,0.8)','rgba(74,222,128,0.8)','rgba(167,139,250,0.85)'],borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:chartColors().text,font:{size:11},usePointStyle:true}}}});}
+const lbCanvas=$('chart-leaderboard');if(lbCanvas){const lb=usersCache.map(u=>({name:u.name,pct:statsCache[u.id]?.progressPct||0})).sort((a,b)=>b.pct-a.pct).slice(0,10);charts.leaderboard=new Chart(lbCanvas,{type:'bar',data:{labels:lb.map(x=>x.name),datasets:[{label:'Progress %',data:lb.map(x=>+x.pct.toFixed(1)),backgroundColor:lb.map((_,i)=>i===0?'rgba(251,191,36,0.85)':i===1?'rgba(167,139,250,0.75)':'rgba(96,165,250,0.7)'),borderRadius:6,maxBarThickness:24}]},options:Object.assign(baseChartOptions('Progress %',0,100),{indexAxis:'y'})});}
+document.querySelectorAll('[data-user-row]').forEach(row=>{row.addEventListener('click',e=>{if(e.target.closest('[data-view-user]'))return;openUser(row.dataset.userRow);});});
+document.querySelectorAll('[data-view-user]').forEach(btn=>{btn.addEventListener('click',e=>{e.stopPropagation();openUser(btn.dataset.viewUser);});});
+const csvBtn=$('dashExportCsv');if(csvBtn)csvBtn.addEventListener('click',exportUsersCSV);
+const pendingLink=$('gotoPending');if(pendingLink)pendingLink.addEventListener('click',e=>{e.preventDefault();navigate('allowed');});}
 
-  const totalResources = libraryCache.reduce((sum, e) => sum + (e.pushedTo?.length || 0), 0);
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div>' +
-    '<div class="page-sub">Overview of all ' + usersCache.length + ' registered users</div></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button class="btn" id="dashSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
-      '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
-    '</div>' +
-    '</div>' +
-
-    '<div class="kpi-grid">' +
-      kpiCard('purple','fa-users','Total Users', usersCache.length, 'registered profiles') +
-      kpiCard('blue','fa-clock','Total Study Hours', totalHours.toFixed(1), 'across all users') +
-      kpiCard('teal','fa-gauge-high','Avg Syllabus Progress', avgProgress.toFixed(1) + '%', 'average across users') +
-      kpiCard('green','fa-circle-check','Chapters Completed', totalChapters, 'combined completions') +
-      kpiCard('yellow','fa-star','Chapters Mastered', totalMastered, 'mastery level') +
-      kpiCard('purple','fa-cloud-arrow-up','Resources Pushed', totalResources, libraryCache.length + ' library entries') +
-    '</div>' +
-
-    '<div class="chart-grid">' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-simple')+'Average Progress by Subject</h3></div><div class="chart-box"><canvas id="chart-subjects"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-hours"></canvas></div></div>' +
-    '</div>' +
-
-    '<div class="chart-grid">' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-pie')+'Chapter Status Distribution</h3></div><div class="chart-box"><canvas id="chart-status"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-ranking-star')+'Top Users by Progress</h3></div><div class="chart-box"><canvas id="chart-leaderboard"></canvas></div></div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3><span class="muted">Click a row to view details</span></div>' +
-      '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Password</th><th>Last Active</th><th></th>' +
-      '</tr></thead><tbody>' +
-      usersCache.map(u => {
-        const st = statsCache[u.id] || {};
-        const last = u.lastUpdated ? formatDateTime(u.lastUpdated) : '—';
-        const pwd = getUserPassword(u);
-        return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer">' +
-          '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
-          '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
-          '<td><b>'+(st.done||0)+'</b></td>' +
-          '<td><b>'+(st.mastered||0)+'</b></td>' +
-          '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
-          '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
-          '<td><span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span></td>' +
-          '<td class="muted" style="font-size:11.5px">'+esc(last)+'</td>' +
-          '<td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td>' +
-        '</tr>';
-      }).join('') +
-      '</tbody></table></div>' +
-    '</div>';
-}
-
-function kpiCard(color, icon, label, value, sub){
-  return '<div class="kpi"><div class="kpi-icon '+color+'">'+fa(icon)+'</div>' +
-    '<div class="kpi-value">'+value+'</div>' +
-    '<div class="kpi-label">'+label+'</div>' +
-    (sub ? '<div class="kpi-sub">'+sub+'</div>' : '') + '</div>';
-}
-
-function initDashboardCharts(){
-  if (!usersCache.length) return;
-
-  const subjectCanvas = $('chart-subjects');
-  if (subjectCanvas) {
-    const data = SUBJECTS.map(s => {
-      let sum = 0;
-      usersCache.forEach(u => { sum += (statsCache[u.id]?.per[s.id]?.pct || 0); });
-      return usersCache.length ? +(sum / usersCache.length).toFixed(1) : 0;
-    });
-    charts.subjects = new Chart(subjectCanvas, {
-      type: 'bar',
-      data: {
-        labels: SUBJECTS.map(s => s.name),
-        datasets: [{
-          label: 'Avg Progress %',
-          data: data,
-          backgroundColor: SUBJECTS.map(s => hexA(s.color, 0.7)),
-          borderColor: SUBJECTS.map(s => s.color),
-          borderWidth: 1.5,
-          borderRadius: 8,
-          maxBarThickness: 60
-        }]
-      },
-      options: baseChartOptions('Progress %', 0, 100)
-    });
-  }
-
-  const hoursCanvas = $('chart-hours');
-  if (hoursCanvas) {
-    const today = new Date(); today.setHours(0,0,0,0);
-    const labels = [];
-    const totals = {};
-    for (let i = 13; i >= 0; i--) {
-      const ds = dateStr(new Date(today.getTime() - i*86400000));
-      labels.push(ds.slice(5));
-      totals[ds] = 0;
-    }
-    usersCache.forEach(u => {
-      (statsCache[u.id]?.logs || []).forEach(l => {
-        if (totals[l.date] !== undefined) totals[l.date] += Number(l.hours) || 0;
-      });
-    });
-    const data = Object.keys(totals).map(k => +totals[k].toFixed(2));
-    charts.hours = new Chart(hoursCanvas, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Total hours',
-          data: data,
-          borderColor: '#A78BFA',
-          backgroundColor: 'rgba(167,139,250,0.15)',
-          fill: true, tension: .35, borderWidth: 2.5,
-          pointRadius: 3, pointBackgroundColor: '#A78BFA', pointBorderColor: '#fff', pointBorderWidth: 1.5
-        }]
-      },
-      options: baseChartOptions('Hours', undefined, undefined)
-    });
-  }
-
-  const statusCanvas = $('chart-status');
-  if (statusCanvas) {
-    let notStarted = 0, inProgress = 0, completed = 0, mastered = 0;
-    usersCache.forEach(u => {
-      const st = statsCache[u.id]; if (!st) return;
-      notStarted += st.notStarted;
-      inProgress += st.inProgress;
-      completed += Math.max(0, st.done - st.mastered);
-      mastered += st.mastered;
-    });
-    charts.status = new Chart(statusCanvas, {
-      type: 'doughnut',
-      data: {
-        labels: ['Not Started', 'In Progress', 'Completed', 'Mastered'],
-        datasets: [{
-          data: [notStarted, inProgress, completed, mastered],
-          backgroundColor: ['rgba(148,163,184,0.7)', 'rgba(251,191,36,0.8)', 'rgba(74,222,128,0.8)', 'rgba(167,139,250,0.85)'],
-          borderColor: 'rgba(0,0,0,0.0)',
-          borderWidth: 0,
-          hoverOffset: 6
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        cutout: '62%',
-        plugins: {
-          legend: { position: 'bottom', labels: { color: chartColors().text, font: { size: 11, family: 'Inter' }, boxWidth: 10, boxHeight: 10, padding: 12, usePointStyle: true } },
-          tooltip: { backgroundColor: 'rgba(16,19,27,0.96)', borderColor: 'rgba(167,139,250,0.4)', borderWidth: 1, padding: 10 }
-        }
-      }
-    });
-  }
-
-  const lbCanvas = $('chart-leaderboard');
-  if (lbCanvas) {
-    const lb = usersCache.map(u => ({ name: u.name, pct: statsCache[u.id]?.progressPct || 0 }))
-      .sort((a,b) => b.pct - a.pct).slice(0, 10);
-    charts.leaderboard = new Chart(lbCanvas, {
-      type: 'bar',
-      data: {
-        labels: lb.map(x => x.name),
-        datasets: [{
-          label: 'Progress %',
-          data: lb.map(x => +x.pct.toFixed(1)),
-          backgroundColor: lb.map((_, i) => i === 0 ? 'rgba(251,191,36,0.85)' : i === 1 ? 'rgba(167,139,250,0.75)' : i === 2 ? 'rgba(96,165,250,0.7)' : 'rgba(45,212,191,0.55)'),
-          borderRadius: 6,
-          maxBarThickness: 24
-        }]
-      },
-      options: Object.assign(baseChartOptions('Progress %', 0, 100), { indexAxis: 'y' })
-    });
-    charts.leaderboard.options.indexAxis = 'y';
-  }
-
-  document.querySelectorAll('[data-user-row]').forEach(row => {
-    row.addEventListener('click', (e) => {
-      if (e.target.closest('[data-view-user]')) return;
-      openUser(row.dataset.userRow);
-    });
-  });
-  document.querySelectorAll('[data-view-user]').forEach(btn => {
-    btn.addEventListener('click', (e) => { e.stopPropagation(); openUser(btn.dataset.viewUser); });
-  });
-  const csvBtn = $('dashExportCsv');
-  if (csvBtn) csvBtn.addEventListener('click', exportUsersCSV);
-  const syncBtn = $('dashSyncBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
-}
-
-function openUser(userId){
-  selectedUserId = userId;
-  currentPage = 'user';
-  render();
-  window.scrollTo(0,0);
-}
+function openUser(userId){selectedUserId=userId;currentPage='user';render();window.scrollTo(0,0);}
 
 /* ============================================================
-   USERS PAGE
+   USERS
 ============================================================ */
-let usersSort = 'name';
-let usersQuery = '';
+let usersSort='name';let usersQuery='';
+function usersHTML(){if(!usersCache.length)return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div><div class="page-sub">No profiles yet</div></div></div><div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users yet.</div></div>';
+let list=usersCache.slice();if(usersQuery){const q=usersQuery.toLowerCase();list=list.filter(u=>(u.name||'').toLowerCase().includes(q)||u.id.toLowerCase().includes(q)||(u.phone||'').includes(q));}
+if(usersSort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+else if(usersSort==='progress')list.sort((a,b)=>(statsCache[b.id]?.progressPct||0)-(statsCache[a.id]?.progressPct||0));
+else if(usersSort==='hours')list.sort((a,b)=>(statsCache[b.id]?.totalHours||0)-(statsCache[a.id]?.totalHours||0));
+else if(usersSort==='lastActive')list.sort((a,b)=>(b.lastUpdated?.getTime()||0)-(a.lastUpdated?.getTime()||0));
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div><div class="page-sub">'+usersCache.length+' registered</div></div><button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button></div>'+
+'<div class="card"><div class="form-row" style="grid-template-columns:1fr 220px"><input type="text" class="input" id="userSearch" placeholder="Search…" value="'+esc(usersQuery)+'"><select class="input" id="userSort"><option value="name"'+(usersSort==='name'?' selected':'')+'>Name A–Z</option><option value="progress"'+(usersSort==='progress'?' selected':'')+'>Progress</option><option value="hours"'+(usersSort==='hours'?' selected':'')+'>Hours</option><option value="lastActive"'+(usersSort==='lastActive'?' selected':'')+'>Last active</option></select></div>'+
+'<div class="table-wrap"><table class="table"><thead><tr><th>User</th><th>Phone</th><th>Progress</th><th>Done</th><th>Hours</th><th>Actions</th></tr></thead><tbody>'+(list.length?list.map(u=>{const st=statsCache[u.id]||{};return '<tr><td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td><td class="muted">'+(u.phone?esc(u.phone):'—')+'</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px">'+(st.progressPct||0).toFixed(0)+'%</span></div></td><td><b>'+(st.done||0)+'</b></td><td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td><td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button> <button class="btn sm danger" data-delete-user="'+esc(u.id)+'">Delete</button></td></tr>';}).join(''):'<tr><td colspan="6"><div class="empty">No users match.</div></td></tr>')+'</tbody></table></div></div>';}
 
-function usersHTML(){
-  if (!usersCache.length) {
-    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div><div class="page-sub">No profiles yet</div></div></div>' +
-      '<div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users found in the database.<br>Users can be created from the main app.</div></div>';
-  }
+function wireUsersPage(){const search=$('userSearch');if(search){let deb;search.addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>{usersQuery=search.value;render();const s=$('userSearch');if(s){s.focus();s.selectionStart=s.selectionEnd=s.value.length;}},200);});}
+const sortSel=$('userSort');if(sortSel)sortSel.addEventListener('change',()=>{usersSort=sortSel.value;render();});
+document.querySelectorAll('[data-view-user]').forEach(btn=>{btn.addEventListener('click',()=>openUser(btn.dataset.viewUser));});
+document.querySelectorAll('[data-delete-user]').forEach(btn=>{btn.addEventListener('click',()=>deleteUser(btn.dataset.deleteUser));});
+const exportBtn=$('usersExportCsv');if(exportBtn)exportBtn.addEventListener('click',exportUsersCSV);}
 
-  let list = usersCache.slice();
-  if (usersQuery) {
-    const q = usersQuery.toLowerCase();
-    list = list.filter(u => (u.name || '').toLowerCase().includes(q) || u.id.toLowerCase().includes(q));
-  }
-  if (usersSort === 'name') list.sort((a,b) => (a.name||'').localeCompare(b.name||''));
-  else if (usersSort === 'progress') list.sort((a,b) => (statsCache[b.id]?.progressPct || 0) - (statsCache[a.id]?.progressPct || 0));
-  else if (usersSort === 'hours') list.sort((a,b) => (statsCache[b.id]?.totalHours || 0) - (statsCache[a.id]?.totalHours || 0));
-  else if (usersSort === 'lastActive') list.sort((a,b) => (b.lastUpdated?.getTime() || 0) - (a.lastUpdated?.getTime() || 0));
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div>' +
-    '<div class="page-sub">' + usersCache.length + ' registered profiles</div></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button class="btn" id="syncAllUsersBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
-      '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
-    '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="form-row" style="grid-template-columns:1fr 220px">' +
-        '<input type="text" class="input" id="userSearch" placeholder="Search by name or id…" value="'+esc(usersQuery)+'">' +
-        '<select class="input" id="userSort">' +
-          '<option value="name"'+(usersSort==='name'?' selected':'')+'>Sort: Name (A–Z)</option>' +
-          '<option value="progress"'+(usersSort==='progress'?' selected':'')+'>Sort: Progress (high → low)</option>' +
-          '<option value="hours"'+(usersSort==='hours'?' selected':'')+'>Sort: Study hours (high → low)</option>' +
-          '<option value="lastActive"'+(usersSort==='lastActive'?' selected':'')+'>Sort: Last active (recent)</option>' +
-        '</select>' +
-      '</div>' +
-      '<div id="syncProgress" style="display:none;margin:10px 0 14px">' +
-        '<div class="progress-track" style="height:9px"><div class="progress-fill" id="syncFill" style="width:0%"></div></div>' +
-        '<div class="muted" id="syncStatus" style="margin-top:8px">Ready</div>' +
-      '</div>' +
-      '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Password</th><th>Last Active</th><th>Actions</th>' +
-      '</tr></thead><tbody>' +
-      (list.length ? list.map(u => {
-        const st = statsCache[u.id] || {};
-        const pwd = getUserPassword(u);
-        return '<tr>' +
-          '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
-          '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
-          '<td><b>'+(st.done||0)+'</b></td>' +
-          '<td><b>'+(st.mastered||0)+'</b></td>' +
-          '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
-          '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
-          '<td><span class="pill green">'+(st.goalsDone||0)+'/'+(st.goalsTotal||0)+'</span></td>' +
-          '<td><div style="display:flex;align-items:center;gap:5px">' +
-            '<span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span>' +
-            (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
-          '</div></td>' +
-          '<td class="muted" style="font-size:11.5px">'+(u.lastUpdated ? formatDateTime(u.lastUpdated) : '—')+'</td>' +
-          '<td style="white-space:nowrap">' +
-            '<button class="btn sm" data-view-user="'+esc(u.id)+'">View</button> ' +
-            '<button class="btn sm" data-sync-user="'+esc(u.id)+'" title="Sync admin resources to this user"><i class="fas fa-arrows-rotate"></i></button> ' +
-            '<button class="btn sm danger" data-delete-user="'+esc(u.id)+'">Delete</button>' +
-          '</td>' +
-        '</tr>';
-      }).join('') : '<tr><td colspan="10"><div class="empty">No users match your search.</div></td></tr>') +
-      '</tbody></table></div>' +
-    '</div>';
-}
-
-function wireUsersPage(){
-  const search = $('userSearch');
-  if (search) {
-    let deb;
-    search.addEventListener('input', () => {
-      clearTimeout(deb);
-      deb = setTimeout(() => { usersQuery = search.value; render(); const s = $('userSearch'); if (s) { s.focus(); s.selectionStart = s.selectionEnd = s.value.length; } }, 200);
-    });
-  }
-  const sortSel = $('userSort');
-  if (sortSel) sortSel.addEventListener('change', () => { usersSort = sortSel.value; render(); });
-  document.querySelectorAll('[data-view-user]').forEach(btn => {
-    btn.addEventListener('click', () => openUser(btn.dataset.viewUser));
-  });
-  document.querySelectorAll('[data-delete-user]').forEach(btn => {
-    btn.addEventListener('click', () => deleteUser(btn.dataset.deleteUser));
-  });
-  document.querySelectorAll('[data-sync-user]').forEach(btn => {
-    btn.addEventListener('click', () => syncOneUser(btn.dataset.syncUser));
-  });
-  const exportBtn = $('usersExportCsv');
-  if (exportBtn) exportBtn.addEventListener('click', exportUsersCSV);
-  const syncAllBtn = $('syncAllUsersBtn');
-  if (syncAllBtn) syncAllBtn.addEventListener('click', () => runSyncAllUsers(syncAllBtn, 'syncProgress', 'syncFill', 'syncStatus'));
-}
-
-async function deleteUser(userId){
-  const u = usersCache.find(x => x.id === userId);
-  if (!u) return;
-  if (!confirm('Permanently delete user "' + u.name + '"?\n\nThis removes their progress, logs, chapter notes, resources and all related data. This cannot be undone.')) return;
-  if (!confirm('Are you absolutely sure? Last chance — click OK to permanently delete "' + u.name + '".')) return;
-  try {
-    setSyncStatus('saving', 'Deleting…');
-    const sub = await db.collection('users').doc(userId).collection('chapterData').get();
-    let batch = db.batch();
-    let ops = 0;
-    sub.docs.forEach(d => { batch.delete(d.ref); ops++; });
-    batch.delete(db.collection('users').doc(userId)); ops++;
-    if (ops > 0) await batch.commit();
-    showToast('User "' + u.name + '" deleted');
-    await refreshAll(true);
-    render();
-  } catch(e) {
-    console.error(e);
-    showToast('Delete failed: ' + (e.message || e), true);
-    setSyncStatus('error', 'Delete failed');
-  }
-}
+async function deleteUser(userId){const u=usersCache.find(x=>x.id===userId);if(!u)return;if(!confirm('Permanently delete "'+u.name+'"?\n\nThis removes all their data.'))return;if(!confirm('Last chance — delete "'+u.name+'"?'))return;
+try{setSyncStatus('saving','Deleting…');const sub=await db.collection('users').doc(userId).collection('chapterData').get();let batch=db.batch();let ops=0;sub.docs.forEach(d=>{batch.delete(d.ref);ops++;});batch.delete(db.collection('users').doc(userId));ops++;if(ops>0)await batch.commit();showToast('User deleted');await refreshAll(true);render();}catch(e){showToast('Delete failed: '+(e.message||e),true);}}
 
 /* ============================================================
-   SYNC: push every adminLibrary entry to users.
-   Only touches admin-pushed resources (addedBy:'admin' or matching id).
-   Never removes user-created resources.
+   ALLOWED PHONES
 ============================================================ */
-async function syncResourceToUser(userId, entry){
-  const subj = SUBJECTS.find(s => s.id === entry.subjectId);
-  if (!subj) return 'skipped';
-  const chapterTitle = subj.chapters[entry.chapterIndex];
-  if (!chapterTitle) return 'skipped';
-  const resource = entry.resource;
-  if (!resource || !resource.id) return 'skipped';
+function allowedPhonesHTML(){
+const pending=allowedPhonesCache.filter(a=>a.status==='pending').length;
+const active=allowedPhonesCache.filter(a=>a.status==='active').length;
+const revoked=allowedPhonesCache.filter(a=>a.status==='revoked').length;
+const missingWhitelist=usersCache.filter(u=>u.phone&&!allowedPhonesCache.some(a=>a.phone===u.phone));
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(251,191,36,0.15);color:var(--yellow)">'+fa('fa-user-plus')+'</div>Allowed Phones</div><div class="page-sub">Only whitelisted phone numbers can create a new profile</div></div></div>'+
+'<div class="info-banner">'+fa('fa-circle-info')+'<div><b>How it works:</b> Add a phone number here. The student opens the app, enters that phone number, and sets their own password. Revoking prevents new signups.</div></div>'+
+(missingWhitelist.length>0?'<div class="warn-banner">'+fa('fa-triangle-exclamation')+'<div><b>'+missingWhitelist.length+' existing user(s) have a phone but no whitelist entry.</b> <button class="btn sm" id="syncExistingBtn" style="margin-left:6px"><i class="fas fa-link"></i> Sync</button></div></div>':'')+
+'<div class="kpi-grid">'+kpiCard('yellow','fa-hourglass-half','Pending',pending,'waiting for signup')+kpiCard('green','fa-circle-check','Active',active,'signed up')+kpiCard('red','fa-ban','Revoked',revoked,'access removed')+kpiCard('purple','fa-list','Total',allowedPhonesCache.length,'all entries')+'</div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-plus-circle')+'Add Phone Number</h3></div><div class="form-row"><div><label class="lbl">Phone number</label><input type="tel" class="input" id="newPhone" placeholder="9876543210" maxlength="20"></div><div><label class="lbl">Name (optional)</label><input type="text" class="input" id="newPhoneName" placeholder="e.g. Tejas" maxlength="50"></div></div>'+
+'<div class="form-group"><label class="lbl">Notes (optional)</label><input type="text" class="input" id="newPhoneNotes" placeholder="e.g. Batch 2026A" maxlength="200"></div>'+
+'<div class="form-actions"><button class="btn" id="bulkAddBtn"><i class="fas fa-list"></i> Bulk Add</button><button class="btn primary" id="addPhoneBtn"><i class="fas fa-plus"></i> Add to Whitelist</button></div>'+
+'<div id="bulkAddWrap" style="display:none;margin-top:14px;padding:14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px"><label class="lbl">Bulk add — one per line (phone, or "phone, name")</label><textarea class="input" id="bulkPhones" placeholder="9876543210, Tejas&#10;9876543211, Priya"></textarea><div class="form-actions" style="margin-top:10px"><button class="btn" id="bulkCancelBtn">Cancel</button><button class="btn primary" id="bulkCommitBtn"><i class="fas fa-cloud-arrow-up"></i> Add All</button></div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-list')+'Whitelist ('+allowedPhonesCache.length+')</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="input" id="phoneFilter" style="width:auto;padding:6px 10px;font-size:12px"><option value="all">All statuses</option><option value="pending">Pending</option><option value="active">Active</option><option value="revoked">Revoked</option></select><input type="text" class="input" id="phoneSearch" placeholder="Search…" style="width:auto;padding:6px 10px;font-size:12px;min-width:200px"></div></div>'+
+'<div id="phoneTableWrap"></div></div>';}
 
-  const slug = slugify(chapterTitle);
-  const docId = entry.subjectId + '_' + slug;
-  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
-  const snap = await ref.get();
+function renderPhoneTable(){const wrap=$('phoneTableWrap');if(!wrap)return;const filter=$('phoneFilter')?.value||'all';const search=($('phoneSearch')?.value||'').toLowerCase();
+let list=allowedPhonesCache.slice();if(filter!=='all')list=list.filter(a=>a.status===filter);if(search)list=list.filter(a=>a.phone.includes(search)||(a.name||'').toLowerCase().includes(search)||(a.notes||'').toLowerCase().includes(search));
+if(!list.length){wrap.innerHTML='<div class="empty">'+fa('fa-user-slash')+'<br><br>No phone numbers match.</div>';return;}
+wrap.innerHTML='<div class="table-wrap"><table class="table"><thead><tr><th>Phone</th><th>Name</th><th>Status</th><th>Linked User</th><th>Added</th><th>Actions</th></tr></thead><tbody>'+list.map(a=>{let statusClass=a.status==='pending'?'yellow':a.status==='active'?'green':'red';let statusLabel=a.status==='pending'?'Pending':a.status==='active'?'Active':'Revoked';const linkedUser=a.userId?usersCache.find(u=>u.id===a.userId):null;const linkedCell=linkedUser?'<span class="avatar-sm" style="background:'+nameToColor(linkedUser.name)+'">'+esc(initials(linkedUser.name))+'</span><b>'+esc(linkedUser.name)+'</b>':'<span class="muted">—</span>';
+let actions='';if(a.status==='pending')actions+='<button class="btn sm" data-revoke="'+esc(a.phone)+'">Revoke</button> ';if(a.status==='revoked')actions+='<button class="btn sm success" data-reactivate="'+esc(a.phone)+'">Reactivate</button> ';actions+='<button class="btn sm danger" data-delete-phone="'+esc(a.phone)+'">Delete</button>';
+return '<tr><td><b style="font-family:monospace">'+esc(a.phone)+'</b></td><td>'+esc(a.name||'—')+'</td><td><span class="pill '+statusClass+'">'+statusLabel+'</span></td><td>'+linkedCell+'</td><td class="muted" style="font-size:11.5px">'+(a.addedAt?formatDate(dateStr(a.addedAt)):'—')+'</td><td style="white-space:nowrap">'+actions+'</td></tr>';}).join('')+'</tbody></table></div>';
+wrap.querySelectorAll('[data-revoke]').forEach(btn=>btn.addEventListener('click',()=>revokePhone(btn.dataset.revoke)));
+wrap.querySelectorAll('[data-reactivate]').forEach(btn=>btn.addEventListener('click',()=>reactivatePhone(btn.dataset.reactivate)));
+wrap.querySelectorAll('[data-delete-phone]').forEach(btn=>btn.addEventListener('click',()=>deletePhone(btn.dataset.deletePhone)));}
 
-  const stampResource = Object.assign({}, resource, { addedBy: 'admin' });
+function wireAllowedPhonesPage(){$('addPhoneBtn')?.addEventListener('click',handleAddPhone);$('newPhone')?.addEventListener('keydown',e=>{if(e.key==='Enter')handleAddPhone();});$('bulkAddBtn')?.addEventListener('click',()=>{$('bulkAddWrap').style.display='block';$('bulkPhones').focus();});$('bulkCancelBtn')?.addEventListener('click',()=>{$('bulkAddWrap').style.display='none';$('bulkPhones').value='';});$('bulkCommitBtn')?.addEventListener('click',handleBulkAdd);$('phoneFilter')?.addEventListener('change',renderPhoneTable);$('phoneSearch')?.addEventListener('input',()=>{clearTimeout(wireAllowedPhonesPage._deb);wireAllowedPhonesPage._deb=setTimeout(renderPhoneTable,200);});$('syncExistingBtn')?.addEventListener('click',syncExistingUsers);renderPhoneTable();}
 
-  if (snap.exists) {
-    const data = snap.data() || {};
-    const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
-    const idx = resources.findIndex(r => r.id === resource.id);
-    if (idx >= 0) {
-      const cur = resources[idx];
-      const changed = cur.title !== resource.title
-        || cur.url !== resource.url
-        || (cur.description || '') !== (resource.description || '')
-        || cur.category !== resource.category
-        || cur.addedBy !== 'admin';
-      if (changed) {
-        resources[idx] = Object.assign({}, cur, {
-          title: resource.title,
-          url: resource.url,
-          description: resource.description || '',
-          category: resource.category,
-          addedBy: 'admin'
-        });
-        await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-        return 'updated';
-      }
-      return 'skipped';
-    }
-    // Not found by id — avoid duplicating a resource with same title+url
-    const dup = resources.some(r => r.title === resource.title && r.url === resource.url);
-    if (dup) return 'skipped';
-    resources.push(stampResource);
-    await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-    return 'added';
-  } else {
-    await ref.set({
-      stableId: slug,
-      subjectId: entry.subjectId,
-      chapterIndex: entry.chapterIndex,
-      resources: [stampResource],
-      checklist: DEFAULT_CHECKLIST.map((text, i) => ({ id: 'def_' + i, text: text, done: false, custom: false })),
-      personalNotes: [],
-      tests: [],
-      revisionSchedule: [],
-      updatedAt: Date.now()
-    });
-    return 'added';
-  }
-}
+async function addAllowedPhone(phone,name,notes){const norm=normalizePhone(phone);if(norm.length<10)throw new Error('Phone must be at least 10 digits');if(norm.length>15)throw new Error('Phone is too long');
+const existing=allowedPhonesCache.find(a=>a.phone===norm);if(existing){if(existing.status==='revoked'){await db.collection(ALLOWED_COLLECTION).doc(norm).update({status:'pending',revokedAt:null,name:name||existing.name,notes:notes||existing.notes});return {action:'reactivated',phone:norm};}if(existing.status==='active')throw new Error('This phone already has an active account');throw new Error('This phone is already whitelisted (pending)');}
+const existingUser=usersCache.find(u=>u.phone===norm);if(existingUser){await db.collection(ALLOWED_COLLECTION).doc(norm).set({name:name||existingUser.name,notes:notes||'Linked to existing user',status:'active',userId:existingUser.id,addedAt:firebase.firestore.FieldValue.serverTimestamp(),usedAt:firebase.firestore.FieldValue.serverTimestamp()});return {action:'linked',phone:norm,user:existingUser.name};}
+await db.collection(ALLOWED_COLLECTION).doc(norm).set({name:name||'',notes:notes||'',status:'pending',addedAt:firebase.firestore.FieldValue.serverTimestamp()});return {action:'added',phone:norm};}
 
-async function runSyncAllUsers(btn, progressId, fillId, statusId){
-  if (!usersCache.length) return showToast('No users to sync.', true);
-  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
+async function handleAddPhone(){const phone=$('newPhone').value;const name=$('newPhoneName').value.trim();const notes=$('newPhoneNotes').value.trim();const btn=$('addPhoneBtn');if(!phone.trim())return showToast('Please enter a phone number',true);btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Adding...';
+try{const res=await addAllowedPhone(phone,name,notes);let msg='';if(res.action==='added')msg='✓ '+res.phone+' added';else if(res.action==='reactivated')msg='✓ '+res.phone+' reactivated';else if(res.action==='linked')msg='✓ '+res.phone+' linked to "'+res.user+'"';showToast(msg);$('newPhone').value='';$('newPhoneName').value='';$('newPhoneNotes').value='';await refreshAll(true);render();}catch(e){showToast(e.message||'Failed',true);}finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-plus"></i> Add to Whitelist';}}
 
-  const confirmMsg = 'Sync ' + libraryCache.length + ' admin resource(s) to all ' + usersCache.length + ' user(s)?\n\n'
-    + '• Only admin-pushed resources are synced\n'
-    + '• User-created resources are NOT modified\n'
-    + '• Missing admin resources are added to each user\n'
-    + '• Existing admin resources are updated if they changed';
-  if (!confirm(confirmMsg)) return;
+async function handleBulkAdd(){const text=$('bulkPhones').value;if(!text.trim())return showToast('Please enter at least one phone',true);const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);const results={added:0,reactivated:0,linked:0,failed:[]};
+const btn=$('bulkCommitBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Adding...';
+for(const line of lines){const parts=line.split(',').map(p=>p.trim());const phone=parts[0];const name=parts[1]||'';try{const res=await addAllowedPhone(phone,name,'');if(res.action==='added')results.added++;else if(res.action==='reactivated')results.reactivated++;else if(res.action==='linked')results.linked++;}catch(e){results.failed.push(line+': '+e.message);}}
+btn.disabled=false;btn.innerHTML='<i class="fas fa-cloud-arrow-up"></i> Add All';
+let parts2=[];if(results.added)parts2.push(results.added+' added');if(results.reactivated)parts2.push(results.reactivated+' reactivated');if(results.linked)parts2.push(results.linked+' linked');if(results.failed.length)parts2.push(results.failed.length+' failed');showToast(parts2.join(' • '),results.failed.length>0);
+$('bulkPhones').value='';$('bulkAddWrap').style.display='none';await refreshAll(true);render();}
 
-  if (btn) btn.disabled = true;
-  const progressWrap = progressId ? $(progressId) : null;
-  const fill = fillId ? $(fillId) : null;
-  const status = statusId ? $(statusId) : null;
-  if (progressWrap) progressWrap.style.display = 'block';
-  if (fill) fill.style.width = '0%';
-  if (status) status.textContent = 'Syncing…';
+async function revokePhone(phone){const entry=allowedPhonesCache.find(a=>a.phone===phone);if(!entry)return;let msg='Revoke access for '+phone+'?';if(entry.status==='active')msg+='\n\nTheir existing account is NOT deleted.';if(!confirm(msg))return;try{await db.collection(ALLOWED_COLLECTION).doc(phone).update({status:'revoked',revokedAt:firebase.firestore.FieldValue.serverTimestamp()});showToast('Revoked');await refreshAll(true);render();}catch(e){showToast('Failed: '+(e.message||e),true);}}
+async function reactivatePhone(phone){try{await db.collection(ALLOWED_COLLECTION).doc(phone).update({status:'pending',revokedAt:null});showToast('Reactivated');await refreshAll(true);render();}catch(e){showToast('Failed: '+(e.message||e),true);}}
+async function deletePhone(phone){const entry=allowedPhonesCache.find(a=>a.phone===phone);if(!entry)return;let msg='Delete whitelist entry for '+phone+'?';if(entry.status==='active')msg+='\n\n⚠️ The user account will NOT be deleted.';if(!confirm(msg))return;try{await db.collection(ALLOWED_COLLECTION).doc(phone).delete();showToast('Deleted');await refreshAll(true);render();}catch(e){showToast('Failed: '+(e.message||e),true);}}
+async function syncExistingUsers(){const existingPhones=new Set(allowedPhonesCache.map(a=>a.phone));const toSync=usersCache.filter(u=>u.phone&&!existingPhones.has(u.phone));if(!toSync.length)return showToast('No users need syncing');if(!confirm('Link '+toSync.length+' user(s) to whitelist as active?'))return;let added=0;for(const u of toSync){try{await db.collection(ALLOWED_COLLECTION).doc(u.phone).set({name:u.name,notes:'Migrated',status:'active',userId:u.id,addedAt:firebase.firestore.FieldValue.serverTimestamp(),usedAt:firebase.firestore.FieldValue.serverTimestamp()});added++;}catch(e){}}showToast('Linked '+added);await refreshAll(true);render();}
 
-  const totalOps = libraryCache.length * usersCache.length;
-  let done = 0, added = 0, updated = 0, skipped = 0, failed = 0;
-  const allUserIds = usersCache.map(u => u.id);
+/* ============================================================
+   PYQ PAPERS MANAGEMENT
+============================================================ */
+function pyqPapersHTML(){
+const years=Array.from(new Set(pyqCache.map(p=>p.year))).filter(Boolean).sort((a,b)=>b-a);
+let list=pyqCache.slice();
+if(pyqFilter.subject!=='all')list=list.filter(p=>p.subjectId===pyqFilter.subject);
+if(pyqFilter.year!=='all')list=list.filter(p=>String(p.year)===String(pyqFilter.year));
+if(pyqFilter.search){const q=pyqFilter.search.toLowerCase();list=list.filter(p=>(p.title||'').toLowerCase().includes(q)||String(p.year||'').includes(q));}
+list.sort((a,b)=>(b.year||0)-(a.year||0));
 
-  // Track per-entry outcome so we can update pushedTo accurately
-  const entryOutcomes = {};
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">'+fa('fa-file-circle-question')+'</div>PYQ Papers</div><div class="page-sub">'+pyqCache.length+' papers in library — visible to students in PYQ Tracker</div></div>'+
+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pyqBulkBtn"><i class="fas fa-list"></i> Bulk Import</button><button class="btn primary" id="pyqAddBtn"><i class="fas fa-plus"></i> Add Paper</button></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-filter')+' Filters</h3><span class="muted">'+list.length+' of '+pyqCache.length+' papers</span></div>'+
+'<div class="form-row" style="grid-template-columns:1fr 1fr 1fr">'+
+'<select class="input" id="pyqFilterSubject"><option value="all">All Subjects</option>'+SUBJECTS.map(s=>'<option value="'+s.id+'"'+(pyqFilter.subject===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>'+
+'<select class="input" id="pyqFilterYear"><option value="all">All Years</option>'+years.map(y=>'<option value="'+y+'"'+(String(pyqFilter.year)===String(y)?' selected':'')+'>'+y+'</option>').join('')+'</select>'+
+'<input type="text" class="input" id="pyqFilterSearch" placeholder="Search…" value="'+esc(pyqFilter.search)+'"></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-library')+' Papers Library</h3></div>'+
+(list.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Year</th><th>Subject</th><th>Title</th><th>Category</th><th>Actions</th></tr></thead><tbody>'+list.map(p=>{const subj=SUBJECTS.find(s=>s.id===p.subjectId);const cat=PYQ_CATEGORIES.find(c=>c.id===p.category);return '<tr><td><b>'+(p.year||'—')+'</b></td><td>'+(subj?'<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>':'—')+'</td><td><b>'+esc(p.title||'Untitled')+'</b>'+(p.pdfUrl?' <a href="'+esc(p.pdfUrl)+'" target="_blank" rel="noopener" style="font-size:11px">open</a>':'')+'</td><td class="muted">'+esc(cat?cat.name:(p.category||'—'))+'</td><td style="white-space:nowrap"><button class="btn sm" data-pyq-edit="'+p.id+'"><i class="fas fa-pen"></i></button> <button class="btn sm danger" data-pyq-del="'+p.id+'"><i class="fas fa-trash"></i></button></td></tr>';}).join('')+'</tbody></table></div>'
+:'<div class="empty">'+fa('fa-box-open')+'<br><br>'+(pyqCache.length?'No papers match filters.':'No PYQ papers added yet.<br>Click "Add Paper" or "Bulk Import" to get started.')+'</div>')+
+'</div>';}
 
-  for (const entry of libraryCache) {
-    entryOutcomes[entry.id] = { added: 0, updated: 0, skipped: 0, failed: 0, succeededUserIds: [] };
-    for (const user of usersCache) {
-      try {
-        const result = await syncResourceToUser(user.id, entry);
-        if (result === 'added') { added++; entryOutcomes[entry.id].added++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-        else if (result === 'updated') { updated++; entryOutcomes[entry.id].updated++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-        else { skipped++; entryOutcomes[entry.id].skipped++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-      } catch(e) {
-        console.warn('Sync failed for', user.id, entry.id, e);
-        failed++; entryOutcomes[entry.id].failed++;
-      }
-      done++;
-      if (fill) fill.style.width = ((done/totalOps)*100).toFixed(0) + '%';
-      if (status) status.textContent = 'Syncing… ' + done + '/' + totalOps + ' — ' + (entry.chapterTitle || entry.subjectId);
-    }
-  }
+function wirePyqPage(){
+$('pyqAddBtn')?.addEventListener('click',()=>openPyqModal());
+$('pyqBulkBtn')?.addEventListener('click',()=>openPyqBulkModal());
+const subjSel=$('pyqFilterSubject');if(subjSel)subjSel.addEventListener('change',e=>{pyqFilter.subject=e.target.value;render();});
+const yearSel=$('pyqFilterYear');if(yearSel)yearSel.addEventListener('change',e=>{pyqFilter.year=e.target.value;render();});
+const searchIn=$('pyqFilterSearch');if(searchIn){let deb;searchIn.addEventListener('input',e=>{pyqFilter.search=e.target.value;clearTimeout(deb);deb=setTimeout(()=>{render();const inp=$('pyqFilterSearch');if(inp){inp.focus();inp.selectionStart=inp.selectionEnd=inp.value.length;}},250);});}
+document.querySelectorAll('[data-pyq-edit]').forEach(btn=>{btn.addEventListener('click',()=>{const paper=pyqCache.find(p=>p.id===btn.dataset.pyqEdit);if(paper)openPyqModal(paper);});});
+document.querySelectorAll('[data-pyq-del]').forEach(btn=>{btn.addEventListener('click',()=>deletePyqPaper(btn.dataset.pyqDel));});}
 
-  // Update pushedTo to include all users who now have the resource
-  for (const entry of libraryCache) {
-    const oc = entryOutcomes[entry.id];
-    if (!oc) continue;
-    const merged = Array.from(new Set([].concat(entry.pushedTo || [], oc.succeededUserIds)));
-    if (merged.length === allUserIds.length || oc.succeededUserIds.length > 0) {
-      try {
-        await db.collection('adminLibrary').doc(entry.id).update({ pushedTo: merged });
-      } catch(e) { console.warn('pushedTo update failed:', entry.id, e); }
-    }
-  }
+function openPyqModal(paper){
+const modal=$('pyqEditModal');
+$('pyqSubject').innerHTML=SUBJECTS.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');
+$('pyqCategory').innerHTML=PYQ_CATEGORIES.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+if(paper){$('pyqEditTitle').textContent='Edit PYQ Paper';$('pyqYear').value=paper.year||'';$('pyqSubject').value=paper.subjectId||'physics';$('pyqTitle').value=paper.title||'';$('pyqCategory').value=paper.category||'board';$('pyqPdfUrl').value=paper.pdfUrl||'';$('pyqDescription').value=paper.description||'';modal.dataset.editId=paper.id;}
+else{$('pyqEditTitle').textContent='Add PYQ Paper';$('pyqYear').value=new Date().getFullYear();$('pyqSubject').value='physics';$('pyqTitle').value='';$('pyqCategory').value='board';$('pyqPdfUrl').value='';$('pyqDescription').value='';delete modal.dataset.editId;}
+$('pyqError').textContent='';
+modal.classList.add('show');
+setTimeout(()=>$('pyqYear').focus(),100);}
 
-  if (status) status.textContent = 'Sync complete — ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already current' + (failed ? ', ' + failed + ' failed' : '');
-  if (btn) btn.disabled = false;
-  showToast('Sync complete: ' + added + ' added, ' + updated + ' updated across users.');
+function closePyqModal(){$('pyqEditModal').classList.remove('show');}
 
-  // Refresh library + stats quietly
-  try {
-    const lsnap = await db.collection('adminLibrary').get();
-    libraryCache = lsnap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        id: d.id,
-        subjectId: data.subjectId,
-        chapterIndex: data.chapterIndex,
-        chapterTitle: data.chapterTitle,
-        resource: data.resource,
-        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
-        createdAt: tsToDate(data.createdAt)
-      };
-    }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
-  } catch(e) { console.warn(e); }
-}
+async function savePyqPaper(){
+const modal=$('pyqEditModal');const editId=modal.dataset.editId;
+const year=parseInt($('pyqYear').value);const subjectId=$('pyqSubject').value;const title=$('pyqTitle').value.trim();const category=$('pyqCategory').value;const pdfUrl=$('pyqPdfUrl').value.trim();const description=$('pyqDescription').value.trim();
+const errEl=$('pyqError');errEl.textContent='';
+if(!year||year<2000||year>2100){errEl.textContent='Please enter a valid year (2000–2100)';return;}
+if(!title){errEl.textContent='Please enter a title';return;}
+if(!pdfUrl){errEl.textContent='Please enter a PDF URL';return;}
+if(!isValidUrl(pdfUrl)){errEl.textContent='Please enter a valid http(s) URL';return;}
+const btn=$('pyqSave');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving…';
+try{
+const data={year,subjectId,title,category,pdfUrl,description,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+if(editId){await db.collection('pyqPapers').doc(editId).update(data);showToast('Paper updated');}
+else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection('pyqPapers').add(data);showToast('Paper added');}
+closePyqModal();await refreshAll(true);render();
+}catch(e){errEl.textContent=e.message||'Failed to save';}
+finally{btn.disabled=false;btn.innerHTML='Save';}}
 
-async function syncOneUser(userId){
-  const user = usersCache.find(u => u.id === userId);
-  if (!user) return;
-  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
-  if (!confirm('Sync all ' + libraryCache.length + ' admin resource(s) to "' + user.name + '"?\n\nOnly admin-pushed resources are touched. User-created resources stay intact.')) return;
+async function deletePyqPaper(id){const paper=pyqCache.find(p=>p.id===id);if(!paper)return;if(!confirm('Delete "'+(paper.title||'this paper')+'" from the PYQ Tracker?\n\nStudents will no longer see it.'))return;
+try{await db.collection('pyqPapers').doc(id).delete();showToast('Paper deleted');await refreshAll(true);render();}catch(e){showToast('Delete failed: '+(e.message||e),true);}}
 
-  showToast('Syncing "' + user.name + '"…');
-  let added = 0, updated = 0, skipped = 0, failed = 0;
-  for (const entry of libraryCache) {
-    try {
-      const r = await syncResourceToUser(userId, entry);
-      if (r === 'added') added++;
-      else if (r === 'updated') updated++;
-      else skipped++;
-    } catch(e) { failed++; console.warn(e); }
-  }
-  showToast('Synced "' + user.name + '": ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already present' + (failed ? ', ' + failed + ' failed' : ''));
-}
+function openPyqBulkModal(){const modal=$('pyqBulkModal');$('pyqBulkText').value='';$('pyqBulkError').textContent='';modal.classList.add('show');setTimeout(()=>$('pyqBulkText').focus(),100);}
+function closePyqBulkModal(){$('pyqBulkModal').classList.remove('show');}
 
-async function syncOneUserFromDetail(userId){
-  return syncOneUser(userId);
-}
+async function savePyqBulk(){
+const text=$('pyqBulkText').value;if(!text.trim()){$('pyqBulkError').textContent='Please enter at least one paper';return;}
+const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+const results={added:0,failed:[]};
+const btn=$('pyqBulkSave');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Importing…';
+const validSubjectIds=SUBJECTS.map(s=>s.id);const validCatIds=PYQ_CATEGORIES.map(c=>c.id);
+for(const line of lines){const parts=line.split(',').map(p=>p.trim());if(parts.length<4){results.failed.push(line+': needs year,subject,title,url');continue;}
+const year=parseInt(parts[0]);const subjectId=(parts[1]||'').toLowerCase();const title=parts[2]||'';const pdfUrl=parts[3]||'';const category=(parts[4]||'board').toLowerCase();
+if(!year||year<2000||year>2100){results.failed.push(line+': invalid year');continue;}
+if(!validSubjectIds.includes(subjectId)){results.failed.push(line+': invalid subject');continue;}
+if(!title){results.failed.push(line+': missing title');continue;}
+if(!isValidUrl(pdfUrl)){results.failed.push(line+': invalid URL');continue;}
+if(!validCatIds.includes(category)){results.failed.push(line+': invalid category');continue;}
+try{await db.collection('pyqPapers').add({year,subjectId,title,pdfUrl,category,description:'',createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});results.added++;}catch(e){results.failed.push(line+': '+(e.message||'unknown'));}}
+btn.disabled=false;btn.innerHTML='<i class="fas fa-cloud-arrow-up"></i> Import';
+let msg=results.added+' added';if(results.failed.length)msg+=' • '+results.failed.length+' failed';showToast(msg,results.failed.length>0);
+if(results.failed.length)console.warn('Bulk import failures:\n'+results.failed.join('\n'));
+if(results.added>0){closePyqBulkModal();await refreshAll(true);render();}}
 
 /* ============================================================
    USER DETAIL
 ============================================================ */
-function userDetailHTML(){
-  const u = usersCache.find(x => x.id === selectedUserId);
-  if (!u) return '<div class="empty">User not found.</div>';
-  const st = statsCache[u.id] || computeUserStats(u.state);
-  const pwd = getUserPassword(u);
+function userDetailHTML(){const u=usersCache.find(x=>x.id===selectedUserId);if(!u)return '<div class="empty">User not found.</div>';const st=statsCache[u.id]||computeUserStats(u.state);const wl=u.phone?allowedPhonesCache.find(a=>a.phone===u.phone):null;const wlBadge=wl?'<span class="pill '+(wl.status==='active'?'green':wl.status==='pending'?'yellow':'red')+'" style="margin-left:8px">'+(wl.status==='active'?'Whitelisted':wl.status==='pending'?'Pending':'Revoked')+'</span>':(u.phone?'<span class="pill gray" style="margin-left:8px">Not Whitelisted</span>':'');
+return '<a href="#" class="back-link" id="backToUsers">'+fa('fa-arrow-left')+' Back to Users</a>'+
+'<div class="page-head"><div style="display:flex;align-items:center;gap:14px"><div class="user-avatar" style="width:56px;height:56px;border-radius:16px;font-size:20px;background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</div><div><div class="page-title" style="font-size:22px">'+esc(u.name)+' '+wlBadge+'</div><div class="page-sub">'+(u.phone?'Phone: <b>'+esc(u.phone)+'</b> • ':'')+'Joined '+(u.createdAt?formatDate(dateStr(u.createdAt)):'—')+' • Last active '+(u.lastUpdated?formatDateTime(u.lastUpdated):'—')+'</div></div></div>'+
+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportUserBtn"><i class="fas fa-download"></i> Export JSON</button><button class="btn danger" id="deleteUserBtn"><i class="fas fa-trash"></i> Delete User</button></div></div>'+
+'<div class="kpi-grid">'+kpiCard('purple','fa-gauge-high','Syllabus',st.progressPct.toFixed(1)+'%',st.done+' chapters weighted')+kpiCard('green','fa-circle-check','Chapters Done',st.done,'of '+(st.done+st.inProgress+st.notStarted)+' total')+kpiCard('yellow','fa-star','Mastered',st.mastered,'at mastery')+kpiCard('blue','fa-clock','Total Study',st.totalHours.toFixed(1),st.weekHours.toFixed(1)+'h this week')+kpiCard('teal','fa-fire','Streak',st.streak+'d','consecutive')+kpiCard('purple','fa-bullseye','Goals',st.goalsDone+'/'+st.goalsTotal,'daily')+'</div>'+
+'<div class="chart-grid"><div class="card"><div class="card-head"><h3>'+fa('fa-chart-radar')+'Subject Progress</h3></div><div class="chart-box"><canvas id="chart-user-radar"></canvas></div></div><div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (14d)</h3></div><div class="chart-box"><canvas id="chart-user-hours"></canvas></div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-book')+'Subject Breakdown</h3></div><div class="subj-mini-grid">'+SUBJECTS.map(s=>{const p=st.per[s.id];return '<div class="subj-mini"><div class="subj-mini-head"><div class="subj-mini-icon" style="background:'+hexA(s.color,0.16)+';color:'+s.color+'">'+fa(s.icon)+'</div><div class="subj-mini-name">'+s.name+'</div><div class="subj-mini-pct" style="color:'+s.color+'">'+p.pct.toFixed(0)+'%</div></div><div class="progress-track"><div class="progress-fill" style="width:'+p.pct+'%;background:'+s.color+'"></div></div><div class="subj-mini-meta">'+p.done+' / '+p.total+' • '+p.mastered+' mastered</div></div>';}).join('')+'</div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-calendar-days')+'Recent Logs</h3></div>'+(st.logs.length?st.logs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,15).map(l=>{const subj=SUBJECTS.find(s=>s.id===l.subject);return '<div class="log-item"><span class="log-date">'+esc(l.date||'')+'</span><span class="log-hours">'+(Number(l.hours)||0).toFixed(1)+'h</span><span class="log-subj">'+esc(subj?subj.name:(l.subject||'General'))+(l.chapter?' — '+esc(l.chapter):'')+'</span></div>';}).join(''):'<div class="empty">No logs yet.</div>')+'</div>';}
 
-  return '<a href="#" class="back-link" id="backToUsers">'+fa('fa-arrow-left')+' Back to Users</a>' +
-
-    '<div class="page-head">' +
-      '<div style="display:flex;align-items:center;gap:14px">' +
-        '<div class="user-avatar" style="width:56px;height:56px;border-radius:16px;font-size:20px;background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</div>' +
-        '<div><div class="page-title" style="font-size:22px">'+esc(u.name)+'</div>' +
-        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div>' +
-        '<div class="page-sub" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<b>Password:</b>' +
-          '<code class="pwd-code big" id="userPwdDisplay" title="'+esc(pwd)+'">'+esc(pwd)+'</code>' +
-          (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
-          '<span class="muted" style="font-size:11px">User ID: '+esc(u.id)+'</span>' +
-        '</div></div>' +
-      '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        '<button class="btn" id="syncUserBtn"><i class="fas fa-arrows-rotate"></i> Sync Admin Resources</button>' +
-        '<button class="btn" id="exportUserBtn"><i class="fas fa-download"></i> Export JSON</button>' +
-        '<button class="btn danger" id="deleteUserBtn"><i class="fas fa-trash"></i> Delete User</button>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="kpi-grid">' +
-      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' chapters weighted') +
-      kpiCard('green','fa-circle-check','Chapters Done', st.done, 'of ' + (st.done + st.inProgress + st.notStarted) + ' total') +
-      kpiCard('yellow','fa-star','Mastered', st.mastered, 'at mastery level') +
-      kpiCard('blue','fa-clock','Total Study Hours', st.totalHours.toFixed(1), st.weekHours.toFixed(1) + 'h this week') +
-      kpiCard('teal','fa-fire','Current Streak', st.streak + 'd', 'consecutive study days') +
-      kpiCard('purple','fa-bullseye','Goals Completed', st.goalsDone + '/' + st.goalsTotal, 'daily goals') +
-    '</div>' +
-
-    '<div class="chart-grid">' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-radar')+'Subject Progress</h3></div><div class="chart-box"><canvas id="chart-user-radar"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-user-hours"></canvas></div></div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-book')+'Subject Breakdown</h3></div>' +
-      '<div class="subj-mini-grid">' +
-        SUBJECTS.map(s => {
-          const p = st.per[s.id];
-          return '<div class="subj-mini">' +
-            '<div class="subj-mini-head">' +
-              '<div class="subj-mini-icon" style="background:'+hexA(s.color,0.16)+';color:'+s.color+'">'+fa(s.icon)+'</div>' +
-              '<div class="subj-mini-name">'+s.name+'</div>' +
-              '<div class="subj-mini-pct" style="color:'+s.color+'">'+p.pct.toFixed(0)+'%</div>' +
-            '</div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:'+p.pct+'%;background:'+s.color+'"></div></div>' +
-            '<div class="subj-mini-meta">'+p.done+' / '+p.total+' done • '+p.mastered+' mastered</div>' +
-          '</div>';
-        }).join('') +
-      '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-cloud')+'Chapter Resources</h3><button class="btn sm" id="loadUserResources">'+fa('fa-rotate')+' Load</button></div>' +
-      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore. Admin-pushed resources are marked with a purple badge.</div></div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-calendar-days')+'Recent Study Logs</h3></div>' +
-      (st.logs.length ? st.logs.slice().sort((a,b) => (b.date||'').localeCompare(a.date||'')).slice(0, 15).map(l => {
-        const subj = SUBJECTS.find(s => s.id === l.subject);
-        return '<div class="log-item">' +
-          '<span class="log-date">'+esc(l.date || '')+'</span>' +
-          '<span class="log-hours">'+(Number(l.hours)||0).toFixed(1)+'h</span>' +
-          '<span class="log-subj">'+esc(subj ? subj.name : (l.subject || 'General')) + (l.chapter ? ' — ' + esc(l.chapter) : '') + '</span>' +
-        '</div>';
-      }).join('') : '<div class="empty">No study logs yet.</div>') +
-    '</div>';
-}
-
-function initUserCharts(){
-  const u = usersCache.find(x => x.id === selectedUserId);
-  if (!u) return;
-  const st = statsCache[u.id];
-  if (!st) return;
-
-  const radarCanvas = $('chart-user-radar');
-  if (radarCanvas) {
-    const c = chartColors();
-    charts['user-radar'] = new Chart(radarCanvas, {
-      type: 'radar',
-      data: {
-        labels: SUBJECTS.map(s => s.name),
-        datasets: [{
-          label: 'Progress %',
-          data: SUBJECTS.map(s => +st.per[s.id].pct.toFixed(1)),
-          backgroundColor: 'rgba(167,139,250,0.18)',
-          borderColor: '#A78BFA',
-          borderWidth: 2,
-          pointBackgroundColor: '#A78BFA',
-          pointBorderColor: '#fff',
-          pointBorderWidth: 1.5,
-          pointRadius: 4
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: { backgroundColor: 'rgba(16,19,27,0.96)', borderColor: 'rgba(167,139,250,0.4)', borderWidth: 1, padding: 10 }
-        },
-        scales: {
-          r: {
-            min: 0, max: 100,
-            angleLines: { color: c.grid },
-            grid: { color: c.grid },
-            pointLabels: { color: c.text, font: { size: 11, family: 'Inter' } },
-            ticks: { display: false, stepSize: 25 }
-          }
-        }
-      }
-    });
-  }
-
-  const hoursCanvas = $('chart-user-hours');
-  if (hoursCanvas) {
-    const map = studyByDate(st.logs, 14);
-    const labels = Object.keys(map).map(k => k.slice(5));
-    const data = Object.values(map).map(v => +v.toFixed(2));
-    charts['user-hours'] = new Chart(hoursCanvas, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Hours',
-          data: data,
-          borderColor: '#2DD4BF',
-          backgroundColor: 'rgba(45,212,191,0.15)',
-          fill: true, tension: .35, borderWidth: 2.5,
-          pointRadius: 3, pointBackgroundColor: '#2DD4BF', pointBorderColor: '#fff', pointBorderWidth: 1.5
-        }]
-      },
-      options: baseChartOptions('Hours', undefined, undefined)
-    });
-  }
-
-  const back = $('backToUsers');
-  if (back) back.addEventListener('click', (e) => { e.preventDefault(); navigate('users'); });
-
-  const delBtn = $('deleteUserBtn');
-  if (delBtn) delBtn.addEventListener('click', () => deleteUser(u.id));
-
-  const expBtn = $('exportUserBtn');
-  if (expBtn) expBtn.addEventListener('click', () => {
-    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state, raw: u.raw });
-  });
-
-  const loadBtn = $('loadUserResources');
-  if (loadBtn) loadBtn.addEventListener('click', () => loadUserResources(u.id));
-
-  const syncBtn = $('syncUserBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => syncOneUser(u.id));
-}
-
-async function loadUserResources(userId){
-  const area = $('userResourcesArea');
-  if (!area) return;
-  area.innerHTML = '<div class="muted"><i class="fas fa-spinner fa-spin"></i> Loading chapter resources…</div>';
-  try {
-    const snap = await db.collection('users').doc(userId).collection('chapterData').get();
-    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!docs.length) {
-      area.innerHTML = '<div class="empty">No chapter data found for this user yet.</div>';
-      return;
-    }
-    let totalRes = 0, totalAdmin = 0, totalNotes = 0, totalTests = 0;
-    const html = docs.map(doc => {
-      const subj = SUBJECTS.find(s => s.id === doc.subjectId);
-      const chapterTitle = subj ? (subj.chapters[doc.chapterIndex] || 'Chapter') : 'Chapter';
-      const resources = Array.isArray(doc.resources) ? doc.resources : [];
-      const notes = Array.isArray(doc.personalNotes) ? doc.personalNotes : [];
-      const tests = Array.isArray(doc.tests) ? doc.tests : [];
-      const adminCount = resources.filter(r => r.addedBy === 'admin').length;
-      totalRes += resources.length;
-      totalAdmin += adminCount;
-      totalNotes += notes.length;
-      totalTests += tests.length;
-      const checklistDone = (doc.checklist || []).filter(c => c.done).length;
-      const checklistTotal = (doc.checklist || []).length;
-      return '<div class="card" style="margin-bottom:10px;padding:14px">' +
-        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">' +
-          (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '') +
-          '<b style="font-size:13.5px">'+esc(chapterTitle)+'</b>' +
-          (adminCount ? '<span class="pill purple" style="font-size:10px">'+adminCount+' admin</span>' : '') +
-          '<span class="muted" style="margin-left:auto;font-size:11px">'+checklistDone+'/'+checklistTotal+' checklist • '+resources.length+' resources • '+notes.length+' notes • '+tests.length+' tests</span>' +
-        '</div>' +
-        (resources.length ? resources.map(r => {
-          const cat = RESOURCE_CATEGORIES.find(c => c.id === r.category);
-          const isAdmin = r.addedBy === 'admin';
-          return '<div class="res-item">' +
-            '<div class="res-item-icon" style="'+(isAdmin?'':'background:rgba(96,165,250,0.14);color:#60A5FA')+'">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
-            '<div class="res-item-body">' +
-              '<div class="res-item-title">'+esc(r.title || 'Untitled')+'</div>' +
-              '<div class="res-item-meta">' +
-                (isAdmin ? '<span class="pill purple" style="font-size:9.5px">Admin</span>' : '<span class="pill blue" style="font-size:9.5px">User</span>') +
-                '<span>'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '')+'</span>' +
-              '</div>' +
-              (r.description ? '<div class="res-item-desc">'+esc(r.description)+'</div>' : '') +
-            '</div>' +
-            (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" class="btn sm">Open</a>' : '') +
-          '</div>';
-        }).join('') : '<div class="muted" style="font-size:12px">No resources in this chapter.</div>') +
-      '</div>';
-    }).join('');
-    area.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
-        '<span class="pill purple">'+totalAdmin+' admin resources</span>' +
-        '<span class="pill blue">'+(totalRes - totalAdmin)+' user resources</span>' +
-        '<span class="pill teal">'+totalNotes+' notes</span>' +
-        '<span class="pill green">'+totalTests+' tests</span>' +
-        '<span class="pill">'+docs.length+' chapters tracked</span>' +
-      '</div>' + html;
-  } catch(e) {
-    console.error(e);
-    area.innerHTML = '<div class="empty">Failed to load resources: ' + esc(e.message || String(e)) + '</div>';
-  }
-}
+function initUserCharts(){const u=usersCache.find(x=>x.id===selectedUserId);if(!u)return;const st=statsCache[u.id];if(!st)return;
+const radarCanvas=$('chart-user-radar');if(radarCanvas){const c=chartColors();charts['user-radar']=new Chart(radarCanvas,{type:'radar',data:{labels:SUBJECTS.map(s=>s.name),datasets:[{label:'Progress %',data:SUBJECTS.map(s=>+st.per[s.id].pct.toFixed(1)),backgroundColor:'rgba(167,139,250,0.18)',borderColor:'#A78BFA',borderWidth:2,pointBackgroundColor:'#A78BFA'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,angleLines:{color:c.grid},grid:{color:c.grid},pointLabels:{color:c.text,font:{size:11}},ticks:{display:false}}}}});}
+const hoursCanvas=$('chart-user-hours');if(hoursCanvas){const map=studyByDate(st.logs,14);const labels=Object.keys(map).map(k=>k.slice(5));const data=Object.values(map).map(v=>+v.toFixed(2));charts['user-hours']=new Chart(hoursCanvas,{type:'line',data:{labels,datasets:[{label:'Hours',data,borderColor:'#2DD4BF',backgroundColor:'rgba(45,212,191,0.15)',fill:true,tension:.35,borderWidth:2.5,pointRadius:3}]},options:baseChartOptions('Hours')});}
+$('backToUsers')?.addEventListener('click',e=>{e.preventDefault();navigate('users');});
+$('deleteUserBtn')?.addEventListener('click',()=>deleteUser(u.id));
+$('exportUserBtn')?.addEventListener('click',()=>downloadJSON('user-'+u.id+'.json',{id:u.id,name:u.name,phone:u.phone,createdAt:u.createdAt,lastUpdated:u.lastUpdated,state:u.state}));}
 
 /* ============================================================
-   RESOURCES PAGE
+   RESOURCES
 ============================================================ */
-function resourcesHTML(){
-  const subjectOptions = SUBJECTS.map(s => '<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');
-  const categoryOptions = RESOURCE_CATEGORIES.map(c => '<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
-  const userChecks = usersCache.map(u =>
-    '<label class="user-check"><input type="checkbox" value="'+esc(u.id)+'" data-user-option> <span>'+esc(u.name)+'</span></label>'
-  ).join('');
+function resourcesHTML(){const subjectOptions=SUBJECTS.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');const categoryOptions=RESOURCE_CATEGORIES.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');const userChecks=usersCache.map(u=>'<label class="user-check"><input type="checkbox" value="'+esc(u.id)+'" data-user-option> <span>'+esc(u.name)+'</span></label>').join('');
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-cloud-arrow-up')+'</div>Resources</div><div class="page-sub">Push resources to all users or a custom selection</div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-plus-circle')+'Push a New Resource</h3></div><div class="form-row"><div><label class="lbl">Subject</label><select class="input" id="resSubject">'+subjectOptions+'</select></div><div><label class="lbl">Chapter</label><select class="input" id="resChapter"></select></div></div><div class="form-row"><div><label class="lbl">Title</label><input type="text" class="input" id="resTitle" placeholder="e.g. Chapter Notes PDF" maxlength="120"></div><div><label class="lbl">Category</label><select class="input" id="resCategory">'+categoryOptions+'</select></div></div><div class="form-group"><label class="lbl">URL</label><input type="url" class="input" id="resUrl" placeholder="https://..."></div><div class="form-group"><label class="lbl">Description (optional)</label><textarea class="input" id="resDesc" maxlength="500"></textarea></div>'+
+'<div class="form-group"><label class="lbl">Push to</label><div class="radio-row"><label><input type="radio" name="resTarget" value="all" checked> All ('+usersCache.length+')</label><label><input type="radio" name="resTarget" value="select"> Select</label></div></div><div id="userSelectWrap" style="display:none"><label class="lbl">Choose users</label>'+(usersCache.length?'<div class="user-checklist">'+userChecks+'</div>':'<div class="empty" style="padding:16px">No users.</div>')+'</div>'+
+'<div class="form-actions"><button class="btn" id="resResetBtn"><i class="fas fa-rotate-left"></i> Reset</button><button class="btn primary" id="pushResourceBtn"><i class="fas fa-rocket"></i> Push</button></div>'+
+'<div id="pushProgress" style="display:none;margin-top:14px"><div class="progress-track" style="height:9px"><div class="progress-fill" id="pushFill" style="width:0%"></div></div><div class="muted" id="pushStatus" style="margin-top:8px">Ready</div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-library')+'Resource Library</h3><span class="muted">'+libraryCache.length+' entries</span></div><div id="libraryArea">'+libraryHTML()+'</div></div>';}
 
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon">'+fa('fa-cloud-arrow-up')+'</div>Resources</div>' +
-    '<div class="page-sub">Push resources to all users or a custom selection</div></div>' +
-    '<button class="btn" id="syncFromLibraryBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
-    '</div>' +
+function libraryHTML(){if(!libraryCache.length)return '<div class="empty">'+fa('fa-box-open')+'<br><br>No resources pushed yet.</div>';return '<div class="table-wrap"><table class="table"><thead><tr><th>Resource</th><th>Subject</th><th>Chapter</th><th>Category</th><th>Users</th><th>Date</th><th>Actions</th></tr></thead><tbody>'+libraryCache.map(entry=>{const subj=SUBJECTS.find(s=>s.id===entry.subjectId);const cat=RESOURCE_CATEGORIES.find(c=>c.id===entry.resource?.category);return '<tr><td><b>'+esc(entry.resource?.title||'Untitled')+'</b></td><td>'+(subj?'<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>':'—')+'</td><td class="muted">'+esc(entry.chapterTitle||'—')+'</td><td class="muted">'+esc(cat?cat.name:'—')+'</td><td><span class="pill blue">'+(entry.pushedTo?.length||0)+'</span></td><td class="muted" style="font-size:11.5px">'+(entry.createdAt?formatDateTime(entry.createdAt):'—')+'</td><td><button class="btn sm danger" data-del-library="'+esc(entry.id)+'">Remove</button></td></tr>';}).join('')+'</tbody></table></div>';}
 
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-plus-circle')+'Push a New Resource</h3></div>' +
+function wireResourcesPage(){const subjSel=$('resSubject');const chSel=$('resChapter');if(subjSel&&chSel){const populate=()=>{const subj=SUBJECTS.find(s=>s.id===subjSel.value);chSel.innerHTML=subj?subj.chapters.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join(''):'';};subjSel.addEventListener('change',populate);populate();}
+document.querySelectorAll('input[name="resTarget"]').forEach(r=>{r.addEventListener('change',()=>{const wrap=$('userSelectWrap');if(!wrap)return;const checked=document.querySelector('input[name="resTarget"]:checked');wrap.style.display=checked&&checked.value==='select'?'block':'none';});});
+$('resResetBtn')?.addEventListener('click',()=>{$('resTitle').value='';$('resUrl').value='';$('resDesc').value='';$('resSubject').selectedIndex=0;$('resSubject').dispatchEvent(new Event('change'));$('resCategory').selectedIndex=0;document.querySelector('input[name="resTarget"][value="all"]').checked=true;$('userSelectWrap').style.display='none';document.querySelectorAll('[data-user-option]').forEach(c=>c.checked=false);$('pushProgress').style.display='none';});
+$('pushResourceBtn')?.addEventListener('click',pushResource);
+document.querySelectorAll('[data-del-library]').forEach(btn=>{btn.addEventListener('click',()=>removeLibraryEntry(btn.dataset.delLibrary));});}
 
-      '<div class="form-row">' +
-        '<div><label class="lbl">Subject</label><select class="input" id="resSubject">' + subjectOptions + '</select></div>' +
-        '<div><label class="lbl">Chapter</label><select class="input" id="resChapter"></select></div>' +
-      '</div>' +
+async function pushResource(){const subjId=$('resSubject').value;const chapterIdx=Number($('resChapter').value);const title=$('resTitle').value.trim();const category=$('resCategory').value;const url=$('resUrl').value.trim();const description=$('resDesc').value.trim();const targetRadio=document.querySelector('input[name="resTarget"]:checked');const targetAll=!targetRadio||targetRadio.value==='all';
+if(!subjId||isNaN(chapterIdx))return showToast('Please select subject and chapter',true);if(!title)return showToast('Please enter title',true);if(!url)return showToast('Please enter URL',true);if(!isValidUrl(url))return showToast('Invalid URL',true);
+let targetUsers;if(targetAll)targetUsers=usersCache.map(u=>u.id);else targetUsers=Array.from(document.querySelectorAll('[data-user-option]:checked')).map(c=>c.value);
+if(!targetUsers.length)return showToast('No users selected',true);
+const subj=SUBJECTS.find(s=>s.id===subjId);const chapterTitle=subj.chapters[chapterIdx];
+const resource={id:uid(),title,category,url,description,addedAt:Date.now(),dateAdded:Date.now(),addedBy:'admin'};
+const pushBtn=$('pushResourceBtn');const progressWrap=$('pushProgress');const fill=$('pushFill');const status=$('pushStatus');
+pushBtn.disabled=true;progressWrap.style.display='block';fill.style.width='0%';status.textContent='Starting…';
+let succeeded=0;const failed=[];
+for(let i=0;i<targetUsers.length;i++){const userId=targetUsers[i];const userName=usersCache.find(u=>u.id===userId)?.name||userId;status.textContent='Pushing to '+userName+' ('+(i+1)+'/'+targetUsers.length+')…';try{await pushResourceToUser(userId,subjId,chapterIdx,resource);succeeded++;}catch(e){failed.push(userName);}fill.style.width=(((i+1)/targetUsers.length)*100).toFixed(0)+'%';}
+try{await db.collection('adminLibrary').add({subjectId:subjId,chapterIndex:chapterIdx,chapterTitle,resource,pushedTo:targetUsers.slice(),createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){}
+status.textContent='Done — '+succeeded+' ok'+(failed.length?', '+failed.length+' failed':'');
+pushBtn.disabled=false;showToast('Pushed to '+succeeded+' user(s)',failed.length>0);
+$('resTitle').value='';$('resUrl').value='';$('resDesc').value='';
+await refreshAll(true);render();}
 
-      '<div class="form-row">' +
-        '<div><label class="lbl">Title</label><input type="text" class="input" id="resTitle" placeholder="e.g. Chapter Notes PDF" maxlength="120"></div>' +
-        '<div><label class="lbl">Category</label><select class="input" id="resCategory">' + categoryOptions + '</select></div>' +
-      '</div>' +
+async function pushResourceToUser(userId,subjId,chapterIdx,resource){const subj=SUBJECTS.find(s=>s.id===subjId);if(!subj)throw new Error('Unknown subject');const slug=slugify(subj.chapters[chapterIdx]);const docId=subjId+'_'+slug;const ref=db.collection('users').doc(userId).collection('chapterData').doc(docId);const snap=await ref.get();
+if(snap.exists){const data=snap.data()||{};const resources=Array.isArray(data.resources)?data.resources.slice():[];if(!resources.some(r=>r.id===resource.id))resources.push(resource);await ref.set({resources:resources,updatedAt:Date.now()},{merge:true});}else{await ref.set({stableId:slug,subjectId:subjId,chapterIndex:chapterIdx,resources:[resource],checklist:DEFAULT_CHECKLIST.map((text,i)=>({id:'def_'+i,text,done:false,custom:false})),personalNotes:[],tests:[],revisionSchedule:[],updatedAt:Date.now()});}}
 
-      '<div class="form-group"><label class="lbl">URL (link to resource)</label><input type="url" class="input" id="resUrl" placeholder="https://drive.google.com/…"></div>' +
-      '<div class="form-group"><label class="lbl">Description (optional)</label><textarea class="input" id="resDesc" placeholder="What is this resource about?" maxlength="500"></textarea></div>' +
+async function removeLibraryEntry(libraryId){const entry=libraryCache.find(e=>e.id===libraryId);if(!entry)return;if(!confirm('Remove "'+(entry.resource?.title||'this resource')+'" from all users?'))return;
+let removed=0;const failed=[];const users=entry.pushedTo||[];
+for(const userId of users){try{await removeResourceFromUser(userId,entry.subjectId,entry.chapterIndex,entry.resource.id);removed++;}catch(e){failed.push(userId);}}
+try{await db.collection('adminLibrary').doc(libraryId).delete();}catch(e){}
+showToast('Removed from '+removed+' user(s)',failed.length>0);
+await refreshAll(true);render();}
 
-      '<div class="form-group">' +
-        '<label class="lbl">Push to</label>' +
-        '<div class="radio-row">' +
-          '<label><input type="radio" name="resTarget" value="all" checked> All users ('+usersCache.length+')</label>' +
-          '<label><input type="radio" name="resTarget" value="select"> Select users</label>' +
-        '</div>' +
-      '</div>' +
-
-      '<div id="userSelectWrap" style="display:none">' +
-        '<label class="lbl">Choose users</label>' +
-        (usersCache.length ? '<div class="user-checklist" id="userChecklist">' + userChecks + '</div>' : '<div class="empty" style="padding:16px">No users available.</div>') +
-      '</div>' +
-
-      '<div class="form-actions">' +
-        '<button class="btn" id="resResetBtn"><i class="fas fa-rotate-left"></i> Reset</button>' +
-        '<button class="btn primary" id="pushResourceBtn"><i class="fas fa-rocket"></i> Push Resource</button>' +
-      '</div>' +
-
-      '<div id="pushProgress" style="display:none;margin-top:14px">' +
-        '<div class="progress-track" style="height:9px"><div class="progress-fill" id="pushFill" style="width:0%"></div></div>' +
-        '<div class="muted" id="pushStatus" style="margin-top:8px">Ready</div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries • all synced to every user via "Sync All Users"</span></div>' +
-      '<div id="libraryArea">' + libraryHTML() + '</div>' +
-    '</div>';
-}
-
-function libraryHTML(){
-  if (!libraryCache.length) {
-    return '<div class="empty">'+fa('fa-box-open')+'<br><br>No resources have been pushed yet.<br>Add one using the form above.</div>';
-  }
-  return '<div class="table-wrap"><table class="table"><thead><tr>' +
-    '<th>Resource</th><th>Subject</th><th>Chapter</th><th>Category</th><th>Pushed To</th><th>Date</th><th>Actions</th>' +
-  '</tr></thead><tbody>' +
-  libraryCache.map(entry => {
-    const subj = SUBJECTS.find(s => s.id === entry.subjectId);
-    const cat = RESOURCE_CATEGORIES.find(c => c.id === entry.resource?.category);
-    return '<tr>' +
-      '<td><b>'+esc(entry.resource?.title || 'Untitled')+'</b>' + (entry.resource?.url ? ' <a href="'+esc(entry.resource.url)+'" target="_blank" rel="noopener" style="font-size:11px">open</a>' : '') + '</td>' +
-      '<td>' + (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '—') + '</td>' +
-      '<td class="muted">'+esc(entry.chapterTitle || '—')+'</td>' +
-      '<td class="muted">'+esc(cat ? cat.name : (entry.resource?.category || '—'))+'</td>' +
-      '<td><span class="pill blue">'+(entry.pushedTo?.length || 0)+' users</span></td>' +
-      '<td class="muted" style="font-size:11.5px">'+(entry.createdAt ? formatDateTime(entry.createdAt) : '—')+'</td>' +
-      '<td><button class="btn sm danger" data-del-library="'+esc(entry.id)+'">Remove</button></td>' +
-    '</tr>';
-  }).join('') +
-  '</tbody></table></div>';
-}
-
-function wireResourcesPage(){
-  const subjSel = $('resSubject');
-  const chSel = $('resChapter');
-  if (subjSel && chSel) {
-    const populate = () => {
-      const subj = SUBJECTS.find(s => s.id === subjSel.value);
-      chSel.innerHTML = subj ? subj.chapters.map((c, i) => '<option value="'+i+'">'+esc(c)+'</option>').join('') : '';
-    };
-    subjSel.addEventListener('change', populate);
-    populate();
-  }
-
-  document.querySelectorAll('input[name="resTarget"]').forEach(r => {
-    r.addEventListener('change', () => {
-      const wrap = $('userSelectWrap');
-      if (!wrap) return;
-      const checked = document.querySelector('input[name="resTarget"]:checked');
-      wrap.style.display = checked && checked.value === 'select' ? 'block' : 'none';
-    });
-  });
-
-  const resetBtn = $('resResetBtn');
-  if (resetBtn) resetBtn.addEventListener('click', () => {
-    $('resTitle').value = '';
-    $('resUrl').value = '';
-    $('resDesc').value = '';
-    $('resSubject').selectedIndex = 0;
-    $('resSubject').dispatchEvent(new Event('change'));
-    $('resCategory').selectedIndex = 0;
-    document.querySelector('input[name="resTarget"][value="all"]').checked = true;
-    $('userSelectWrap').style.display = 'none';
-    document.querySelectorAll('[data-user-option]').forEach(c => c.checked = false);
-    $('pushProgress').style.display = 'none';
-  });
-
-  const pushBtn = $('pushResourceBtn');
-  if (pushBtn) pushBtn.addEventListener('click', pushResource);
-
-  const syncBtn = $('syncFromLibraryBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn, 'pushProgress', 'pushFill', 'pushStatus'));
-
-  document.querySelectorAll('[data-del-library]').forEach(btn => {
-    btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
-  });
-}
-
-async function pushResource(){
-  const subjId = $('resSubject').value;
-  const chapterIdx = Number($('resChapter').value);
-  const title = $('resTitle').value.trim();
-  const category = $('resCategory').value;
-  const url = $('resUrl').value.trim();
-  const description = $('resDesc').value.trim();
-  const targetRadio = document.querySelector('input[name="resTarget"]:checked');
-  const targetAll = !targetRadio || targetRadio.value === 'all';
-
-  if (!subjId || isNaN(chapterIdx)) return showToast('Please select a subject and chapter.', true);
-  if (!title) return showToast('Please enter a title for the resource.', true);
-  if (!url) return showToast('Please enter a URL for the resource.', true);
-  if (!isValidUrl(url)) return showToast('Please enter a valid http(s) URL.', true);
-
-  let targetUsers;
-  if (targetAll) {
-    targetUsers = usersCache.map(u => u.id);
-  } else {
-    targetUsers = Array.from(document.querySelectorAll('[data-user-option]:checked')).map(c => c.value);
-  }
-  if (!targetUsers.length) return showToast('No users selected.', true);
-
-  const subj = SUBJECTS.find(s => s.id === subjId);
-  const chapterTitle = subj.chapters[chapterIdx];
-
-  const resource = {
-    id: uid(),
-    title: title,
-    category: category,
-    url: url,
-    description: description,
-    addedAt: Date.now(),
-    dateAdded: Date.now(),
-    addedBy: 'admin'
-  };
-
-  const pushBtn = $('pushResourceBtn');
-  const progressWrap = $('pushProgress');
-  const fill = $('pushFill');
-  const status = $('pushStatus');
-  pushBtn.disabled = true;
-  progressWrap.style.display = 'block';
-  fill.style.width = '0%';
-  status.textContent = 'Starting…';
-
-  let succeeded = 0;
-  const failed = [];
-  const succeededIds = [];
-
-  for (let i = 0; i < targetUsers.length; i++) {
-    const userId = targetUsers[i];
-    const userName = usersCache.find(u => u.id === userId)?.name || userId;
-    status.textContent = 'Pushing to ' + userName + ' (' + (i+1) + '/' + targetUsers.length + ')…';
-    try {
-      await pushResourceToUser(userId, subjId, chapterIdx, resource);
-      succeeded++;
-      succeededIds.push(userId);
-    } catch(e) {
-      console.warn('Push failed for', userId, e);
-      failed.push(userName);
-    }
-    fill.style.width = (((i+1) / targetUsers.length) * 100).toFixed(0) + '%';
-  }
-
-  try {
-    await db.collection('adminLibrary').add({
-      subjectId: subjId,
-      chapterIndex: chapterIdx,
-      chapterTitle: chapterTitle,
-      resource: resource,
-      pushedTo: succeededIds,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  } catch(e) {
-    console.warn('Library record failed:', e);
-  }
-
-  status.textContent = 'Done — pushed to ' + succeeded + ' user(s)' + (failed.length ? ', ' + failed.length + ' failed' : '');
-  pushBtn.disabled = false;
-  if (failed.length) {
-    showToast('Pushed to ' + succeeded + ' users. Failed for: ' + failed.join(', '), true);
-  } else {
-    showToast('Resource pushed to ' + succeeded + ' user(s).');
-  }
-  $('resTitle').value = '';
-  $('resUrl').value = '';
-  $('resDesc').value = '';
-  try {
-    const lsnap = await db.collection('adminLibrary').get();
-    libraryCache = lsnap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        id: d.id,
-        subjectId: data.subjectId,
-        chapterIndex: data.chapterIndex,
-        chapterTitle: data.chapterTitle,
-        resource: data.resource,
-        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
-        createdAt: tsToDate(data.createdAt)
-      };
-    }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
-    const area = $('libraryArea');
-    if (area) {
-      area.innerHTML = libraryHTML();
-      area.querySelectorAll('[data-del-library]').forEach(btn => {
-        btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
-      });
-    }
-  } catch(e) { console.warn(e); }
-}
-
-async function pushResourceToUser(userId, subjId, chapterIdx, resource){
-  const subj = SUBJECTS.find(s => s.id === subjId);
-  if (!subj) throw new Error('Unknown subject');
-  const slug = slugify(subj.chapters[chapterIdx]);
-  const docId = subjId + '_' + slug;
-  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
-  const snap = await ref.get();
-  if (snap.exists) {
-    const data = snap.data() || {};
-    const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
-    if (!resources.some(r => r.id === resource.id)) resources.push(resource);
-    await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-  } else {
-    await ref.set({
-      stableId: slug,
-      subjectId: subjId,
-      chapterIndex: chapterIdx,
-      resources: [resource],
-      checklist: DEFAULT_CHECKLIST.map((text, i) => ({ id: 'def_' + i, text: text, done: false, custom: false })),
-      personalNotes: [],
-      tests: [],
-      revisionSchedule: [],
-      updatedAt: Date.now()
-    });
-  }
-}
-
-async function removeLibraryEntry(libraryId){
-  const entry = libraryCache.find(e => e.id === libraryId);
-  if (!entry) return;
-  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource. User-created resources are not affected.')) return;
-
-  const progressWrap = $('pushProgress');
-  const fill = $('pushFill');
-  const status = $('pushStatus');
-  if (progressWrap) progressWrap.style.display = 'block';
-  if (fill) fill.style.width = '0%';
-  if (status) status.textContent = 'Removing…';
-
-  let removed = 0;
-  const failed = [];
-  const users = entry.pushedTo || [];
-  for (let i = 0; i < users.length; i++) {
-    const userId = users[i];
-    try {
-      await removeResourceFromUser(userId, entry.subjectId, entry.chapterIndex, entry.resource.id);
-      removed++;
-    } catch(e) {
-      console.warn('Remove failed for', userId, e);
-      failed.push(userId);
-    }
-    if (fill) fill.style.width = (((i+1)/Math.max(1,users.length))*100).toFixed(0) + '%';
-  }
-
-  try {
-    await db.collection('adminLibrary').doc(libraryId).delete();
-  } catch(e) { console.warn(e); }
-
-  libraryCache = libraryCache.filter(e => e.id !== libraryId);
-  const area = $('libraryArea');
-  if (area) {
-    area.innerHTML = libraryHTML();
-    area.querySelectorAll('[data-del-library]').forEach(btn => {
-      btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
-    });
-  }
-  if (status) status.textContent = 'Removed from ' + removed + ' user(s)';
-  showToast('Resource removed from ' + removed + ' user(s)' + (failed.length ? ' (' + failed.length + ' failed)' : ''));
-}
-
-async function removeResourceFromUser(userId, subjId, chapterIdx, resourceId){
-  const subj = SUBJECTS.find(s => s.id === subjId);
-  if (!subj) throw new Error('Unknown subject');
-  const slug = slugify(subj.chapters[chapterIdx]);
-  const docId = subjId + '_' + slug;
-  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
-  const snap = await ref.get();
-  if (!snap.exists) return;
-  const data = snap.data() || {};
-  const resources = (Array.isArray(data.resources) ? data.resources : []).filter(r => r.id !== resourceId);
-  await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-}
+async function removeResourceFromUser(userId,subjId,chapterIdx,resourceId){const subj=SUBJECTS.find(s=>s.id===subjId);if(!subj)throw new Error('Unknown subject');const slug=slugify(subj.chapters[chapterIdx]);const docId=subjId+'_'+slug;const ref=db.collection('users').doc(userId).collection('chapterData').doc(docId);const snap=await ref.get();if(!snap.exists)return;const data=snap.data()||{};const resources=(Array.isArray(data.resources)?data.resources:[]).filter(r=>r.id!==resourceId);await ref.set({resources:resources,updatedAt:Date.now()},{merge:true});}
 
 /* ============================================================
    SETTINGS
 ============================================================ */
 function settingsHTML(){
-  let currentRefresh = 0;
-  try { currentRefresh = Number(localStorage.getItem(AUTO_REFRESH_KEY)) || 0; } catch(e){}
-  const isDefaultPwd = getAdminPassword() === DEFAULT_ADMIN_PASSWORD;
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon">'+fa('fa-gear')+'</div>Settings</div>' +
-    '<div class="page-sub">Admin panel configuration</div></div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-lock')+'Admin Password</h3></div>' +
-      (isDefaultPwd ? '<div class="login-msg error" style="margin-bottom:14px;text-align:left"><i class="fas fa-triangle-exclamation"></i> You are still using the default password. Change it now.</div>' : '') +
-      '<div class="form-row">' +
-        '<div><label class="lbl">New password</label><input type="password" class="input" id="newPwd" placeholder="At least 4 characters"></div>' +
-        '<div><label class="lbl">Confirm password</label><input type="password" class="input" id="newPwd2" placeholder="Repeat new password"></div>' +
-      '</div>' +
-      '<div class="form-actions"><button class="btn primary" id="changePwdBtn"><i class="fas fa-key"></i> Update Password</button></div>' +
-      '<p class="muted" style="margin-top:12px;font-size:11.5px;line-height:1.6">Note: this password only protects the admin UI. Real protection comes from Firestore security rules. For production, secure your rules in Firebase Console.</p>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-arrows-rotate')+'Data Sync</h3></div>' +
-      '<p class="muted" style="font-size:12.5px;line-height:1.6;margin-bottom:14px">Sync every admin-pushed resource to all users. This adds missing admin resources and updates existing admin ones. User-created resources are never touched.</p>' +
-      '<div class="form-actions" style="justify-content:flex-start">' +
-        '<button class="btn primary" id="settingsSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users Now</button>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-rotate')+'Auto Refresh</h3></div>' +
-      '<label class="lbl">Automatically reload user data every…</label>' +
-      '<select class="input" id="autoRefreshSel" style="max-width:280px">' +
-        '<option value="0"'+(currentRefresh===0?' selected':'')+'>Off</option>' +
-        '<option value="30000"'+(currentRefresh===30000?' selected':'')+'>30 seconds</option>' +
-        '<option value="60000"'+(currentRefresh===60000?' selected':'')+'>1 minute</option>' +
-        '<option value="300000"'+(currentRefresh===300000?' selected':'')+'>5 minutes</option>' +
-        '<option value="600000"'+(currentRefresh===600000?' selected':'')+'>10 minutes</option>' +
-      '</select>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-database')+'Data & Maintenance</h3></div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
-          '<div><b style="font-size:13.5px">Refresh all data</b><p class="muted">Reload users and library from Firestore.</p></div>' +
-          '<button class="btn" id="refreshAllBtn"><i class="fas fa-rotate"></i> Refresh</button>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
-          '<div><b style="font-size:13.5px">Export all users (JSON)</b><p class="muted">Download every user\'s full data as a JSON file.</p></div>' +
-          '<button class="btn" id="exportAllJsonBtn"><i class="fas fa-download"></i> Download</button>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
-          '<div><b style="font-size:13.5px">Export user stats (CSV)</b><p class="muted">A compact spreadsheet of every user\'s progress.</p></div>' +
-          '<button class="btn" id="exportAllCsvBtn"><i class="fas fa-file-csv"></i> Download</button>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0">' +
-          '<div><b style="font-size:13.5px;color:var(--red)">Sign out</b><p class="muted">Exit the admin panel.</p></div>' +
-          '<button class="btn danger" id="signOutBtn"><i class="fas fa-right-from-bracket"></i> Sign Out</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-circle-info')+'About</h3></div>' +
-      '<p class="muted" style="line-height:1.7;font-size:12.5px">' +
-        'Admin panel for <b>HSC 2027 Study Tracker</b>. This panel reads and writes to the same Firestore project as the student app. ' +
-        'Resources pushed here appear in each student\'s Chapter Hub after they reload the app.' +
-      '</p>' +
-      '<p class="muted" style="line-height:1.7;font-size:12.5px;margin-top:10px">' +
-        '<b>Sync behavior:</b> "Sync All Users" adds any missing admin resources to every user and updates existing admin ones. ' +
-        'It does <b>not</b> delete user-created resources or personal notes/tests.' +
-      '</p>' +
-    '</div>';
-}
+let currentRefresh=0;try{currentRefresh=Number(localStorage.getItem(AUTO_REFRESH_KEY))||0;}catch(e){}
+return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-gear')+'</div>Settings</div><div class="page-sub">Admin configuration</div></div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-rotate')+'Auto Refresh</h3></div><label class="lbl">Reload data every…</label><select class="input" id="autoRefreshSel" style="max-width:280px"><option value="0"'+(currentRefresh===0?' selected':'')+'>Off</option><option value="30000"'+(currentRefresh===30000?' selected':'')+'>30 seconds</option><option value="60000"'+(currentRefresh===60000?' selected':'')+'>1 minute</option><option value="300000"'+(currentRefresh===300000?' selected':'')+'>5 minutes</option></select></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-database')+'Data</h3></div><div style="display:flex;flex-direction:column;gap:10px">'+
+'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><div><b style="font-size:13.5px">Refresh all data</b><p class="muted">Reload users, whitelist, PYQ papers and library.</p></div><button class="btn" id="refreshAllBtn"><i class="fas fa-rotate"></i> Refresh</button></div>'+
+'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><div><b style="font-size:13.5px">Export all users (JSON)</b><p class="muted">Download every user\'s full data.</p></div><button class="btn" id="exportAllJsonBtn"><i class="fas fa-download"></i> Download</button></div>'+
+'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0"><div><b style="font-size:13.5px">Export user stats (CSV)</b><p class="muted">Spreadsheet of every user\'s progress.</p></div><button class="btn" id="exportAllCsvBtn"><i class="fas fa-file-csv"></i> Download</button></div>'+
+'</div></div>'+
+'<div class="card"><div class="card-head"><h3>'+fa('fa-circle-info')+'About</h3></div><p class="muted" style="line-height:1.7;font-size:12.5px">Admin panel for <b>HSC 2027 Study Tracker</b>. Manages users, whitelist, PYQ papers and resources. This panel has no password gate — protect the URL and secure Firestore rules in production.</p></div>';}
 
 function wireSettingsPage(){
-  const changeBtn = $('changePwdBtn');
-  if (changeBtn) changeBtn.addEventListener('click', () => {
-    const p1 = $('newPwd').value;
-    const p2 = $('newPwd2').value;
-    if (p1.length < 4) return showToast('Password must be at least 4 characters.', true);
-    if (p1 !== p2) return showToast('Passwords do not match.', true);
-    try { localStorage.setItem(ADMIN_PWD_KEY, p1); } catch(e){}
-    $('newPwd').value = ''; $('newPwd2').value = '';
-    showToast('Admin password updated');
-    render();
-  });
-
-  const autoSel = $('autoRefreshSel');
-  if (autoSel) autoSel.addEventListener('change', () => {
-    try { localStorage.setItem(AUTO_REFRESH_KEY, autoSel.value); } catch(e){}
-    startAutoRefresh();
-    showToast(autoSel.value === '0' ? 'Auto-refresh disabled' : 'Auto-refresh updated');
-  });
-
-  const refreshBtn = $('refreshAllBtn');
-  if (refreshBtn) refreshBtn.addEventListener('click', async () => {
-    refreshBtn.disabled = true;
-    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing…';
-    await refreshAll(true);
-    render();
-  });
-
-  const syncBtn = $('settingsSyncBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
-
-  const exportJsonBtn = $('exportAllJsonBtn');
-  if (exportJsonBtn) exportJsonBtn.addEventListener('click', () => {
-    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache.map(u => ({
-      id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated,
-      password: getUserPassword(u), state: u.state, raw: u.raw
-    })));
-  });
-
-  const exportCsvBtn = $('exportAllCsvBtn');
-  if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportUsersCSV);
-
-  const signOutBtn = $('signOutBtn');
-  if (signOutBtn) signOutBtn.addEventListener('click', () => { if (confirm('Sign out of the admin panel?')) logout(); });
-}
+$('autoRefreshSel')?.addEventListener('change',()=>{try{localStorage.setItem(AUTO_REFRESH_KEY,$('autoRefreshSel').value);}catch(e){}startAutoRefresh();showToast($('autoRefreshSel').value==='0'?'Auto-refresh disabled':'Auto-refresh updated');});
+$('refreshAllBtn')?.addEventListener('click',async()=>{const btn=$('refreshAllBtn');btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Refreshing…';await refreshAll(true);render();});
+$('exportAllJsonBtn')?.addEventListener('click',()=>downloadJSON('hsc-users-'+todayStr()+'.json',usersCache));
+$('exportAllCsvBtn')?.addEventListener('click',exportUsersCSV);
+$('pyqSave')?.addEventListener('click',savePyqPaper);
+$('pyqCancel')?.addEventListener('click',closePyqModal);
+$('pyqEditModal')?.addEventListener('click',(e)=>{if(e.target.id==='pyqEditModal')closePyqModal();});
+$('pyqBulkSave')?.addEventListener('click',savePyqBulk);
+$('pyqBulkCancel')?.addEventListener('click',closePyqBulkModal);
+$('pyqBulkModal')?.addEventListener('click',(e)=>{if(e.target.id==='pyqBulkModal')closePyqBulkModal();});}
 
 /* ============================================================
    EXPORTS
 ============================================================ */
-function downloadBlob(filename, content, mime){
-  const blob = new Blob([content], { type: mime || 'application/octet-stream' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 100);
-}
-function downloadJSON(filename, data){
-  downloadBlob(filename, JSON.stringify(data, null, 2), 'application/json');
-}
-function exportUsersCSV(){
-  if (!usersCache.length) { showToast('No users to export.', true); return; }
-  const rows = [['Name','User ID','Password','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
-  usersCache.forEach(u => {
-    const st = statsCache[u.id] || {};
-    rows.push([
-      u.name, u.id, getUserPassword(u),
-      (st.progressPct || 0).toFixed(1),
-      st.done || 0, st.mastered || 0, st.inProgress || 0, st.notStarted || 0,
-      (st.totalHours || 0).toFixed(1),
-      (st.weekHours || 0).toFixed(1),
-      st.streak || 0,
-      st.goalsDone || 0, st.goalsTotal || 0,
-      st.achievements || 0,
-      u.lastUpdated ? u.lastUpdated.toISOString() : ''
-    ]);
-  });
-  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
-  downloadBlob('hsc-users-' + todayStr() + '.csv', csv, 'text/csv');
-  showToast('CSV exported');
-}
+function downloadBlob(filename,content,mime){const blob=new Blob([content],{type:mime||'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},100);}
+function downloadJSON(filename,data){downloadBlob(filename,JSON.stringify(data,null,2),'application/json');}
+function exportUsersCSV(){if(!usersCache.length){showToast('No users to export',true);return;}const rows=[['Name','User ID','Phone','Progress %','Chapters Done','Mastered','Total Hours','Streak','Last Active']];usersCache.forEach(u=>{const st=statsCache[u.id]||{};rows.push([u.name,u.id,u.phone||'',(st.progressPct||0).toFixed(1),st.done||0,st.mastered||0,(st.totalHours||0).toFixed(1),st.streak||0,u.lastUpdated?u.lastUpdated.toISOString():'']);});const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob('hsc-users-'+todayStr()+'.csv',csv,'text/csv');showToast('CSV exported');}
 
 /* ============================================================
    THEME
 ============================================================ */
-function applyTheme(){
-  let t = 'dark';
-  try { t = localStorage.getItem(THEME_KEY) || 'dark'; } catch(e){}
-  document.documentElement.setAttribute('data-theme', t);
-  const btn = $('themeBtn');
-  if (btn) btn.innerHTML = t === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-}
-function toggleTheme(){
-  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
-  applyTheme();
-  if (currentPage === 'dashboard' || currentPage === 'user') {
-    destroyCharts();
-    if (currentPage === 'dashboard') initDashboardCharts();
-    else if (currentPage === 'user') initUserCharts();
-  }
-}
+function applyTheme(){let t='dark';try{t=localStorage.getItem(THEME_KEY)||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);const btn=$('themeBtn');if(btn)btn.innerHTML=t==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';}
+function toggleTheme(){const cur=document.documentElement.getAttribute('data-theme')||'dark';const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem(THEME_KEY,next);}catch(e){}applyTheme();if(currentPage==='dashboard'||currentPage==='user'){destroyCharts();if(currentPage==='dashboard')initDashboardCharts();else if(currentPage==='user')initUserCharts();}}
 
 /* ============================================================
-   BOOT
+   BOOT — direct, no login
 ============================================================ */
 function boot(){
   applyTheme();
   buildNav();
-
-  $('loginBtn').addEventListener('click', tryLogin);
-  $('adminPwd').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-  $('logoutBtn').addEventListener('click', () => { if (confirm('Sign out of the admin panel?')) logout(); });
-  $('themeBtn').addEventListener('click', toggleTheme);
-  $('refreshBtn').addEventListener('click', async () => {
-    const btn = $('refreshBtn');
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-    await refreshAll(true);
-    render();
-  });
-  $('hamburger').addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
-  $('scrim').addEventListener('click', () => document.body.classList.remove('sidebar-open'));
-
-  if (isAuthed()) {
-    openApp();
-  } else {
-    initLogin();
-  }
+  $('themeBtn')?.addEventListener('click',toggleTheme);
+  $('refreshBtn')?.addEventListener('click',async()=>{const btn=$('refreshBtn');btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>';await refreshAll(true);render();btn.innerHTML='<i class="fas fa-rotate"></i>';});
+  $('hamburger')?.addEventListener('click',()=>document.body.classList.toggle('sidebar-open'));
+  $('scrim')?.addEventListener('click',()=>document.body.classList.remove('sidebar-open'));
+  // Modal buttons
+  $('pyqSave')?.addEventListener('click',savePyqPaper);
+  $('pyqCancel')?.addEventListener('click',closePyqModal);
+  $('pyqEditModal')?.addEventListener('click',(e)=>{if(e.target.id==='pyqEditModal')closePyqModal();});
+  $('pyqBulkSave')?.addEventListener('click',savePyqBulk);
+  $('pyqBulkCancel')?.addEventListener('click',closePyqBulkModal);
+  $('pyqBulkModal')?.addEventListener('click',(e)=>{if(e.target.id==='pyqBulkModal')closePyqBulkModal();});
+  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){closePyqModal();closePyqBulkModal();}});
+  // Open the app directly
+  openApp();
 }
 
-boot();
-
+window.addEventListener('load',boot);
 })();
 </script>
 </body>
