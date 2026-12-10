@@ -13,6 +13,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<!-- SUPABASE SDK v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -79,11 +81,10 @@ a{color:var(--primary);text-decoration:none}
 .nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-faint);font-weight:700;margin:14px 10px 6px}
 .nav-section:first-child{margin-top:0}
-.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s;position:relative}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--text-dim);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:background .18s,color .18s}
 .nav-item:hover{background:var(--glass-2);color:var(--text)}
 .nav-item.active{background:linear-gradient(135deg,rgba(167,139,250,0.20),rgba(96,165,250,0.12));color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1px rgba(167,139,250,0.30)}
 .nav-ico{width:20px;text-align:center;font-size:14px;flex-shrink:0}
-.nav-badge{margin-left:auto;font-size:10px;font-weight:800;background:var(--primary);color:#fff;padding:2px 7px;border-radius:20px;min-width:20px;text-align:center}
 .sidebar-foot{padding-top:12px;margin-top:10px;border-top:1px solid var(--border)}
 .sync-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--text-dim)}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0;transition:background .3s,box-shadow .3s}
@@ -205,7 +206,7 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .res-item-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(167,139,250,0.14);color:#A78BFA;flex-shrink:0}
 .res-item-body{flex:1;min-width:0}
 .res-item-title{font-size:13.5px;font-weight:700;margin-bottom:2px;word-break:break-word}
-.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.res-item-meta{font-size:11px;color:var(--text-faint);font-weight:600}
 .res-item-desc{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.5;word-break:break-word}
 
 /* LOG LIST */
@@ -214,26 +215,61 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
 .log-hours{font-weight:800;color:var(--accent);min-width:50px}
 .log-subj{color:var(--text-dim);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* PASSWORD CODE */
-.pwd-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--glass-2);padding:3px 8px;border-radius:6px;border:1px solid var(--border);display:inline-block;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-.pwd-code.big{font-size:13px;padding:5px 10px;max-width:none}
+/* ====== SUPABASE MATERIALS ADDITIONS ====== */
+.file-drop{
+  border:2px dashed var(--border-2);
+  border-radius:var(--radius-sm);
+  padding:26px 18px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .18s ease;
+  background:var(--glass-2);
+}
+.file-drop:hover, .file-drop.dragover{
+  border-color:var(--primary);
+  background:rgba(167,139,250,0.08);
+}
+.file-drop i{font-size:28px;color:var(--primary);margin-bottom:8px;display:block}
+.file-drop p{font-size:13px;color:var(--text-dim);line-height:1.5}
+.file-drop p b{color:var(--text);font-weight:700}
+.file-drop small{font-size:11px;color:var(--text-faint);margin-top:6px;display:block}
 
-/* MODAL */
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:600;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.modal-backdrop.show{display:flex;animation:modalIn .2s ease}
-@keyframes modalIn{from{opacity:0}to{opacity:1}}
-.modal{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--border-2);border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:modalPop .25s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 40px);overflow-y:auto}
-@keyframes modalPop{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
-.modal h3{font-size:18px;font-weight:800;margin-bottom:6px}
-.modal p{font-size:12.5px;color:var(--text-dim);margin-bottom:16px}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-.modal-error{font-size:12px;color:var(--red);min-height:16px;margin:8px 0;font-weight:600}
+.file-list{margin-top:10px}
+.file-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;margin-bottom:6px;
+  background:var(--glass-2);border:1px solid var(--border);
+  border-radius:9px;font-size:12.5px;
+}
+.file-item-icon{
+  width:28px;height:28px;border-radius:7px;display:grid;place-items:center;
+  background:rgba(167,139,250,0.14);color:var(--primary);flex-shrink:0;font-size:12px;
+}
+.file-item-body{flex:1;min-width:0}
+.file-item-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-item-size{color:var(--text-faint);font-size:11px}
+.file-item-remove{color:var(--red);cursor:pointer;padding:4px 8px;border-radius:6px;font-size:13px;transition:background .15s}
+.file-item-remove:hover{background:rgba(248,113,113,0.14)}
 
-/* FILTER TABS */
-.filter-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.filter-tab{padding:6px 12px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);font-size:11.5px;font-weight:700;color:var(--text-dim);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:all .15s}
-.filter-tab:hover{background:var(--glass);color:var(--text)}
-.filter-tab.active{background:rgba(167,139,250,0.16);border-color:rgba(167,139,250,0.4);color:var(--primary)}
+.upload-progress{display:none;margin-top:12px}
+.upload-progress.show{display:block}
+.upload-progress .progress-track{height:9px}
+.upload-progress-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;color:var(--text-dim);margin-top:6px;font-weight:600;
+}
+
+.link-cell{display:flex;align-items:center;gap:6px;min-width:200px}
+.link-cell input{
+  font-size:11px;padding:6px 8px;background:var(--glass-2);
+  border:1px solid var(--border);border-radius:6px;
+  color:var(--text-dim);width:100%;min-width:0;
+}
+.link-cell input:focus{outline:none;border-color:var(--primary)}
+.action-btns{display:flex;gap:4px;flex-wrap:wrap}
+
+.mat-goto{font-size:11.5px;font-weight:700;color:var(--primary);background:none;border:none;cursor:pointer;padding:0}
+.mat-goto:hover{text-decoration:underline}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -302,41 +338,6 @@ label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-dim);t
   </main>
 </div>
 
-<!-- ================= PYQ EDIT MODAL ================= -->
-<div class="modal-backdrop" id="pyqEditModal">
-  <div class="modal">
-    <h3 id="pyqEditTitle">Add PYQ Paper</h3>
-    <p>Add a previous year question paper. Students will see it in the PYQ Tracker.</p>
-    <div class="form-row">
-      <div><label class="lbl">Year</label><input type="number" class="input" id="pyqYear" placeholder="e.g. 2024" min="2000" max="2100"></div>
-      <div><label class="lbl">Subject</label><select class="input" id="pyqSubject"></select></div>
-    </div>
-    <div class="form-group"><label class="lbl">Title</label><input type="text" class="input" id="pyqTitle" placeholder="e.g. Physics 2024 Board Paper" maxlength="120"></div>
-    <div class="form-group"><label class="lbl">Category</label><select class="input" id="pyqCategory"></select></div>
-    <div class="form-group"><label class="lbl">PDF URL</label><input type="url" class="input" id="pyqPdfUrl" placeholder="https://drive.google.com/… or Firebase Storage link"></div>
-    <div class="form-group"><label class="lbl">Description (optional)</label><textarea class="input" id="pyqDescription" placeholder="What's in this paper?" maxlength="300"></textarea></div>
-    <div class="modal-error" id="pyqError"></div>
-    <div class="modal-actions">
-      <button class="btn" id="pyqCancel">Cancel</button>
-      <button class="btn primary" id="pyqSave">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= PYQ BULK IMPORT MODAL ================= -->
-<div class="modal-backdrop" id="pyqBulkModal">
-  <div class="modal">
-    <h3>Bulk Import PYQ Papers</h3>
-    <p>Paste one paper per line: <code style="font-size:11px;background:var(--glass-2);padding:2px 6px;border-radius:4px">year,subject,title,pdfUrl,category</code></p>
-    <div class="form-group"><label class="lbl">Papers (CSV, one per line)</label><textarea class="input" id="pyqBulkText" placeholder="2024,physics,Physics 2024 Board Paper,https://drive.google.com/...,board&#10;2024,chemistry,Chemistry 2024 Board Paper,https://...,board&#10;2023,maths,Maths 2023 Board Paper,https://...,board" style="min-height:180px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px"></textarea></div>
-    <div class="modal-error" id="pyqBulkError"></div>
-    <div class="modal-actions">
-      <button class="btn" id="pyqBulkCancel">Cancel</button>
-      <button class="btn primary" id="pyqBulkSave"><i class="fas fa-cloud-arrow-up"></i> Import</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -366,7 +367,38 @@ try {
 } catch(e) { console.warn('Firebase init failed:', e); }
 
 /* ============================================================
-   CONSTANTS
+   SUPABASE (Materials upload system)
+   — Credentials kept exactly as supplied by the user.
+   — The publishable key is not a JWT; Storage uploads may reject it.
+   — If so, replace SUPABASE_ANON_KEY with the legacy "eyJ..." anon
+     JWT key from Project Settings → API. Database calls work with
+     the publishable key either way.
+============================================================ */
+const SUPABASE_URL = "https://fafgkkixplvmpvcvvzbc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eRiwxr_KIyrVE4enAmSlpA_VUScuBIc";
+const SUPABASE_BUCKET = "study-materials";
+const SUPABASE_TABLE = "study_materials";
+const SUPABASE_MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
+
+let supabaseClient = null;
+try {
+  if (typeof supabase !== 'undefined' && supabase.createClient) {
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+    console.log('[Supabase] Client initialized', { url: SUPABASE_URL, bucket: SUPABASE_BUCKET, table: SUPABASE_TABLE });
+    if (SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
+      console.warn('[Supabase] You are using a publishable key. Database operations will work. If Storage uploads fail with "signature verification failed" or "InvalidJWT", replace SUPABASE_ANON_KEY with the legacy "eyJ..." anon JWT key from Supabase → Project Settings → API.');
+    }
+  } else {
+    console.warn('[Supabase] SDK not loaded — materials page will be disabled.');
+  }
+} catch(e) {
+  console.error('[Supabase] Init failed:', e);
+}
+
+/* ============================================================
+   CONSTANTS (mirrored from the main app)
 ============================================================ */
 const SUBJECTS = [
   { id:'physics', name:'Physics', icon:'fa-atom', color:'#38bdf8', chapters:[
@@ -412,15 +444,6 @@ const RESOURCE_CATEGORIES = [
   { id:'other',     name:'Other Resources',         icon:'fa-folder' }
 ];
 
-/* ============ NEW: PYQ PAPER CATEGORIES ============ */
-const PYQ_CATEGORIES = [
-  { id:'board',    name:'Board Paper',   icon:'fa-file-lines' },
-  { id:'sample',   name:'Sample Paper',  icon:'fa-file-pen' },
-  { id:'practice', name:'Practice',      icon:'fa-pen-to-square' },
-  { id:'solution', name:'Solutions',     icon:'fa-book-open' },
-  { id:'other',    name:'Other',         icon:'fa-folder' }
-];
-
 const DEFAULT_CHECKLIST = [
   'Watch lectures','Read notes','Understand concepts','Complete textbook exercises',
   'Practice PYQs','Revise formulas','Solve important questions','Take chapter test'
@@ -447,25 +470,29 @@ function fa(cls){ return '<i class="fas '+cls+'"></i>'; }
 function isValidUrl(str){ if(!str) return false; try { const u = new URL(str.trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch(e){ return false; } }
 function tsToDate(ts){ if(!ts) return null; if(typeof ts.toDate === 'function') return ts.toDate(); if(ts.seconds) return new Date(ts.seconds*1000); if(ts instanceof Date) return ts; return null; }
 
-function getUserPassword(u){
-  if (!u) return '—';
-  const candidates = [
-    u.raw && u.raw.password,
-    u.raw && u.raw.pin,
-    u.raw && u.raw.passcode,
-    u.raw && u.raw.pwd,
-    u.raw && u.raw.pass,
-    u.state && u.state.password,
-    u.state && u.state.pin,
-    u.state && u.state.passcode,
-    u.state && u.state.pwd,
-    u.state && u.state.profile && u.state.profile.password,
-    u.state && u.state.profile && u.state.profile.pin
-  ];
-  for (const c of candidates) {
-    if (c !== undefined && c !== null && String(c).length > 0) return String(c);
-  }
-  return '—';
+/* bytes → "12.4 MB" */
+function formatBytesShort(bytes){
+  bytes = Number(bytes) || 0;
+  if (bytes < 1024) return bytes + ' B';
+  const units = ['KB','MB','GB','TB'];
+  let i = -1;
+  do { bytes /= 1024; i++; } while (bytes >= 1024 && i < units.length - 1);
+  return bytes.toFixed(1) + ' ' + units[i];
+}
+
+/* Upload allow-list */
+function isAllowedMaterialFile(f){
+  const name = (f.name || '').toLowerCase();
+  const ext = name.split('.').pop();
+  const allowed = ['pdf','mp4','mov','webm','jpg','jpeg','png','webp','gif','doc','docx','ppt','pptx','txt'];
+  return allowed.includes(ext);
+}
+function fileIconFor(f){
+  const name = (f.name || '').toLowerCase();
+  if (name.match(/\.(mp4|mov|webm)$/)) return 'fa-video';
+  if (name.match(/\.(jpg|jpeg|png|webp|gif)$/)) return 'fa-image';
+  if (name.match(/\.pdf$/)) return 'fa-file-pdf';
+  return 'fa-file';
 }
 
 let toastTimer = null;
@@ -475,25 +502,13 @@ function showToast(msg, isError){
   el.classList.toggle('error', !!isError);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 3400);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 4000);
 }
 function setSyncStatus(status, text){
   const el = $('syncStatus'); if(!el) return;
   el.className = 'sync-status ' + status;
   const label = text || (status === 'saving' ? 'Loading…' : status === 'error' ? 'Error' : 'Connected');
   el.querySelector('.sync-text').innerHTML = '<i class="fas ' + (status === 'saving' ? 'fa-spinner fa-spin' : status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud') + '"></i> ' + label;
-}
-async function copyText(text){
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    }
-    showToast('Copied to clipboard');
-  } catch(e) { showToast('Copy failed', true); }
 }
 
 /* ============================================================
@@ -508,13 +523,15 @@ let usersCache = [];
 let statsCache = {};
 let libraryCache = [];
 let userChDataCache = {};
-let pyqCache = [];                    /* NEW: PYQ papers list */
+
+/* Supabase materials state */
+let materialsCache = [];
+let pendingMaterialFiles = [];
 
 let currentPage = 'dashboard';
 let selectedUserId = null;
 let charts = {};
 let autoRefreshTimer = null;
-let pyqFilter = { subject:'all', year:'all', search:'' };   /* NEW */
 
 /* ============================================================
    AUTH GATE
@@ -550,11 +567,6 @@ function showLoginError(msg){
 async function openApp(){
   $('loginScreen').style.display = 'none';
   $('app').style.display = 'block';
-  if (!firebaseReady) {
-    showToast('Firebase failed to load. Check your internet connection.', true);
-    setSyncStatus('error', 'Firebase unavailable');
-    return;
-  }
   if (auth) {
     try {
       await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
@@ -570,7 +582,8 @@ function logout(){
   stopAutoRefresh();
   destroyCharts();
   setAuthed(false);
-  usersCache = []; statsCache = {}; libraryCache = []; userChDataCache = {}; pyqCache = [];
+  usersCache = []; statsCache = {}; libraryCache = []; userChDataCache = {};
+  materialsCache = []; pendingMaterialFiles = [];
   selectedUserId = null;
   if (auth) auth.signOut().catch(()=>{});
   initLogin();
@@ -582,54 +595,44 @@ function logout(){
 async function refreshAll(silent){
   setSyncStatus('saving');
   try {
-    const snap = await db.collection('users').get();
-    usersCache = snap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        id: d.id,
-        name: data.name || d.id,
-        state: data.state || {},
-        createdAt: tsToDate(data.createdAt),
-        lastUpdated: tsToDate(data.lastUpdated),
-        raw: data
-      };
-    }).sort((a,b) => (a.name||'').localeCompare(b.name||''));
-
-    statsCache = {};
-    usersCache.forEach(u => { statsCache[u.id] = computeUserStats(u.state); });
-
-    try {
-      const lsnap = await db.collection('adminLibrary').get();
-      libraryCache = lsnap.docs.map(d => {
+    if (firebaseReady) {
+      const snap = await db.collection('users').get();
+      usersCache = snap.docs.map(d => {
         const data = d.data() || {};
         return {
           id: d.id,
-          subjectId: data.subjectId,
-          chapterIndex: data.chapterIndex,
-          chapterTitle: data.chapterTitle,
-          resource: data.resource,
-          pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
-          createdAt: tsToDate(data.createdAt)
-        };
-      }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
-    } catch(e) { console.warn('Library load failed:', e); libraryCache = []; }
-
-    /* NEW: Load PYQ papers */
-    try {
-      const psnap = await db.collection('pyqPapers').get();
-      pyqCache = psnap.docs.map(d => {
-        const data = d.data() || {};
-        return {
-          id: d.id,
-          ...data,
+          name: data.name || d.id,
+          state: data.state || {},
           createdAt: tsToDate(data.createdAt),
-          updatedAt: tsToDate(data.updatedAt)
+          lastUpdated: tsToDate(data.lastUpdated)
         };
-      });
-      pyqCache.sort((a,b) => (b.year||0) - (a.year||0));
-    } catch(e) { console.warn('PYQ load failed:', e); pyqCache = []; }
+      }).sort((a,b) => (a.name||'').localeCompare(b.name||''));
 
-    userChDataCache = {};
+      statsCache = {};
+      usersCache.forEach(u => { statsCache[u.id] = computeUserStats(u.state); });
+
+      try {
+        const lsnap = await db.collection('adminLibrary').get();
+        libraryCache = lsnap.docs.map(d => {
+          const data = d.data() || {};
+          return {
+            id: d.id,
+            subjectId: data.subjectId,
+            chapterIndex: data.chapterIndex,
+            chapterTitle: data.chapterTitle,
+            resource: data.resource,
+            pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
+            createdAt: tsToDate(data.createdAt)
+          };
+        }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
+      } catch(e) { console.warn('Library load failed:', e); libraryCache = []; }
+
+      userChDataCache = {};
+    }
+
+    /* Load Supabase materials */
+    await loadMaterialsData();
+
     setSyncStatus('saved', 'Connected');
     if (!silent) showToast('Data refreshed');
   } catch(e) {
@@ -639,13 +642,33 @@ async function refreshAll(silent){
   }
 }
 
+/* Supabase — load study_materials */
+async function loadMaterialsData(){
+  if (!supabaseClient) { materialsCache = []; return; }
+  try {
+    const { data, error } = await supabaseClient
+      .from(SUPABASE_TABLE)
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (error) {
+      console.error('[Supabase] Materials load error:', error);
+      throw error;
+    }
+    materialsCache = data || [];
+    console.log('[Supabase] Loaded ' + materialsCache.length + ' material(s)');
+  } catch(e) {
+    console.warn('[Supabase] Materials load failed:', e.message || e);
+    materialsCache = [];
+  }
+}
+
 function startAutoRefresh(){
   stopAutoRefresh();
   let ms = 0;
   try { ms = Number(localStorage.getItem(AUTO_REFRESH_KEY)) || 0; } catch(e){}
   if (!ms || ms < 15000) return;
   autoRefreshTimer = setInterval(() => {
-    if (document.visibilityState === 'visible' && (currentPage === 'dashboard' || currentPage === 'users' || currentPage === 'pyq')) {
+    if (document.visibilityState === 'visible' && (currentPage === 'dashboard' || currentPage === 'users')) {
       refreshAll(true).then(()=>render());
     }
   }, ms);
@@ -740,10 +763,9 @@ const NAV_SECTIONS = [
     { id:'dashboard', icon:'fa-chart-pie', label:'Dashboard' },
     { id:'users',     icon:'fa-users', label:'Users' }
   ]},
-  /* NEW: PYQ Papers added under Management */
   { title:'Management', items:[
-    { id:'pyq',       icon:'fa-file-circle-question', label:'PYQ Papers' },
-    { id:'resources', icon:'fa-cloud-arrow-up', label:'Resources' }
+    { id:'resources', icon:'fa-cloud-arrow-up', label:'Resources' },
+    { id:'materials', icon:'fa-photo-film', label:'Materials' }
   ]},
   { title:'System', items:[
     { id:'settings', icon:'fa-gear', label:'Settings' }
@@ -751,13 +773,9 @@ const NAV_SECTIONS = [
 ];
 
 function buildNav(){
-  const pyqCount = pyqCache.length;
   $('nav').innerHTML = NAV_SECTIONS.map(sec =>
     '<div class="nav-section">'+sec.title+'</div>' +
-    sec.items.map(n => {
-      const badge = (n.id === 'pyq' && pyqCount > 0) ? '<span class="nav-badge">'+pyqCount+'</span>' : '';
-      return '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+badge+'</button>';
-    }).join('')
+    sec.items.map(n => '<button class="nav-item" data-page="'+n.id+'"><span class="nav-ico">'+fa(n.icon)+'</span> '+n.label+'</button>').join('')
   ).join('');
   $('nav').querySelectorAll('.nav-item').forEach(el => {
     el.addEventListener('click', () => navigate(el.dataset.page));
@@ -772,7 +790,7 @@ function updateNav(){
 }
 
 function setTopbarTitle(){
-  const titles = { dashboard:'Dashboard', users:'Users', user:'User Details', resources:'Resources', settings:'Settings', pyq:'PYQ Papers' };
+  const titles = { dashboard:'Dashboard', users:'Users', user:'User Details', resources:'Resources', materials:'Materials', settings:'Settings' };
   $('topbar-title').textContent = titles[currentPage] || 'Admin';
 }
 
@@ -781,6 +799,15 @@ function navigate(page){
   document.body.classList.remove('sidebar-open');
   render();
   window.scrollTo(0,0);
+  /* Refresh materials silently on entering the materials page */
+  if (page === 'materials' && supabaseClient) {
+    loadMaterialsData().then(() => {
+      if (currentPage === 'materials') {
+        const area = $('materialsTableArea');
+        if (area) { area.innerHTML = materialsTableHTML($('matSearch')?.value || '', $('matTypeFilter')?.value || ''); rewireMaterialsTable(); }
+      }
+    }).catch(e => console.warn('[Supabase] Background refresh failed:', e));
+  }
 }
 
 function destroyCharts(){
@@ -789,33 +816,23 @@ function destroyCharts(){
 
 function render(){
   destroyCharts();
-  buildNav();
   updateNav();
   setTopbarTitle();
   const view = $('view');
   if (currentPage === 'dashboard') view.innerHTML = dashboardHTML();
   else if (currentPage === 'users') view.innerHTML = usersHTML();
   else if (currentPage === 'user') view.innerHTML = userDetailHTML();
-  else if (currentPage === 'pyq') view.innerHTML = pyqPapersHTML();
   else if (currentPage === 'resources') view.innerHTML = resourcesHTML();
+  else if (currentPage === 'materials') view.innerHTML = materialsHTML();
   else if (currentPage === 'settings') view.innerHTML = settingsHTML();
   else view.innerHTML = '<div class="empty">Unknown page</div>';
 
   if (currentPage === 'dashboard') initDashboardCharts();
   if (currentPage === 'user') initUserCharts();
-  if (currentPage === 'pyq') wirePyqPage();
   if (currentPage === 'resources') wireResourcesPage();
+  if (currentPage === 'materials') wireMaterialsPage();
   if (currentPage === 'users') wireUsersPage();
   if (currentPage === 'settings') wireSettingsPage();
-
-  document.querySelectorAll('[data-copy-pwd]').forEach(btn => {
-    if (btn.dataset.copyWired) return;
-    btn.dataset.copyWired = '1';
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      copyText(btn.dataset.copyPwd);
-    });
-  });
 }
 
 /* ============================================================
@@ -864,11 +881,6 @@ function baseChartOptions(yTitle, min, max, showLegend){
    DASHBOARD
 ============================================================ */
 function dashboardHTML(){
-  if (!usersCache.length) {
-    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">No users yet — data will appear once profiles are created in the app.</div></div></div>' +
-      '<div class="card"><div class="empty">'+fa('fa-users-slash')+'<br><br>No users found in the database yet.</div></div>';
-  }
-
   let totalHours = 0, totalChapters = 0, totalMastered = 0, totalInProgress = 0, totalNotStarted = 0;
   let sumProgress = 0;
   const subjectSums = {};
@@ -889,13 +901,44 @@ function dashboardHTML(){
 
   const totalResources = libraryCache.reduce((sum, e) => sum + (e.pushedTo?.length || 0), 0);
 
+  /* Materials overview KPIs */
+  const totalMatSize = materialsCache.reduce((s,m) => s + (Number(m.file_size)||0), 0);
+  const matVideos = materialsCache.filter(m => m.material_type === 'Video').length;
+  const matImages = materialsCache.filter(m => m.material_type === 'Image').length;
+  const matPdfs   = materialsCache.filter(m => m.material_type === 'PDF').length;
+  const matOthers = materialsCache.filter(m => m.material_type === 'Other').length;
+
+  const materialsCard =
+    '<div class="card">' +
+      '<div class="card-head">' +
+        '<h3>'+fa('fa-photo-film')+'Materials Overview</h3>' +
+        '<button class="mat-goto" data-goto-materials>Open Materials →</button>' +
+      '</div>' +
+      '<div class="kpi-grid" style="margin-bottom:0">' +
+        kpiCard('purple','fa-layer-group','Total Materials', materialsCache.length, 'in study_materials') +
+        kpiCard('blue','fa-video','Videos', matVideos, 'uploaded') +
+        kpiCard('teal','fa-image','Images', matImages, 'uploaded') +
+        kpiCard('red','fa-file-pdf','PDF Documents', matPdfs, 'uploaded') +
+        kpiCard('green','fa-database','Storage Used', formatBytesShort(totalMatSize), matOthers + ' other files') +
+      '</div>' +
+    '</div>';
+
+  if (!usersCache.length && !materialsCache.length) {
+    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div><div class="page-sub">No data yet — upload materials or create users in the app.</div></div></div>' +
+      materialsCard +
+      '<div class="card"><div class="empty">'+fa('fa-inbox')+'<br><br>No users found in Firebase and no materials uploaded yet.</div></div>';
+  }
+
+  const leaderboard = usersCache.map(u => ({
+    name: u.name,
+    pct: statsCache[u.id]?.progressPct || 0,
+    hours: statsCache[u.id]?.totalHours || 0
+  })).sort((a,b) => b.pct - a.pct).slice(0, 10);
+
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-chart-pie')+'</div>Dashboard</div>' +
     '<div class="page-sub">Overview of all ' + usersCache.length + ' registered users</div></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button class="btn" id="dashSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
-      '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
-    '</div>' +
+    '<button class="btn" id="dashExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
     '</div>' +
 
     '<div class="kpi-grid">' +
@@ -904,42 +947,44 @@ function dashboardHTML(){
       kpiCard('teal','fa-gauge-high','Avg Syllabus Progress', avgProgress.toFixed(1) + '%', 'average across users') +
       kpiCard('green','fa-circle-check','Chapters Completed', totalChapters, 'combined completions') +
       kpiCard('yellow','fa-star','Chapters Mastered', totalMastered, 'mastery level') +
-      kpiCard('purple','fa-file-circle-question','PYQ Papers', pyqCache.length, 'in library') +
+      kpiCard('purple','fa-cloud-arrow-up','Resources Pushed', totalResources, libraryCache.length + ' library entries') +
     '</div>' +
 
-    '<div class="chart-grid">' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-simple')+'Average Progress by Subject</h3></div><div class="chart-box"><canvas id="chart-subjects"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-hours"></canvas></div></div>' +
-    '</div>' +
+    materialsCard +
 
-    '<div class="chart-grid">' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-pie')+'Chapter Status Distribution</h3></div><div class="chart-box"><canvas id="chart-status"></canvas></div></div>' +
-      '<div class="card"><div class="card-head"><h3>'+fa('fa-ranking-star')+'Top Users by Progress</h3></div><div class="chart-box"><canvas id="chart-leaderboard"></canvas></div></div>' +
-    '</div>' +
+    (usersCache.length ?
+      '<div class="chart-grid">' +
+        '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-simple')+'Average Progress by Subject</h3></div><div class="chart-box"><canvas id="chart-subjects"></canvas></div></div>' +
+        '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-line')+'Study Hours (last 14 days)</h3></div><div class="chart-box"><canvas id="chart-hours"></canvas></div></div>' +
+      '</div>' +
 
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3><span class="muted">Click a row to view details</span></div>' +
-      '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Password</th><th>Last Active</th><th></th>' +
-      '</tr></thead><tbody>' +
-      usersCache.map(u => {
-        const st = statsCache[u.id] || {};
-        const last = u.lastUpdated ? formatDateTime(u.lastUpdated) : '—';
-        const pwd = getUserPassword(u);
-        return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer">' +
-          '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
-          '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
-          '<td><b>'+(st.done||0)+'</b></td>' +
-          '<td><b>'+(st.mastered||0)+'</b></td>' +
-          '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
-          '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
-          '<td><span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span></td>' +
-          '<td class="muted" style="font-size:11.5px">'+esc(last)+'</td>' +
-          '<td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td>' +
-        '</tr>';
-      }).join('') +
-      '</tbody></table></div>' +
-    '</div>';
+      '<div class="chart-grid">' +
+        '<div class="card"><div class="card-head"><h3>'+fa('fa-chart-pie')+'Chapter Status Distribution</h3></div><div class="chart-box"><canvas id="chart-status"></canvas></div></div>' +
+        '<div class="card"><div class="card-head"><h3>'+fa('fa-ranking-star')+'Top Users by Progress</h3></div><div class="chart-box"><canvas id="chart-leaderboard"></canvas></div></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div class="card-head"><h3>'+fa('fa-list')+'All Users Overview</h3><span class="muted">Click a row to view details</span></div>' +
+        '<div class="table-wrap"><table class="table"><thead><tr>' +
+          '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Last Active</th><th></th>' +
+        '</tr></thead><tbody>' +
+        usersCache.map(u => {
+          const st = statsCache[u.id] || {};
+          const last = u.lastUpdated ? formatDateTime(u.lastUpdated) : '—';
+          return '<tr data-user-row="'+esc(u.id)+'" style="cursor:pointer">' +
+            '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
+            '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
+            '<td><b>'+(st.done||0)+'</b></td>' +
+            '<td><b>'+(st.mastered||0)+'</b></td>' +
+            '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
+            '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
+            '<td class="muted" style="font-size:11.5px">'+esc(last)+'</td>' +
+            '<td><button class="btn sm" data-view-user="'+esc(u.id)+'">View</button></td>' +
+          '</tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+      '</div>'
+    : '');
 }
 
 function kpiCard(color, icon, label, value, sub){
@@ -950,6 +995,11 @@ function kpiCard(color, icon, label, value, sub){
 }
 
 function initDashboardCharts(){
+  /* Wire materials goto button */
+  document.querySelectorAll('[data-goto-materials]').forEach(btn => {
+    btn.addEventListener('click', () => navigate('materials'));
+  });
+
   if (!usersCache.length) return;
 
   const subjectCanvas = $('chart-subjects');
@@ -1061,7 +1111,6 @@ function initDashboardCharts(){
       },
       options: Object.assign(baseChartOptions('Progress %', 0, 100), { indexAxis: 'y' })
     });
-    charts.leaderboard.options.indexAxis = 'y';
   }
 
   document.querySelectorAll('[data-user-row]').forEach(row => {
@@ -1075,8 +1124,6 @@ function initDashboardCharts(){
   });
   const csvBtn = $('dashExportCsv');
   if (csvBtn) csvBtn.addEventListener('click', exportUsersCSV);
-  const syncBtn = $('dashSyncBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
 }
 
 function openUser(userId){
@@ -1087,7 +1134,7 @@ function openUser(userId){
 }
 
 /* ============================================================
-   USERS PAGE
+   USERS PAGE (unchanged)
 ============================================================ */
 let usersSort = 'name';
 let usersQuery = '';
@@ -1111,10 +1158,7 @@ function usersHTML(){
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-users')+'</div>Users</div>' +
     '<div class="page-sub">' + usersCache.length + ' registered profiles</div></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button class="btn" id="syncAllUsersBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
-      '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
-    '</div>' +
+    '<button class="btn" id="usersExportCsv"><i class="fas fa-file-csv"></i> Export CSV</button>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1127,16 +1171,11 @@ function usersHTML(){
           '<option value="lastActive"'+(usersSort==='lastActive'?' selected':'')+'>Sort: Last active (recent)</option>' +
         '</select>' +
       '</div>' +
-      '<div id="syncProgress" style="display:none;margin:10px 0 14px">' +
-        '<div class="progress-track" style="height:9px"><div class="progress-fill" id="syncFill" style="width:0%"></div></div>' +
-        '<div class="muted" id="syncStatus" style="margin-top:8px">Ready</div>' +
-      '</div>' +
       '<div class="table-wrap"><table class="table"><thead><tr>' +
-        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Password</th><th>Last Active</th><th>Actions</th>' +
+        '<th>User</th><th>Progress</th><th>Done</th><th>Mastered</th><th>Hours</th><th>Streak</th><th>Goals</th><th>Last Active</th><th>Actions</th>' +
       '</tr></thead><tbody>' +
       (list.length ? list.map(u => {
         const st = statsCache[u.id] || {};
-        const pwd = getUserPassword(u);
         return '<tr>' +
           '<td><span class="avatar-sm" style="background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</span><b>'+esc(u.name)+'</b></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+(st.progressPct||0)+'%"></div></div><span style="font-weight:700;font-size:12px;min-width:42px;text-align:right">'+(st.progressPct||0).toFixed(0)+'%</span></div></td>' +
@@ -1145,18 +1184,13 @@ function usersHTML(){
           '<td><b>'+(st.totalHours||0).toFixed(1)+'h</b></td>' +
           '<td><span class="pill yellow">'+(st.streak||0)+'d</span></td>' +
           '<td><span class="pill green">'+(st.goalsDone||0)+'/'+(st.goalsTotal||0)+'</span></td>' +
-          '<td><div style="display:flex;align-items:center;gap:5px">' +
-            '<span class="pwd-code" title="'+esc(pwd)+'">'+esc(pwd)+'</span>' +
-            (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
-          '</div></td>' +
           '<td class="muted" style="font-size:11.5px">'+(u.lastUpdated ? formatDateTime(u.lastUpdated) : '—')+'</td>' +
           '<td style="white-space:nowrap">' +
             '<button class="btn sm" data-view-user="'+esc(u.id)+'">View</button> ' +
-            '<button class="btn sm" data-sync-user="'+esc(u.id)+'" title="Sync admin resources to this user"><i class="fas fa-arrows-rotate"></i></button> ' +
             '<button class="btn sm danger" data-delete-user="'+esc(u.id)+'">Delete</button>' +
           '</td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="10"><div class="empty">No users match your search.</div></td></tr>') +
+      }).join('') : '<tr><td colspan="9"><div class="empty">No users match your search.</div></td></tr>') +
       '</tbody></table></div>' +
     '</div>';
 }
@@ -1178,20 +1212,15 @@ function wireUsersPage(){
   document.querySelectorAll('[data-delete-user]').forEach(btn => {
     btn.addEventListener('click', () => deleteUser(btn.dataset.deleteUser));
   });
-  document.querySelectorAll('[data-sync-user]').forEach(btn => {
-    btn.addEventListener('click', () => syncOneUser(btn.dataset.syncUser));
-  });
   const exportBtn = $('usersExportCsv');
   if (exportBtn) exportBtn.addEventListener('click', exportUsersCSV);
-  const syncAllBtn = $('syncAllUsersBtn');
-  if (syncAllBtn) syncAllBtn.addEventListener('click', () => runSyncAllUsers(syncAllBtn, 'syncProgress', 'syncFill', 'syncStatus'));
 }
 
 async function deleteUser(userId){
   const u = usersCache.find(x => x.id === userId);
   if (!u) return;
   if (!confirm('Permanently delete user "' + u.name + '"?\n\nThis removes their progress, logs, chapter notes, resources and all related data. This cannot be undone.')) return;
-  if (!confirm('Are you absolutely sure? Last chance — click OK to permanently delete "' + u.name + '".')) return;
+  if (!confirm('Are you absolutely sure? Last click — permanently delete "' + u.name + '".')) return;
   try {
     setSyncStatus('saving', 'Deleting…');
     const sub = await db.collection('users').doc(userId).collection('chapterData').get();
@@ -1211,171 +1240,12 @@ async function deleteUser(userId){
 }
 
 /* ============================================================
-   SYNC
-============================================================ */
-async function syncResourceToUser(userId, entry){
-  const subj = SUBJECTS.find(s => s.id === entry.subjectId);
-  if (!subj) return 'skipped';
-  const chapterTitle = subj.chapters[entry.chapterIndex];
-  if (!chapterTitle) return 'skipped';
-  const resource = entry.resource;
-  if (!resource || !resource.id) return 'skipped';
-
-  const slug = slugify(chapterTitle);
-  const docId = entry.subjectId + '_' + slug;
-  const ref = db.collection('users').doc(userId).collection('chapterData').doc(docId);
-  const snap = await ref.get();
-
-  const stampResource = Object.assign({}, resource, { addedBy: 'admin' });
-
-  if (snap.exists) {
-    const data = snap.data() || {};
-    const resources = Array.isArray(data.resources) ? data.resources.slice() : [];
-    const idx = resources.findIndex(r => r.id === resource.id);
-    if (idx >= 0) {
-      const cur = resources[idx];
-      const changed = cur.title !== resource.title
-        || cur.url !== resource.url
-        || (cur.description || '') !== (resource.description || '')
-        || cur.category !== resource.category
-        || cur.addedBy !== 'admin';
-      if (changed) {
-        resources[idx] = Object.assign({}, cur, {
-          title: resource.title,
-          url: resource.url,
-          description: resource.description || '',
-          category: resource.category,
-          addedBy: 'admin'
-        });
-        await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-        return 'updated';
-      }
-      return 'skipped';
-    }
-    const dup = resources.some(r => r.title === resource.title && r.url === resource.url);
-    if (dup) return 'skipped';
-    resources.push(stampResource);
-    await ref.set({ resources: resources, updatedAt: Date.now() }, { merge: true });
-    return 'added';
-  } else {
-    await ref.set({
-      stableId: slug,
-      subjectId: entry.subjectId,
-      chapterIndex: entry.chapterIndex,
-      resources: [stampResource],
-      checklist: DEFAULT_CHECKLIST.map((text, i) => ({ id: 'def_' + i, text: text, done: false, custom: false })),
-      personalNotes: [],
-      tests: [],
-      revisionSchedule: [],
-      updatedAt: Date.now()
-    });
-    return 'added';
-  }
-}
-
-async function runSyncAllUsers(btn, progressId, fillId, statusId){
-  if (!usersCache.length) return showToast('No users to sync.', true);
-  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
-
-  const confirmMsg = 'Sync ' + libraryCache.length + ' admin resource(s) to all ' + usersCache.length + ' user(s)?\n\n'
-    + '• Only admin-pushed resources are synced\n'
-    + '• User-created resources are NOT modified\n'
-    + '• Missing admin resources are added to each user\n'
-    + '• Existing admin resources are updated if they changed';
-  if (!confirm(confirmMsg)) return;
-
-  if (btn) btn.disabled = true;
-  const progressWrap = progressId ? $(progressId) : null;
-  const fill = fillId ? $(fillId) : null;
-  const status = statusId ? $(statusId) : null;
-  if (progressWrap) progressWrap.style.display = 'block';
-  if (fill) fill.style.width = '0%';
-  if (status) status.textContent = 'Syncing…';
-
-  const totalOps = libraryCache.length * usersCache.length;
-  let done = 0, added = 0, updated = 0, skipped = 0, failed = 0;
-  const allUserIds = usersCache.map(u => u.id);
-  const entryOutcomes = {};
-
-  for (const entry of libraryCache) {
-    entryOutcomes[entry.id] = { added: 0, updated: 0, skipped: 0, failed: 0, succeededUserIds: [] };
-    for (const user of usersCache) {
-      try {
-        const result = await syncResourceToUser(user.id, entry);
-        if (result === 'added') { added++; entryOutcomes[entry.id].added++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-        else if (result === 'updated') { updated++; entryOutcomes[entry.id].updated++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-        else { skipped++; entryOutcomes[entry.id].skipped++; entryOutcomes[entry.id].succeededUserIds.push(user.id); }
-      } catch(e) {
-        console.warn('Sync failed for', user.id, entry.id, e);
-        failed++; entryOutcomes[entry.id].failed++;
-      }
-      done++;
-      if (fill) fill.style.width = ((done/totalOps)*100).toFixed(0) + '%';
-      if (status) status.textContent = 'Syncing… ' + done + '/' + totalOps + ' — ' + (entry.chapterTitle || entry.subjectId);
-    }
-  }
-
-  for (const entry of libraryCache) {
-    const oc = entryOutcomes[entry.id];
-    if (!oc) continue;
-    const merged = Array.from(new Set([].concat(entry.pushedTo || [], oc.succeededUserIds)));
-    if (merged.length === allUserIds.length || oc.succeededUserIds.length > 0) {
-      try {
-        await db.collection('adminLibrary').doc(entry.id).update({ pushedTo: merged });
-      } catch(e) { console.warn('pushedTo update failed:', entry.id, e); }
-    }
-  }
-
-  if (status) status.textContent = 'Sync complete — ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already current' + (failed ? ', ' + failed + ' failed' : '');
-  if (btn) btn.disabled = false;
-  showToast('Sync complete: ' + added + ' added, ' + updated + ' updated across users.');
-
-  try {
-    const lsnap = await db.collection('adminLibrary').get();
-    libraryCache = lsnap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        id: d.id,
-        subjectId: data.subjectId,
-        chapterIndex: data.chapterIndex,
-        chapterTitle: data.chapterTitle,
-        resource: data.resource,
-        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
-        createdAt: tsToDate(data.createdAt)
-      };
-    }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
-  } catch(e) { console.warn(e); }
-}
-
-async function syncOneUser(userId){
-  const user = usersCache.find(u => u.id === userId);
-  if (!user) return;
-  if (!libraryCache.length) return showToast('No admin resources in library. Push some first.', true);
-  if (!confirm('Sync all ' + libraryCache.length + ' admin resource(s) to "' + user.name + '"?\n\nOnly admin-pushed resources are touched. User-created resources stay intact.')) return;
-
-  showToast('Syncing "' + user.name + '"…');
-  let added = 0, updated = 0, skipped = 0, failed = 0;
-  for (const entry of libraryCache) {
-    try {
-      const r = await syncResourceToUser(userId, entry);
-      if (r === 'added') added++;
-      else if (r === 'updated') updated++;
-      else skipped++;
-    } catch(e) { failed++; console.warn(e); }
-  }
-  showToast('Synced "' + user.name + '": ' + added + ' added, ' + updated + ' updated, ' + skipped + ' already present' + (failed ? ', ' + failed + ' failed' : ''));
-}
-
-async function syncOneUserFromDetail(userId){ return syncOneUser(userId); }
-
-/* ============================================================
-   USER DETAIL
+   USER DETAIL (unchanged)
 ============================================================ */
 function userDetailHTML(){
   const u = usersCache.find(x => x.id === selectedUserId);
   if (!u) return '<div class="empty">User not found.</div>';
   const st = statsCache[u.id] || computeUserStats(u.state);
-  const pwd = getUserPassword(u);
 
   return '<a href="#" class="back-link" id="backToUsers">'+fa('fa-arrow-left')+' Back to Users</a>' +
 
@@ -1383,24 +1253,17 @@ function userDetailHTML(){
       '<div style="display:flex;align-items:center;gap:14px">' +
         '<div class="user-avatar" style="width:56px;height:56px;border-radius:16px;font-size:20px;background:'+nameToColor(u.name)+'">'+esc(initials(u.name))+'</div>' +
         '<div><div class="page-title" style="font-size:22px">'+esc(u.name)+'</div>' +
-        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div>' +
-        '<div class="page-sub" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<b>Password:</b>' +
-          '<code class="pwd-code big" id="userPwdDisplay" title="'+esc(pwd)+'">'+esc(pwd)+'</code>' +
-          (pwd !== '—' ? '<button class="icon-btn sm" data-copy-pwd="'+esc(pwd)+'" title="Copy password"><i class="fas fa-copy"></i></button>' : '') +
-          '<span class="muted" style="font-size:11px">User ID: '+esc(u.id)+'</span>' +
-        '</div></div>' +
+        '<div class="page-sub">Joined ' + (u.createdAt ? formatDate(dateStr(u.createdAt)) : '—') + ' • Last active ' + (u.lastUpdated ? formatDateTime(u.lastUpdated) : '—') + '</div></div>' +
       '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        '<button class="btn" id="syncUserBtn"><i class="fas fa-arrows-rotate"></i> Sync Admin Resources</button>' +
         '<button class="btn" id="exportUserBtn"><i class="fas fa-download"></i> Export JSON</button>' +
         '<button class="btn danger" id="deleteUserBtn"><i class="fas fa-trash"></i> Delete User</button>' +
       '</div>' +
     '</div>' +
 
     '<div class="kpi-grid">' +
-      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' chapters weighted') +
-      kpiCard('green','fa-circle-check','Chapters Done', st.done, 'of ' + (st.done + st.inProgress + st.notStarted) + ' total') +
+      kpiCard('purple','fa-gauge-high','Syllabus Progress', st.progressPct.toFixed(1)+'%', st.done+' / ' + (st.done + st.inProgress + st.notStarted) + ' weighted') +
+      kpiCard('green','fa-circle-check','Chapters Done', st.done, 'completed') +
       kpiCard('yellow','fa-star','Mastered', st.mastered, 'at mastery level') +
       kpiCard('blue','fa-clock','Total Study Hours', st.totalHours.toFixed(1), st.weekHours.toFixed(1) + 'h this week') +
       kpiCard('teal','fa-fire','Current Streak', st.streak + 'd', 'consecutive study days') +
@@ -1432,7 +1295,7 @@ function userDetailHTML(){
 
     '<div class="card">' +
       '<div class="card-head"><h3>'+fa('fa-cloud')+'Chapter Resources</h3><button class="btn sm" id="loadUserResources">'+fa('fa-rotate')+' Load</button></div>' +
-      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore. Admin-pushed resources are marked with a purple badge.</div></div>' +
+      '<div id="userResourcesArea"><div class="muted">Click "Load" to fetch this user\'s chapter resources from Firestore.</div></div>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1516,20 +1379,14 @@ function initUserCharts(){
 
   const back = $('backToUsers');
   if (back) back.addEventListener('click', (e) => { e.preventDefault(); navigate('users'); });
-
   const delBtn = $('deleteUserBtn');
   if (delBtn) delBtn.addEventListener('click', () => deleteUser(u.id));
-
   const expBtn = $('exportUserBtn');
   if (expBtn) expBtn.addEventListener('click', () => {
-    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state, raw: u.raw });
+    downloadJSON('user-' + u.id + '.json', { id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated, state: u.state });
   });
-
   const loadBtn = $('loadUserResources');
   if (loadBtn) loadBtn.addEventListener('click', () => loadUserResources(u.id));
-
-  const syncBtn = $('syncUserBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => syncOneUser(u.id));
 }
 
 async function loadUserResources(userId){
@@ -1543,16 +1400,14 @@ async function loadUserResources(userId){
       area.innerHTML = '<div class="empty">No chapter data found for this user yet.</div>';
       return;
     }
-    let totalRes = 0, totalAdmin = 0, totalNotes = 0, totalTests = 0;
+    let totalRes = 0, totalNotes = 0, totalTests = 0;
     const html = docs.map(doc => {
       const subj = SUBJECTS.find(s => s.id === doc.subjectId);
       const chapterTitle = subj ? (subj.chapters[doc.chapterIndex] || 'Chapter') : 'Chapter';
       const resources = Array.isArray(doc.resources) ? doc.resources : [];
       const notes = Array.isArray(doc.personalNotes) ? doc.personalNotes : [];
       const tests = Array.isArray(doc.tests) ? doc.tests : [];
-      const adminCount = resources.filter(r => r.addedBy === 'admin').length;
       totalRes += resources.length;
-      totalAdmin += adminCount;
       totalNotes += notes.length;
       totalTests += tests.length;
       const checklistDone = (doc.checklist || []).filter(c => c.done).length;
@@ -1561,20 +1416,15 @@ async function loadUserResources(userId){
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">' +
           (subj ? '<span class="pill" style="background:'+hexA(subj.color,0.16)+';color:'+subj.color+'">'+esc(subj.name)+'</span>' : '') +
           '<b style="font-size:13.5px">'+esc(chapterTitle)+'</b>' +
-          (adminCount ? '<span class="pill purple" style="font-size:10px">'+adminCount+' admin</span>' : '') +
           '<span class="muted" style="margin-left:auto;font-size:11px">'+checklistDone+'/'+checklistTotal+' checklist • '+resources.length+' resources • '+notes.length+' notes • '+tests.length+' tests</span>' +
         '</div>' +
         (resources.length ? resources.map(r => {
           const cat = RESOURCE_CATEGORIES.find(c => c.id === r.category);
-          const isAdmin = r.addedBy === 'admin';
           return '<div class="res-item">' +
-            '<div class="res-item-icon" style="'+(isAdmin?'':'background:rgba(96,165,250,0.14);color:#60A5FA')+'">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
+            '<div class="res-item-icon">'+fa(cat ? cat.icon : 'fa-file')+'</div>' +
             '<div class="res-item-body">' +
               '<div class="res-item-title">'+esc(r.title || 'Untitled')+'</div>' +
-              '<div class="res-item-meta">' +
-                (isAdmin ? '<span class="pill purple" style="font-size:9.5px">Admin</span>' : '<span class="pill blue" style="font-size:9.5px">User</span>') +
-                '<span>'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '')+'</span>' +
-              '</div>' +
+              '<div class="res-item-meta">'+esc((cat ? cat.name : r.category) || 'Other') + (r.addedAt ? ' • Added ' + formatDate(dateStr(new Date(r.addedAt))) : '') + '</div>' +
               (r.description ? '<div class="res-item-desc">'+esc(r.description)+'</div>' : '') +
             '</div>' +
             (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener" class="btn sm">Open</a>' : '') +
@@ -1583,11 +1433,10 @@ async function loadUserResources(userId){
       '</div>';
     }).join('');
     area.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
-        '<span class="pill purple">'+totalAdmin+' admin resources</span>' +
-        '<span class="pill blue">'+(totalRes - totalAdmin)+' user resources</span>' +
-        '<span class="pill teal">'+totalNotes+' notes</span>' +
+        '<span class="pill purple">'+totalRes+' resources</span>' +
+        '<span class="pill blue">'+totalNotes+' notes</span>' +
         '<span class="pill green">'+totalTests+' tests</span>' +
-        '<span class="pill">'+docs.length+' chapters tracked</span>' +
+        '<span class="pill teal">'+docs.length+' chapters tracked</span>' +
       '</div>' + html;
   } catch(e) {
     console.error(e);
@@ -1596,285 +1445,7 @@ async function loadUserResources(userId){
 }
 
 /* ============================================================
-   PYQ PAPERS MANAGEMENT (NEW)
-============================================================ */
-function pyqPapersHTML(){
-  const years = Array.from(new Set(pyqCache.map(p => p.year))).filter(Boolean).sort((a, b) => b - a);
-
-  let list = pyqCache.slice();
-  if (pyqFilter.subject !== 'all') list = list.filter(p => p.subjectId === pyqFilter.subject);
-  if (pyqFilter.year !== 'all') list = list.filter(p => String(p.year) === String(pyqFilter.year));
-  if (pyqFilter.search) {
-    const q = pyqFilter.search.toLowerCase();
-    list = list.filter(p =>
-      (p.title || '').toLowerCase().includes(q) ||
-      String(p.year || '').includes(q)
-    );
-  }
-  list.sort((a, b) => (b.year || 0) - (a.year || 0));
-
-  return '<div class="page-head">' +
-    '<div><div class="page-title"><div class="page-icon" style="background:rgba(96,165,250,0.15);color:var(--primary-2)">' + fa('fa-file-circle-question') + '</div>PYQ Papers</div>' +
-    '<div class="page-sub">' + pyqCache.length + ' paper' + (pyqCache.length !== 1 ? 's' : '') + ' in library — visible to students in their PYQ Tracker</div></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button class="btn" id="pyqBulkBtn"><i class="fas fa-list"></i> Bulk Import</button>' +
-      '<button class="btn primary" id="pyqAddBtn"><i class="fas fa-plus"></i> Add Paper</button>' +
-    '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>' + fa('fa-filter') + ' Filters</h3><span class="muted">' + list.length + ' of ' + pyqCache.length + ' papers</span></div>' +
-      '<div class="form-row" style="grid-template-columns:1fr 1fr 1fr">' +
-        '<select class="input" id="pyqFilterSubject">' +
-          '<option value="all">All Subjects</option>' +
-          SUBJECTS.map(s => '<option value="' + s.id + '"' + (pyqFilter.subject === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') +
-        '</select>' +
-        '<select class="input" id="pyqFilterYear">' +
-          '<option value="all">All Years</option>' +
-          years.map(y => '<option value="' + y + '"' + (String(pyqFilter.year) === String(y) ? ' selected' : '') + '>' + y + '</option>').join('') +
-        '</select>' +
-        '<input type="text" class="input" id="pyqFilterSearch" placeholder="Search by title or year…" value="' + esc(pyqFilter.search) + '">' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>' + fa('fa-library') + ' Papers Library</h3></div>' +
-      (list.length ?
-        '<div class="table-wrap"><table class="table"><thead><tr>' +
-          '<th>Year</th><th>Subject</th><th>Title</th><th>Category</th><th>PDF</th><th>Actions</th>' +
-        '</tr></thead><tbody>' +
-        list.map(p => {
-          const subj = SUBJECTS.find(s => s.id === p.subjectId);
-          const cat = PYQ_CATEGORIES.find(c => c.id === p.category);
-          return '<tr>' +
-            '<td><b>' + (p.year || '—') + '</b></td>' +
-            '<td>' + (subj ? '<span class="pill" style="background:' + hexA(subj.color, 0.16) + ';color:' + subj.color + '">' + esc(subj.name) + '</span>' : '<span class="muted">—</span>') + '</td>' +
-            '<td><b>' + esc(p.title || 'Untitled') + '</b>' + (p.description ? '<div class="muted" style="font-size:11px;margin-top:2px">' + esc(p.description) + '</div>' : '') + '</td>' +
-            '<td><span class="pill blue">' + esc(cat ? cat.name : (p.category || '—')) + '</span></td>' +
-            '<td>' + (p.pdfUrl ? '<a href="' + esc(p.pdfUrl) + '" target="_blank" rel="noopener" class="btn sm" title="Open PDF"><i class="fas fa-external-link-alt"></i> Open</a>' : '<span class="muted">—</span>') + '</td>' +
-            '<td style="white-space:nowrap">' +
-              '<button class="btn sm" data-pyq-edit="' + p.id + '" title="Edit"><i class="fas fa-pen"></i></button> ' +
-              '<button class="btn sm danger" data-pyq-del="' + p.id + '" title="Delete"><i class="fas fa-trash"></i></button>' +
-            '</td>' +
-          '</tr>';
-        }).join('') +
-        '</tbody></table></div>'
-        : '<div class="empty">' + fa('fa-box-open') + '<br><br>' +
-          (pyqCache.length
-            ? 'No papers match your filters.<br><button class="btn sm" id="pyqClearFilters" style="margin-top:8px"><i class="fas fa-xmark"></i> Clear Filters</button>'
-            : 'No PYQ papers added yet.<br>Click <b>"Add Paper"</b> to add one, or <b>"Bulk Import"</b> to paste many at once.') +
-          '</div>'
-      ) +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>' + fa('fa-circle-info') + ' How it works</h3></div>' +
-      '<p class="muted" style="line-height:1.7;font-size:12.5px">' +
-        'Papers you add here are stored in the <code style="font-size:11px;background:var(--glass-2);padding:2px 6px;border-radius:4px">pyqPapers</code> Firestore collection. ' +
-        'Students see them instantly in their <b>PYQ Tracker</b> page, grouped by year with subject filters, PDF preview, and download options.<br><br>' +
-        '<b>PDF URL formats supported:</b><br>' +
-        '• Google Drive: <code style="font-size:11px">https://drive.google.com/file/d/FILE_ID/view</code><br>' +
-        '• Direct PDF: <code style="font-size:11px">https://example.com/paper.pdf</code><br>' +
-        '• Firebase Storage: <code style="font-size:11px">gs://bucket/path/paper.pdf</code>'
-      + '</p>' +
-    '</div>';
-}
-
-function wirePyqPage(){
-  $('pyqAddBtn')?.addEventListener('click', () => openPyqModal());
-  $('pyqBulkBtn')?.addEventListener('click', () => openPyqBulkModal());
-
-  const subjSel = $('pyqFilterSubject');
-  if (subjSel) subjSel.addEventListener('change', e => { pyqFilter.subject = e.target.value; render(); });
-  const yearSel = $('pyqFilterYear');
-  if (yearSel) yearSel.addEventListener('change', e => { pyqFilter.year = e.target.value; render(); });
-  const searchIn = $('pyqFilterSearch');
-  if (searchIn) {
-    let deb;
-    searchIn.addEventListener('input', e => {
-      pyqFilter.search = e.target.value;
-      clearTimeout(deb);
-      deb = setTimeout(() => {
-        render();
-        const inp = $('pyqFilterSearch');
-        if (inp) { inp.focus(); inp.selectionStart = inp.selectionEnd = inp.value.length; }
-      }, 250);
-    });
-  }
-
-  $('pyqClearFilters')?.addEventListener('click', () => {
-    pyqFilter = { subject: 'all', year: 'all', search: '' };
-    render();
-  });
-
-  document.querySelectorAll('[data-pyq-edit]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const paper = pyqCache.find(p => p.id === btn.dataset.pyqEdit);
-      if (paper) openPyqModal(paper);
-    });
-  });
-  document.querySelectorAll('[data-pyq-del]').forEach(btn => {
-    btn.addEventListener('click', () => deletePyqPaper(btn.dataset.pyqDel));
-  });
-}
-
-function openPyqModal(paper){
-  const modal = $('pyqEditModal');
-  $('pyqSubject').innerHTML = SUBJECTS.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
-  $('pyqCategory').innerHTML = PYQ_CATEGORIES.map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('');
-  if (paper) {
-    $('pyqEditTitle').textContent = 'Edit PYQ Paper';
-    $('pyqYear').value = paper.year || '';
-    $('pyqSubject').value = paper.subjectId || 'physics';
-    $('pyqTitle').value = paper.title || '';
-    $('pyqCategory').value = paper.category || 'board';
-    $('pyqPdfUrl').value = paper.pdfUrl || '';
-    $('pyqDescription').value = paper.description || '';
-    modal.dataset.editId = paper.id;
-  } else {
-    $('pyqEditTitle').textContent = 'Add PYQ Paper';
-    $('pyqYear').value = new Date().getFullYear();
-    $('pyqSubject').value = 'physics';
-    $('pyqTitle').value = '';
-    $('pyqCategory').value = 'board';
-    $('pyqPdfUrl').value = '';
-    $('pyqDescription').value = '';
-    delete modal.dataset.editId;
-  }
-  $('pyqError').textContent = '';
-  modal.classList.add('show');
-  setTimeout(() => $('pyqYear').focus(), 100);
-}
-
-function closePyqModal(){ $('pyqEditModal').classList.remove('show'); }
-
-async function savePyqPaper(){
-  const modal = $('pyqEditModal');
-  const editId = modal.dataset.editId;
-  const year = parseInt($('pyqYear').value);
-  const subjectId = $('pyqSubject').value;
-  const title = $('pyqTitle').value.trim();
-  const category = $('pyqCategory').value;
-  const pdfUrl = $('pyqPdfUrl').value.trim();
-  const description = $('pyqDescription').value.trim();
-  const errEl = $('pyqError');
-  errEl.textContent = '';
-
-  if (!year || year < 2000 || year > 2100) { errEl.textContent = 'Please enter a valid year (2000–2100)'; return; }
-  if (!title) { errEl.textContent = 'Please enter a title'; return; }
-  if (!pdfUrl) { errEl.textContent = 'Please enter a PDF URL'; return; }
-  if (!isValidUrl(pdfUrl)) { errEl.textContent = 'Please enter a valid http(s) URL'; return; }
-
-  const btn = $('pyqSave');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
-
-  try {
-    const data = {
-      year, subjectId, title, category, pdfUrl, description,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-    if (editId) {
-      await db.collection('pyqPapers').doc(editId).update(data);
-      showToast('Paper updated');
-    } else {
-      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
-      await db.collection('pyqPapers').add(data);
-      showToast('Paper added');
-    }
-    closePyqModal();
-    await refreshAll(true);
-    render();
-  } catch(e) {
-    errEl.textContent = e.message || 'Failed to save';
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = 'Save';
-  }
-}
-
-async function deletePyqPaper(id){
-  const paper = pyqCache.find(p => p.id === id);
-  if (!paper) return;
-  if (!confirm('Delete "' + (paper.title || 'this paper') + '" from the PYQ Tracker?\n\nStudents will no longer see it.')) return;
-  try {
-    await db.collection('pyqPapers').doc(id).delete();
-    showToast('Paper deleted');
-    await refreshAll(true);
-    render();
-  } catch(e) {
-    showToast('Delete failed: ' + (e.message || e), true);
-  }
-}
-
-function openPyqBulkModal(){
-  const modal = $('pyqBulkModal');
-  $('pyqBulkText').value = '';
-  $('pyqBulkError').textContent = '';
-  modal.classList.add('show');
-  setTimeout(() => $('pyqBulkText').focus(), 100);
-}
-
-function closePyqBulkModal(){ $('pyqBulkModal').classList.remove('show'); }
-
-async function savePyqBulk(){
-  const text = $('pyqBulkText').value;
-  if (!text.trim()) { $('pyqBulkError').textContent = 'Please enter at least one paper'; return; }
-
-  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-  const results = { added: 0, failed: [] };
-  const btn = $('pyqBulkSave');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Importing…';
-
-  const validSubjectIds = SUBJECTS.map(s => s.id);
-  const validCatIds = PYQ_CATEGORIES.map(c => c.id);
-
-  for (const line of lines) {
-    const parts = line.split(',').map(p => p.trim());
-    if (parts.length < 4) { results.failed.push(line + ': needs year,subject,title,url'); continue; }
-    const year = parseInt(parts[0]);
-    const subjectId = (parts[1] || '').toLowerCase();
-    const title = parts[2] || '';
-    const pdfUrl = parts[3] || '';
-    const category = (parts[4] || 'board').toLowerCase();
-
-    if (!year || year < 2000 || year > 2100) { results.failed.push(line + ': invalid year'); continue; }
-    if (!validSubjectIds.includes(subjectId)) { results.failed.push(line + ': invalid subject'); continue; }
-    if (!title) { results.failed.push(line + ': missing title'); continue; }
-    if (!isValidUrl(pdfUrl)) { results.failed.push(line + ': invalid URL'); continue; }
-    if (!validCatIds.includes(category)) { results.failed.push(line + ': invalid category'); continue; }
-
-    try {
-      await db.collection('pyqPapers').add({
-        year, subjectId, title, pdfUrl, category,
-        description: '',
-        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      results.added++;
-    } catch(e) {
-      results.failed.push(line + ': ' + (e.message || 'unknown'));
-    }
-  }
-
-  btn.disabled = false;
-  btn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> Import';
-
-  let msg = results.added + ' added';
-  if (results.failed.length) msg += ' • ' + results.failed.length + ' failed';
-  showToast(msg, results.failed.length > 0);
-  if (results.failed.length) console.warn('Bulk import failures:\n' + results.failed.join('\n'));
-
-  if (results.added > 0) {
-    closePyqBulkModal();
-    await refreshAll(true);
-    render();
-  }
-}
-
-/* ============================================================
-   RESOURCES PAGE
+   RESOURCES PAGE (unchanged)
 ============================================================ */
 function resourcesHTML(){
   const subjectOptions = SUBJECTS.map(s => '<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');
@@ -1886,7 +1457,6 @@ function resourcesHTML(){
   return '<div class="page-head">' +
     '<div><div class="page-title"><div class="page-icon">'+fa('fa-cloud-arrow-up')+'</div>Resources</div>' +
     '<div class="page-sub">Push resources to all users or a custom selection</div></div>' +
-    '<button class="btn" id="syncFromLibraryBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users</button>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1930,7 +1500,7 @@ function resourcesHTML(){
     '</div>' +
 
     '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries • all synced to every user via "Sync All Users"</span></div>' +
+      '<div class="card-head"><h3>'+fa('fa-library')+'Pushed Resource Library</h3><span class="muted">'+libraryCache.length+' entries</span></div>' +
       '<div id="libraryArea">' + libraryHTML() + '</div>' +
     '</div>';
 }
@@ -1996,9 +1566,6 @@ function wireResourcesPage(){
   const pushBtn = $('pushResourceBtn');
   if (pushBtn) pushBtn.addEventListener('click', pushResource);
 
-  const syncBtn = $('syncFromLibraryBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn, 'pushProgress', 'pushFill', 'pushStatus'));
-
   document.querySelectorAll('[data-del-library]').forEach(btn => {
     btn.addEventListener('click', () => removeLibraryEntry(btn.dataset.delLibrary));
   });
@@ -2052,7 +1619,6 @@ async function pushResource(){
 
   let succeeded = 0;
   const failed = [];
-  const succeededIds = [];
 
   for (let i = 0; i < targetUsers.length; i++) {
     const userId = targetUsers[i];
@@ -2061,7 +1627,6 @@ async function pushResource(){
     try {
       await pushResourceToUser(userId, subjId, chapterIdx, resource);
       succeeded++;
-      succeededIds.push(userId);
     } catch(e) {
       console.warn('Push failed for', userId, e);
       failed.push(userName);
@@ -2075,7 +1640,7 @@ async function pushResource(){
       chapterIndex: chapterIdx,
       chapterTitle: chapterTitle,
       resource: resource,
-      pushedTo: succeededIds,
+      pushedTo: targetUsers.filter((_, i) => !failed.includes(usersCache.find(u => u.id === targetUsers[i])?.name || targetUsers[i])),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   } catch(e) {
@@ -2102,7 +1667,7 @@ async function pushResource(){
         chapterIndex: data.chapterIndex,
         chapterTitle: data.chapterTitle,
         resource: data.resource,
-        pushedTo: Array.isArray(data.pushedTo) ? data.pushedTo : [],
+        pushedTo: data.pushedTo || [],
         createdAt: tsToDate(data.createdAt)
       };
     }).sort((a,b) => (b.createdAt?.getTime()||0) - (a.createdAt?.getTime()||0));
@@ -2146,7 +1711,7 @@ async function pushResourceToUser(userId, subjId, chapterIdx, resource){
 async function removeLibraryEntry(libraryId){
   const entry = libraryCache.find(e => e.id === libraryId);
   if (!entry) return;
-  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource. User-created resources are not affected.')) return;
+  if (!confirm('Remove "' + (entry.resource?.title || 'this resource') + '" from all users it was pushed to?\n\nUsers will no longer see this resource.')) return;
 
   const progressWrap = $('pushProgress');
   const fill = $('pushFill');
@@ -2200,7 +1765,514 @@ async function removeResourceFromUser(userId, subjId, chapterIdx, resourceId){
 }
 
 /* ============================================================
-   SETTINGS
+   MATERIALS PAGE (NEW — Supabase)
+============================================================ */
+function materialIcon(type){
+  return type === 'Video' ? 'fa-video'
+    : type === 'Image' ? 'fa-image'
+    : type === 'PDF' ? 'fa-file-pdf'
+    : 'fa-file';
+}
+function typePillClass(type){
+  return type === 'Video' ? 'blue'
+    : type === 'Image' ? 'teal'
+    : type === 'PDF' ? 'red'
+    : 'purple';
+}
+function materialPublicUrl(m){
+  if (!supabaseClient || !m || !m.file_path) return '';
+  try {
+    const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(m.file_path);
+    return (data && data.publicUrl) || '';
+  } catch(e) { return ''; }
+}
+
+function materialsHTML(){
+  if (!supabaseClient) {
+    return '<div class="page-head"><div><div class="page-title"><div class="page-icon">'+fa('fa-photo-film')+'</div>Materials</div></div></div>' +
+      '<div class="card"><div class="empty">'+fa('fa-triangle-exclamation')+'<br><br>Supabase client not initialized.<br>Check the browser console for errors.</div></div>';
+  }
+
+  const totalSize = materialsCache.reduce((s,m) => s + (Number(m.file_size)||0), 0);
+  const videos = materialsCache.filter(m => m.material_type === 'Video').length;
+  const images = materialsCache.filter(m => m.material_type === 'Image').length;
+  const pdfs   = materialsCache.filter(m => m.material_type === 'PDF').length;
+
+  return '<div class="page-head">' +
+    '<div><div class="page-title"><div class="page-icon">'+fa('fa-photo-film')+'</div>Materials</div>' +
+    '<div class="page-sub">Upload and manage study materials via Supabase Storage</div></div>' +
+    '<button class="btn" id="materialsRefresh"><i class="fas fa-rotate"></i> Refresh</button>' +
+    '</div>' +
+
+    '<div class="kpi-grid">' +
+      kpiCard('purple','fa-layer-group','Total Materials', materialsCache.length, 'files uploaded') +
+      kpiCard('blue','fa-video','Videos', videos, 'uploaded') +
+      kpiCard('teal','fa-image','Images', images, 'uploaded') +
+      kpiCard('red','fa-file-pdf','PDF Documents', pdfs, 'uploaded') +
+      kpiCard('green','fa-database','Storage Used', formatBytesShort(totalSize), 'across all files') +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-cloud-arrow-up')+'Upload Material</h3></div>' +
+      '<form id="materialUploadForm">' +
+        '<div class="form-row">' +
+          '<div><label class="lbl">Title *</label><input type="text" class="input" id="matTitle" maxlength="150" required placeholder="e.g. Chapter 1 Notes"></div>' +
+          '<div><label class="lbl">Subject *</label><input type="text" class="input" id="matSubject" placeholder="e.g. Physics" required></div>' +
+        '</div>' +
+        '<div class="form-group"><label class="lbl">Description</label><textarea class="input" id="matDescription" maxlength="500" placeholder="Optional description…" rows="2"></textarea></div>' +
+        '<div class="form-row">' +
+          '<div><label class="lbl">Class *</label>' +
+            '<select class="input" id="matClass" required>' +
+              '<option value="">Select class</option>' +
+              '<option value="8">Class 8</option>' +
+              '<option value="9">Class 9</option>' +
+              '<option value="10">Class 10</option>' +
+              '<option value="11">Class 11</option>' +
+              '<option value="12">Class 12</option>' +
+            '</select>' +
+          '</div>' +
+          '<div><label class="lbl">Chapter Name *</label><input type="text" class="input" id="matChapter" placeholder="e.g. Rotational Dynamics" required></div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div><label class="lbl">Material Type *</label>' +
+            '<select class="input" id="matType" required>' +
+              '<option value="">Select type</option>' +
+              '<option value="Video">Video</option>' +
+              '<option value="Image">Image</option>' +
+              '<option value="PDF">PDF</option>' +
+              '<option value="Other">Other</option>' +
+            '</select>' +
+          '</div>' +
+          '<div><label class="lbl">Visibility *</label>' +
+            '<select class="input" id="matVisibility">' +
+              '<option value="public" selected>Public (shareable URL)</option>' +
+              '<option value="private">Private (signed URL)</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-group">' +
+          '<label class="lbl">File(s) *</label>' +
+          '<div class="file-drop" id="matFileDrop">' +
+            '<i class="fas fa-cloud-arrow-up"></i>' +
+            '<p><b>Click to choose</b> or drag &amp; drop files here</p>' +
+            '<small>PDF, MP4, MOV, WEBM, JPG, PNG, WEBP, GIF, DOC, DOCX, PPT, PPTX, TXT — max ' + formatBytesShort(SUPABASE_MAX_FILE_SIZE) + ' per file</small>' +
+          '</div>' +
+          '<input type="file" id="matFileInput" multiple style="display:none">' +
+          '<div class="file-list" id="matFileList"></div>' +
+        '</div>' +
+        '<div class="upload-progress" id="matUploadProgress">' +
+          '<div class="progress-track"><div class="progress-fill" id="matProgressFill" style="width:0%"></div></div>' +
+          '<div class="upload-progress-label"><span id="matProgressLabel">Uploading…</span><span id="matProgressPct">0%</span></div>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn" id="matResetBtn"><i class="fas fa-rotate-left"></i> Reset</button>' +
+          '<button type="submit" class="btn primary" id="matUploadBtn"><i class="fas fa-cloud-arrow-up"></i> Upload Material</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="card-head"><h3>'+fa('fa-list')+'All Materials</h3><span class="muted">'+materialsCache.length+' total</span></div>' +
+      '<div class="form-row" style="grid-template-columns:1fr 200px">' +
+        '<input type="text" class="input" id="matSearch" placeholder="Search title, subject, chapter…">' +
+        '<select class="input" id="matTypeFilter">' +
+          '<option value="">All types</option>' +
+          '<option value="Video">Video</option>' +
+          '<option value="Image">Image</option>' +
+          '<option value="PDF">PDF</option>' +
+          '<option value="Other">Other</option>' +
+        '</select>' +
+      '</div>' +
+      '<div id="materialsTableArea">' + materialsTableHTML('', '') + '</div>' +
+    '</div>';
+}
+
+function materialsTableHTML(searchTerm, typeFilter){
+  if (!materialsCache.length) {
+    return '<div class="empty">'+fa('fa-box-open')+'<br><br>No materials uploaded yet.<br>Use the form above to add your first file.</div>';
+  }
+  let list = materialsCache.slice();
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    list = list.filter(m =>
+      (m.title||'').toLowerCase().includes(q) ||
+      (m.subject||'').toLowerCase().includes(q) ||
+      (m.chapter_name||'').toLowerCase().includes(q)
+    );
+  }
+  if (typeFilter) list = list.filter(m => m.material_type === typeFilter);
+  if (!list.length) return '<div class="empty">No materials match your search.</div>';
+
+  return '<div class="table-wrap"><table class="table"><thead><tr>' +
+    '<th>Icon</th><th>Title</th><th>Subject</th><th>Class</th><th>Chapter</th><th>Type</th><th>Size</th><th>Date</th><th>URL</th><th>Actions</th>' +
+  '</tr></thead><tbody>' +
+  list.map(m => {
+    const url = materialPublicUrl(m);
+    const dt = m.created_at ? formatDate(dateStr(new Date(m.created_at))) : '—';
+    return '<tr>' +
+      '<td><span class="avatar-sm" style="background:rgba(167,139,250,0.18);color:var(--primary)"><i class="fas '+materialIcon(m.material_type)+'"></i></span></td>' +
+      '<td><b>'+esc(m.title)+'</b></td>' +
+      '<td>'+esc(m.subject)+'</td>' +
+      '<td>'+m.class_number+'</td>' +
+      '<td class="muted">'+esc(m.chapter_name)+'</td>' +
+      '<td><span class="pill '+typePillClass(m.material_type)+'">'+esc(m.material_type)+'</span></td>' +
+      '<td class="muted">'+formatBytesShort(m.file_size)+'</td>' +
+      '<td class="muted" style="font-size:11px">'+dt+'</td>' +
+      '<td><div class="link-cell"><input type="text" readonly value="'+esc(url)+'" onclick="this.select()"></div></td>' +
+      '<td><div class="action-btns">' +
+        '<button class="btn sm" data-copy-link data-url="'+esc(url)+'" title="Copy link"><i class="fas fa-copy"></i></button>' +
+        '<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener" title="Open"><i class="fas fa-external-link-alt"></i></a>' +
+        '<button class="btn sm danger" data-delete-mat="'+esc(m.id)+'" data-path="'+esc(m.file_path)+'" title="Delete"><i class="fas fa-trash"></i></button>' +
+      '</div></td>' +
+    '</tr>';
+  }).join('') +
+  '</tbody></table></div>';
+}
+
+function rewireMaterialsTable(){
+  document.querySelectorAll('[data-copy-link]').forEach(btn => {
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url);
+        showToast('Link copied to clipboard');
+      } catch(e) {
+        showToast('Copy failed — select the URL and copy manually', true);
+      }
+    };
+  });
+  document.querySelectorAll('[data-delete-mat]').forEach(btn => {
+    btn.onclick = () => deleteMaterial(btn.dataset.deleteMat, btn.dataset.path);
+  });
+}
+
+function wireMaterialsPage(){
+  if (!supabaseClient) return;
+
+  const drop = $('matFileDrop');
+  const input = $('matFileInput');
+  const listEl = $('matFileList');
+
+  const renderFiles = () => {
+    if (!listEl) return;
+    if (!pendingMaterialFiles.length) { listEl.innerHTML = ''; return; }
+    listEl.innerHTML = pendingMaterialFiles.map((f, i) =>
+      '<div class="file-item">' +
+        '<div class="file-item-icon"><i class="fas '+fileIconFor(f)+'"></i></div>' +
+        '<div class="file-item-body">' +
+          '<div class="file-item-name">'+esc(f.name)+'</div>' +
+          '<div class="file-item-size">'+formatBytesShort(f.size)+'</div>' +
+        '</div>' +
+        '<button type="button" class="file-item-remove" data-remove-file="'+i+'" title="Remove"><i class="fas fa-xmark"></i></button>' +
+      '</div>'
+    ).join('');
+    listEl.querySelectorAll('[data-remove-file]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendingMaterialFiles.splice(Number(btn.dataset.removeFile), 1);
+        renderFiles();
+      });
+    });
+  };
+
+  function addFiles(fileList){
+    if (!fileList || !fileList.length) return;
+    const valid = [];
+    const rejected = [];
+    Array.from(fileList).forEach(f => {
+      if (f.size > SUPABASE_MAX_FILE_SIZE) rejected.push(f.name + ' (exceeds ' + formatBytesShort(SUPABASE_MAX_FILE_SIZE) + ')');
+      else if (!isAllowedMaterialFile(f)) rejected.push(f.name + ' (unsupported type)');
+      else valid.push(f);
+    });
+    if (rejected.length) showToast('Skipped: ' + rejected.join(' | '), true);
+    if (valid.length) {
+      pendingMaterialFiles = pendingMaterialFiles.concat(valid);
+      renderFiles();
+    }
+  }
+
+  if (drop && input) {
+    drop.addEventListener('click', () => input.click());
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('dragover');
+      addFiles(e.dataTransfer.files);
+    });
+    input.addEventListener('change', (e) => { addFiles(e.target.files); input.value = ''; });
+  }
+
+  /* Search + type filter */
+  const search = $('matSearch');
+  const typeFilter = $('matTypeFilter');
+  const applyFilters = () => {
+    const area = $('materialsTableArea');
+    if (area) {
+      area.innerHTML = materialsTableHTML(search?.value || '', typeFilter?.value || '');
+      rewireMaterialsTable();
+    }
+  };
+  if (search) {
+    let deb;
+    search.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(applyFilters, 180); });
+  }
+  if (typeFilter) typeFilter.addEventListener('change', applyFilters);
+
+  rewireMaterialsTable();
+
+  /* Refresh */
+  const refreshBtn = $('materialsRefresh');
+  if (refreshBtn) refreshBtn.addEventListener('click', async () => {
+    refreshBtn.disabled = true;
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing…';
+    await loadMaterialsData();
+    render();
+  });
+
+  /* Reset */
+  const resetBtn = $('matResetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    const f = $('materialUploadForm');
+    if (f) f.reset();
+    pendingMaterialFiles = [];
+    renderFiles();
+    const prog = $('matUploadProgress');
+    if (prog) prog.classList.remove('show');
+  });
+
+  /* Submit */
+  const form = $('materialUploadForm');
+  if (form) form.addEventListener('submit', handleMaterialUpload);
+}
+
+async function handleMaterialUpload(e){
+  e.preventDefault();
+  if (!supabaseClient) return showToast('Supabase not ready. Check console.', true);
+  if (!pendingMaterialFiles.length) return showToast('Please choose at least one file.', true);
+
+  const title       = $('matTitle').value.trim();
+  const description = $('matDescription').value.trim();
+  const subject     = $('matSubject').value.trim();
+  const classNumber = Number($('matClass').value);
+  const chapterName = $('matChapter').value.trim();
+  const materialType= $('matType').value;
+  const isPublic    = $('matVisibility').value === 'public';
+
+  if (!title) return showToast('Title is required.', true);
+  if (!subject) return showToast('Subject is required.', true);
+  if (!classNumber || classNumber < 8 || classNumber > 12) return showToast('Please select a valid class (8–12).', true);
+  if (!chapterName) return showToast('Chapter name is required.', true);
+  if (!materialType) return showToast('Please select a material type.', true);
+
+  const uploadBtn = $('matUploadBtn');
+  const progress  = $('matUploadProgress');
+  const fill      = $('matProgressFill');
+  const label     = $('matProgressLabel');
+  const pctEl     = $('matProgressPct');
+
+  uploadBtn.disabled = true;
+  uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading…';
+  progress.classList.add('show');
+  fill.style.width = '0%';
+  pctEl.textContent = '0%';
+
+  const total = pendingMaterialFiles.length;
+  const errors = [];
+  let done = 0;
+
+  for (let i = 0; i < total; i++) {
+    const file = pendingMaterialFiles[i];
+    const fileTitle = total === 1 ? title : title + ' (' + (i+1) + ' of ' + total + ')';
+    label.textContent = `Uploading ${i+1}/${total}: ${file.name}`;
+
+    try {
+      const result = await uploadOneMaterial({
+        file, title: fileTitle, description, subject, classNumber, chapterName,
+        materialType, isPublic,
+        onProgress: (p) => {
+          const overall = ((i + (p/100)) / total) * 100;
+          fill.style.width = overall.toFixed(0) + '%';
+          pctEl.textContent = overall.toFixed(0) + '%';
+        }
+      });
+      console.log('[Supabase] Uploaded:', file.name, result);
+    } catch(err) {
+      console.error('[Supabase] Upload failed:', file.name, err);
+      errors.push({ file: file.name, message: err.message || String(err) });
+    }
+    done++;
+    fill.style.width = ((done/total)*100).toFixed(0) + '%';
+    pctEl.textContent = ((done/total)*100).toFixed(0) + '%';
+  }
+
+  label.textContent = 'Done — ' + (total - errors.length) + '/' + total + ' uploaded';
+  uploadBtn.disabled = false;
+  uploadBtn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> Upload Material';
+
+  if (errors.length) {
+    const summary = errors.slice(0, 3).map(e => e.file + ': ' + e.message).join(' | ');
+    showToast('Some uploads failed — ' + summary + (errors.length > 3 ? ' …' : ''), true);
+  } else {
+    showToast((total - errors.length) + ' file(s) uploaded successfully.');
+    /* Reset form only on full success */
+    const f = $('materialUploadForm');
+    if (f) f.reset();
+    pendingMaterialFiles = [];
+    const listEl = $('matFileList');
+    if (listEl) listEl.innerHTML = '';
+    progress.classList.remove('show');
+  }
+
+  /* Reload list */
+  await loadMaterialsData();
+  if (currentPage === 'materials') render();
+}
+
+/* Core single-file uploader — used by handleMaterialUpload */
+async function uploadOneMaterial(opts){
+  const { file, title, description, subject, classNumber, chapterName, materialType, isPublic, onProgress } = opts;
+
+  /* 1. Determine correct MIME type (critical for PDFs) */
+  const nameLower = (file.name || '').toLowerCase();
+  let contentType = file.type || '';
+  if (materialType === 'PDF' || nameLower.endsWith('.pdf')) contentType = 'application/pdf';
+  else if (nameLower.endsWith('.mp4')) contentType = 'video/mp4';
+  else if (nameLower.endsWith('.mov')) contentType = 'video/quicktime';
+  else if (nameLower.endsWith('.webm')) contentType = 'video/webm';
+  else if (nameLower.endsWith('.jpg') || nameLower.endsWith('.jpeg')) contentType = 'image/jpeg';
+  else if (nameLower.endsWith('.png')) contentType = 'image/png';
+  else if (nameLower.endsWith('.webp')) contentType = 'image/webp';
+  else if (nameLower.endsWith('.gif')) contentType = 'image/gif';
+  else if (!contentType) contentType = 'application/octet-stream';
+
+  /* 2. Unique filename + folder structure: class-12/subject/chapter/file.ext */
+  const timestamp = Date.now();
+  const rand = Math.random().toString(36).slice(2, 8);
+  const safeName = (file.name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_');
+  const fileName = `${timestamp}_${rand}_${safeName}`;
+  const folderPath = `class-${classNumber}/${slugify(subject)}/${slugify(chapterName)}`;
+  const filePath = `${folderPath}/${fileName}`;
+
+  console.log('[Supabase] Upload request:', { filePath, contentType, size: file.size });
+
+  /* 3. Upload to Supabase Storage */
+  try {
+    const { data, error } = await supabaseClient
+      .storage
+      .from(SUPABASE_BUCKET)
+      .upload(filePath, file, {
+        contentType,
+        cacheControl: '3600',
+        upsert: false
+      });
+    if (error) throw error;
+    if (onProgress) onProgress(100);
+  } catch(uploadError) {
+    const msg = (uploadError && uploadError.message) ? uploadError.message : String(uploadError);
+    console.error('[Supabase] Storage upload error:', uploadError);
+    /* Precise diagnostics for the classic failure modes */
+    if (/signature verification failed|InvalidJWT|invalid jwt|jwt/i.test(msg)) {
+      throw new Error('Signature verification failed — your SUPABASE_ANON_KEY is a publishable key (sb_publishable_…), not a JWT. Replace it with the legacy anon JWT from Supabase → Project Settings → API (starts with "eyJ..."). Database calls work, but Storage uploads require the JWT.');
+    }
+    if (/Bucket not found/i.test(msg)) {
+      throw new Error('Storage bucket "' + SUPABASE_BUCKET + '" not found. Create it in Supabase Dashboard → Storage.');
+    }
+    if (/row-level security|RLS|policy/i.test(msg)) {
+      throw new Error('Storage RLS policy blocked the upload. Run the setup SQL to create policies for the "' + SUPABASE_BUCKET + '" bucket.');
+    }
+    if (/mime|content.?type/i.test(msg)) {
+      throw new Error('MIME type rejected by bucket policy (' + contentType + '). Ensure the bucket allows this file type.');
+    }
+    throw new Error('Storage upload failed: ' + msg);
+  }
+
+  /* 4. Insert metadata into study_materials */
+  const row = {
+    title: title,
+    description: description || null,
+    subject: subject,
+    class_number: classNumber,
+    chapter_name: chapterName,
+    material_type: materialType,
+    file_name: fileName,
+    file_path: filePath,
+    file_size: file.size,
+    mime_type: contentType,
+    storage_bucket: SUPABASE_BUCKET,
+    is_public: isPublic
+  };
+  console.log('[Supabase] Insert row:', row);
+
+  const { data: inserted, error: dbErr } = await supabaseClient
+    .from(SUPABASE_TABLE)
+    .insert([row])
+    .select()
+    .single();
+
+  if (dbErr) {
+    console.error('[Supabase] DB insert error:', dbErr);
+    /* Attempt to clean up the orphaned storage object */
+    try { await supabaseClient.storage.from(SUPABASE_BUCKET).remove([filePath]); } catch(cleanupErr) { console.warn('Cleanup failed:', cleanupErr); }
+    if (dbErr.code === '42P01') {
+      throw new Error('Table "' + SUPABASE_TABLE + '" does not exist. Run the setup SQL in Supabase.');
+    }
+    if (dbErr.code === '42501' || /row-level security|RLS/i.test(dbErr.message || '')) {
+      throw new Error('Table RLS blocked the insert. Run the setup SQL to create the "' + SUPABASE_TABLE + '" policies.');
+    }
+    if (dbErr.code === '23505') {
+      throw new Error('A material with this file path already exists.');
+    }
+    throw new Error('Metadata save failed: ' + (dbErr.message || dbErr.hint || 'unknown error'));
+  }
+
+  /* 5. Generate URL (public or signed) */
+  let shareUrl = '';
+  if (isPublic) {
+    try {
+      const { data: urlData } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(filePath);
+      shareUrl = (urlData && urlData.publicUrl) || '';
+    } catch(e) { console.warn('Public URL generation failed:', e); }
+  } else {
+    try {
+      const { data: signedData, error: signedErr } = await supabaseClient
+        .storage.from(SUPABASE_BUCKET)
+        .createSignedUrl(filePath, 60 * 60 * 24 * 7); // 7 days
+      if (signedErr) throw signedErr;
+      shareUrl = (signedData && signedData.signedUrl) || '';
+    } catch(e) { console.warn('Signed URL generation failed:', e); }
+  }
+
+  console.log('[Supabase] Upload complete:', { id: inserted && inserted.id, url: shareUrl });
+  return { ...inserted, shareUrl };
+}
+
+async function deleteMaterial(id, path){
+  if (!supabaseClient) return;
+  if (!confirm('Delete this material?\n\nThis removes both the file from Storage and the metadata record. This cannot be undone.')) return;
+  try {
+    /* Delete from storage first */
+    if (path) {
+      const { error: storageErr } = await supabaseClient.storage.from(SUPABASE_BUCKET).remove([path]);
+      if (storageErr) console.warn('[Supabase] Storage delete warning:', storageErr);
+    }
+    /* Delete metadata row */
+    const { error: dbErr } = await supabaseClient.from(SUPABASE_TABLE).delete().eq('id', id);
+    if (dbErr) throw dbErr;
+    showToast('Material deleted');
+    await loadMaterialsData();
+    if (currentPage === 'materials') render();
+  } catch(e) {
+    console.error('[Supabase] Delete failed:', e);
+    const msg = (e && e.message) ? e.message : String(e);
+    if (/row-level security|RLS/i.test(msg)) {
+      showToast('Delete blocked by RLS. Run the setup SQL to grant delete on the table and bucket.', true);
+    } else {
+      showToast('Delete failed: ' + msg, true);
+    }
+  }
+}
+
+/* ============================================================
+   SETTINGS (unchanged)
 ============================================================ */
 function settingsHTML(){
   let currentRefresh = 0;
@@ -2220,15 +2292,7 @@ function settingsHTML(){
         '<div><label class="lbl">Confirm password</label><input type="password" class="input" id="newPwd2" placeholder="Repeat new password"></div>' +
       '</div>' +
       '<div class="form-actions"><button class="btn primary" id="changePwdBtn"><i class="fas fa-key"></i> Update Password</button></div>' +
-      '<p class="muted" style="margin-top:12px;font-size:11.5px;line-height:1.6">Note: this password only protects the admin UI. Real protection comes from Firestore security rules. For production, secure your rules in Firebase Console.</p>' +
-    '</div>' +
-
-    '<div class="card">' +
-      '<div class="card-head"><h3>'+fa('fa-arrows-rotate')+'Data Sync</h3></div>' +
-      '<p class="muted" style="font-size:12.5px;line-height:1.6;margin-bottom:14px">Sync every admin-pushed resource to all users. This adds missing admin resources and updates existing admin ones. User-created resources are never touched.</p>' +
-      '<div class="form-actions" style="justify-content:flex-start">' +
-        '<button class="btn primary" id="settingsSyncBtn"><i class="fas fa-arrows-rotate"></i> Sync All Users Now</button>' +
-      '</div>' +
+      '<p class="muted" style="margin-top:12px;font-size:11.5px;line-height:1.6">Note: this password only protects the admin UI. Real protection comes from Firestore/Storage security rules.</p>' +
     '</div>' +
 
     '<div class="card">' +
@@ -2247,7 +2311,7 @@ function settingsHTML(){
       '<div class="card-head"><h3>'+fa('fa-database')+'Data & Maintenance</h3></div>' +
       '<div style="display:flex;flex-direction:column;gap:10px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
-          '<div><b style="font-size:13.5px">Refresh all data</b><p class="muted">Reload users, library and PYQ papers from Firestore.</p></div>' +
+          '<div><b style="font-size:13.5px">Refresh all data</b><p class="muted">Reload users, library and materials.</p></div>' +
           '<button class="btn" id="refreshAllBtn"><i class="fas fa-rotate"></i> Refresh</button>' +
         '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">' +
@@ -2268,15 +2332,8 @@ function settingsHTML(){
     '<div class="card">' +
       '<div class="card-head"><h3>'+fa('fa-circle-info')+'About</h3></div>' +
       '<p class="muted" style="line-height:1.7;font-size:12.5px">' +
-        'Admin panel for <b>HSC 2027 Study Tracker</b>. This panel reads and writes to the same Firestore project as the student app. ' +
-        'Resources pushed here appear in each student\'s Chapter Hub after they reload the app.' +
-      '</p>' +
-      '<p class="muted" style="line-height:1.7;font-size:12.5px;margin-top:10px">' +
-        '<b>Sync behavior:</b> "Sync All Users" adds any missing admin resources to every user and updates existing admin ones. ' +
-        'It does <b>not</b> delete user-created resources or personal notes/tests.' +
-      '</p>' +
-      '<p class="muted" style="line-height:1.7;font-size:12.5px;margin-top:10px">' +
-        '<b>PYQ Papers:</b> Papers you add in the PYQ Papers page are visible instantly to all students in their PYQ Tracker (grouped by year, filterable by subject, with PDF preview and download).' +
+        'Admin panel for <b>HSC 2027 Study Tracker</b>. Users are read from Firebase Firestore. ' +
+        'Materials are stored in <b>Supabase Storage</b> (bucket: <code>' + SUPABASE_BUCKET + '</code>) with metadata in the <b>' + SUPABASE_TABLE + '</b> table.' +
       '</p>' +
     '</div>';
 }
@@ -2309,15 +2366,9 @@ function wireSettingsPage(){
     render();
   });
 
-  const syncBtn = $('settingsSyncBtn');
-  if (syncBtn) syncBtn.addEventListener('click', () => runSyncAllUsers(syncBtn));
-
   const exportJsonBtn = $('exportAllJsonBtn');
   if (exportJsonBtn) exportJsonBtn.addEventListener('click', () => {
-    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache.map(u => ({
-      id: u.id, name: u.name, createdAt: u.createdAt, lastUpdated: u.lastUpdated,
-      password: getUserPassword(u), state: u.state, raw: u.raw
-    })));
+    downloadJSON('hsc-users-' + todayStr() + '.json', usersCache);
   });
 
   const exportCsvBtn = $('exportAllCsvBtn');
@@ -2343,11 +2394,11 @@ function downloadJSON(filename, data){
 }
 function exportUsersCSV(){
   if (!usersCache.length) { showToast('No users to export.', true); return; }
-  const rows = [['Name','User ID','Password','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
+  const rows = [['Name','User ID','Progress %','Chapters Done','Mastered','In Progress','Not Started','Total Hours','Week Hours','Streak','Goals Done','Goals Total','Achievements','Last Active']];
   usersCache.forEach(u => {
     const st = statsCache[u.id] || {};
     rows.push([
-      u.name, u.id, getUserPassword(u),
+      u.name, u.id,
       (st.progressPct || 0).toFixed(1),
       st.done || 0, st.mastered || 0, st.inProgress || 0, st.notStarted || 0,
       (st.totalHours || 0).toFixed(1),
@@ -2406,22 +2457,8 @@ function boot(){
   $('hamburger').addEventListener('click', () => document.body.classList.toggle('sidebar-open'));
   $('scrim').addEventListener('click', () => document.body.classList.remove('sidebar-open'));
 
-  /* PYQ modals wiring */
-  $('pyqSave').addEventListener('click', savePyqPaper);
-  $('pyqCancel').addEventListener('click', closePyqModal);
-  $('pyqEditModal').addEventListener('click', (e) => { if (e.target.id === 'pyqEditModal') closePyqModal(); });
-  $('pyqBulkSave').addEventListener('click', savePyqBulk);
-  $('pyqBulkCancel').addEventListener('click', closePyqBulkModal);
-  $('pyqBulkModal').addEventListener('click', (e) => { if (e.target.id === 'pyqBulkModal') closePyqBulkModal(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closePyqModal(); closePyqBulkModal(); }
-  });
-
-  if (isAuthed()) {
-    openApp();
-  } else {
-    initLogin();
-  }
+  if (isAuthed()) openApp();
+  else initLogin();
 }
 
 boot();
@@ -2429,4 +2466,4 @@ boot();
 })();
 </script>
 </body>
-  </html>
+</html>
