@@ -1355,5 +1355,274 @@ window.addEventListener('load',()=>{attachGlobalListeners();wireAuthScreens();in
 
 })();
 </script>
+<!-- ===== SUBSCRIPTION PAYWALL (₹29/month, UPI: 7048596598@ybl) ===== -->
+<style>
+.sub-lock{position:fixed;inset:0;z-index:9999;background:var(--bg,#10131B);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:24px 16px 60px}
+.sub-lock::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(900px 500px at 8% -8%,rgba(167,139,250,0.14),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(96,165,250,0.12),transparent 55%)}
+.sub-card{width:100%;max-width:560px;background:var(--panel,#202633);border:1px solid var(--border,rgba(255,255,255,0.08));border-radius:20px;padding:28px 24px;margin-top:24px;box-shadow:0 12px 40px rgba(0,0,0,0.35);text-align:center}
+.sub-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#0b0e14;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.sub-card h1{font-size:26px;font-weight:800;margin-bottom:6px;color:var(--text,#E7EAF0)}
+.sub-card .sub-price{font-size:44px;font-weight:800;color:var(--primary,#A78BFA);margin:8px 0 2px}
+.sub-card .sub-price small{font-size:16px;color:var(--text-dim,#9AA3B5);font-weight:600}
+.sub-card p.sub-dim{color:var(--text-dim,#9AA3B5);font-size:14px;margin-bottom:16px}
+.sub-feats{text-align:left;margin:0 auto 18px;max-width:380px;display:grid;gap:8px}
+.sub-feats li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text,#E7EAF0)}
+.sub-feats li i{color:var(--accent,#2DD4BF);margin-top:2px}
+.sub-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:380px;margin:8px auto;padding:14px 18px;border-radius:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:transform .12s ease,opacity .12s ease}
+.sub-btn:active{transform:scale(.98)}
+.sub-btn.primary{background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#0b0e14}
+.sub-btn.ghost{background:var(--glass-2,rgba(255,255,255,0.07));color:var(--text,#E7EAF0);border-color:var(--border-2,rgba(255,255,255,0.14))}
+.sub-upi{margin:10px auto 0;font-size:13px;color:var(--text-dim,#9AA3B5)}
+.sub-upi code{background:var(--glass-2,rgba(255,255,255,0.08));padding:3px 8px;border-radius:8px;color:var(--accent,#2DD4BF);cursor:pointer}
+.sub-free{width:100%;max-width:560px;margin-top:28px}
+.sub-free h2{font-size:17px;font-weight:700;margin-bottom:4px;color:var(--text,#E7EAF0);display:flex;align-items:center;gap:8px}
+.sub-free p{font-size:13px;color:var(--text-dim,#9AA3B5);margin-bottom:12px}
+.sub-free-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.sub-free-grid{grid-template-columns:1fr}}
+.sub-free-item{display:flex;gap:12px;align-items:flex-start;background:var(--panel,#202633);border:1px solid var(--border,rgba(255,255,255,0.08));border-radius:14px;padding:14px;text-decoration:none;color:inherit;transition:transform .12s ease,border-color .12s ease}
+.sub-free-item:hover{transform:translateY(-2px);border-color:var(--border-2,rgba(255,255,255,0.18))}
+.sub-free-ico{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.sub-free-item b{display:block;font-size:14px;color:var(--text,#E7EAF0)}
+.sub-free-item span{font-size:12px;color:var(--text-dim,#9AA3B5)}
+.sub-note{margin-top:14px;font-size:12px;color:var(--text-faint,#697089)}
+.sub-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+.sub-modal.open{display:flex}
+.sub-modal-box{width:100%;max-width:420px;background:var(--panel,#202633);border:1px solid var(--border-2,rgba(255,255,255,0.14));border-radius:18px;padding:24px}
+.sub-modal-box h3{margin:0 0 6px;font-size:18px;color:var(--text,#E7EAF0)}
+.sub-modal-box .sub-dim{font-size:13px;color:var(--text-dim,#9AA3B5);margin-bottom:14px}
+.sub-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:var(--bg-2,#161B26);color:var(--text,#E7EAF0);font-size:14px;font-family:inherit;margin-bottom:10px;outline:none}
+.sub-input:focus{border-color:var(--primary,#A78BFA)}
+.sub-msg{font-size:13px;border-radius:10px;padding:10px 12px;margin:10px 0;display:none}
+.sub-msg.ok{display:block;background:rgba(74,222,128,0.12);color:#4ADE80}
+.sub-msg.err{display:block;background:rgba(248,113,113,0.12);color:#F87171}
+.sub-msg.info{display:block;background:rgba(96,165,250,0.12);color:#60A5FA}
+.sub-crown{position:fixed;bottom:84px;right:14px;z-index:9000;display:none;align-items:center;gap:6px;background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#0b0e14;font-weight:700;font-size:12px;padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
+.sub-pending-pill{position:fixed;bottom:84px;left:14px;z-index:9000;display:none;background:var(--panel,#202633);border:1px solid var(--border-2,rgba(255,255,255,0.14));color:var(--text-dim,#9AA3B5);font-size:12px;padding:8px 12px;border-radius:999px}
+</style>
+
+<div class="sub-crown" id="subCrown"><i class="fas fa-crown"></i> Premium</div>
+<div class="sub-pending-pill" id="subPendingPill"><i class="fas fa-clock"></i> Payment verification pending</div>
+
+<div class="sub-lock" id="subLock" style="display:none">
+  <div class="sub-card">
+    <div class="sub-badge"><i class="fas fa-crown"></i> Premium</div>
+    <h1>Unlock Full Access</h1>
+    <p class="sub-dim">Your free preview has ended. Go Premium to keep tracking your HSC 2027 prep.</p>
+    <div class="sub-price">₹29 <small>/ month</small></div>
+    <p class="sub-dim">Cancel anytime. Less than ₹1 a day.</p>
+    <ul class="sub-feats">
+      <li><i class="fas fa-check"></i> Full syllabus tracker for all 4 subjects</li>
+      <li><i class="fas fa-check"></i> PYQ tracker &amp; revision planner</li>
+      <li><i class="fas fa-check"></i> Study logs, analytics &amp; achievements</li>
+      <li><i class="fas fa-check"></i> Cloud sync across devices</li>
+      <li><i class="fas fa-check"></i> All premium notes &amp; resources</li>
+    </ul>
+    <button class="sub-btn primary" id="subPayBtn"><i class="fas fa-mobile-screen"></i> Pay ₹29 with UPI</button>
+    <button class="sub-btn ghost" id="subPaidBtn"><i class="fas fa-receipt"></i> I have paid — submit UTR</button>
+    <button class="sub-btn ghost" id="subCodeBtn"><i class="fas fa-key"></i> I have an unlock code</button>
+    <div class="sub-upi">UPI ID: <code id="subUpiId" title="Tap to copy">7048596598@ybl</code></div>
+  </div>
+
+  <div class="sub-free">
+    <h2><i class="fas fa-gift" style="color:var(--accent,#2DD4BF)"></i> Free Resources — no subscription needed</h2>
+    <p>These stay free for everyone, forever.</p>
+    <div class="sub-free-grid">
+      <a class="sub-free-item" href="https://mahahsscboard.in" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(96,165,250,0.15);color:#60A5FA"><i class="fas fa-building-columns"></i></div>
+        <div><b>MSBSHSE Official</b><span>Maharashtra Board — notifications, time tables, results</span></div>
+      </a>
+      <a class="sub-free-item" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(74,222,128,0.15);color:#4ADE80"><i class="fas fa-book"></i></div>
+        <div><b>NCERT Textbooks (PDF)</b><span>Free official PDFs for Physics, Chem, Maths, Bio</span></div>
+      </a>
+      <a class="sub-free-item" href="https://www.youtube.com/results?search_query=std+12+science+maharashtra+board+physics+chemistry" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(248,113,113,0.15);color:#F87171"><i class="fas fa-video"></i></div>
+        <div><b>Free Lecture Videos</b><span>YouTube playlists for every HSC chapter</span></div>
+      </a>
+      <a class="sub-free-item" href="https://www.desmos.com/scientific" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(167,139,250,0.15);color:#A78BFA"><i class="fas fa-calculator"></i></div>
+        <div><b>Scientific Calculator</b><span>Free online graphing &amp; scientific calculator</span></div>
+      </a>
+      <a class="sub-free-item" href="https://en.wikipedia.org/wiki/MHT-CET" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(251,191,36,0.15);color:#FBBF24"><i class="fas fa-file-circle-question"></i></div>
+        <div><b>MHT-CET Guide</b><span>Exam pattern, syllabus &amp; prep overview</span></div>
+      </a>
+      <a class="sub-free-item" href="https://www.cuemath.com/ncert-solutions/" target="_blank" rel="noopener">
+        <div class="sub-free-ico" style="background:rgba(45,212,191,0.15);color:#2DD4BF"><i class="fas fa-lightbulb"></i></div>
+        <div><b>NCERT Solutions</b><span>Free step-by-step solutions &amp; formula sheets</span></div>
+      </a>
+    </div>
+    <p class="sub-note">Already paid? Verification is done manually within 24 hours. Keep your UTR number handy.</p>
+  </div>
+</div>
+
+<!-- Payment modals -->
+<div class="sub-modal" id="subPaidModal">
+  <div class="sub-modal-box">
+    <h3><i class="fas fa-receipt" style="color:var(--accent,#2DD4BF)"></i> Submit payment details</h3>
+    <p class="sub-dim">Pay ₹29 to <b>7048596598@ybl</b> via any UPI app (GPay / PhonePe / Paytm), then enter your UTR / transaction reference number below.</p>
+    <input class="sub-input" id="subUtrInput" placeholder="UTR / Transaction ID (12 digits)" maxlength="22">
+    <div class="sub-msg" id="subPaidMsg"></div>
+    <button class="sub-btn primary" id="subUtrSubmit"><i class="fas fa-paper-plane"></i> Submit for verification</button>
+    <button class="sub-btn ghost" id="subPaidClose" style="margin-top:8px">Close</button>
+  </div>
+</div>
+
+<div class="sub-modal" id="subCodeModal">
+  <div class="sub-modal-box">
+    <h3><i class="fas fa-key" style="color:var(--primary,#A78BFA)"></i> Enter unlock code</h3>
+    <p class="sub-dim">If the admin gave you an unlock code, enter it here to activate Premium instantly.</p>
+    <input class="sub-input" id="subCodeInput" placeholder="e.g. HSC7-XXXX-XXXX" maxlength="20">
+    <div class="sub-msg" id="subCodeMsg"></div>
+    <button class="sub-btn primary" id="subCodeSubmit"><i class="fas fa-unlock"></i> Unlock Premium</button>
+    <button class="sub-btn ghost" id="subCodeClose" style="margin-top:8px">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var UPI_ID='7048596598@ybl';
+var PRICE=29;
+var MONTH_MS=30*24*60*60*1000;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- identify logged-in user from storage ---------- */
+function getUserId(){
+  try{
+    var last=localStorage.getItem('hsc2027_last_user');
+    if(last)return last;
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf('hsc2027_auth_')===0)return k.slice('hsc2027_auth_'.length);
+    }
+  }catch(e){}
+  return 'anon';
+}
+function subKey(){return 'hsc_sub_v1_'+getUserId();}
+function getLocalSub(){try{var s=JSON.parse(localStorage.getItem(subKey())||'null');if(s&&s.exp>Date.now())return s;}catch(e){}return null;}
+function setLocalSub(days){var exp=Date.now()+days*24*60*60*1000;try{localStorage.setItem(subKey(),JSON.stringify({exp:exp,plan:'monthly'}));}catch(e){}return exp;}
+function isPending(){try{return localStorage.getItem('hsc_sub_pending_'+getUserId())==='1';}catch(e){return false;}}
+function setPending(v){try{if(v)localStorage.setItem('hsc_sub_pending_'+getUserId(),'1');else localStorage.removeItem('hsc_sub_pending_'+getUserId());}catch(e){}}
+
+/* ---------- cloud subscription check (admin-approved) ---------- */
+function checkCloudSub(){
+  return new Promise(function(resolve){
+    try{
+      if(typeof firebase==='undefined'||!firebase.firestore){resolve(null);return;}
+      var db=firebase.firestore();
+      db.collection('subscriptions').doc(getUserId()).get().then(function(doc){
+        if(doc&&doc.exists){var d=doc.data();if(d&&d.exp&&d.exp>Date.now()){setLocalSub(Math.ceil((d.exp-Date.now())/86400000));resolve(d);return;}}
+        resolve(null);
+      }).catch(function(){resolve(null);});
+    }catch(e){resolve(null);}
+  });
+}
+
+/* ---------- gate the app ---------- */
+var lockEl,crownEl,pillEl;
+function applyGate(subscribed){
+  if(!lockEl)return;
+  lockEl.style.display=subscribed?'none':'flex';
+  if(crownEl)crownEl.style.display=subscribed?'flex':'none';
+  if(pillEl)pillEl.style.display=(!subscribed&&isPending())?'block':'none';
+  if(subscribed)setPending(false);
+}
+function initGate(){
+  lockEl=$('subLock');crownEl=$('subCrown');pillEl=$('subPendingPill');
+  if(!lockEl)return;
+  if(getLocalSub()){applyGate(true);return;}
+  /* wait until user is logged in (login screen hidden) before locking */
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    var loggedOut=document.body.classList.contains('logged-out');
+    var loginVisible=false;
+    var ls=$('loginScreen');if(ls&&ls.style.display!=='none')loginVisible=true;
+    if(!loggedOut&&!loginVisible){
+      clearInterval(iv);
+      checkCloudSub().then(function(cloud){
+        if(cloud){applyGate(true);}
+        else{applyGate(false);}
+      });
+    }
+    if(tries>90)clearInterval(iv); /* give up after ~90s */
+  },1000);
+  /* re-check cloud every 60s for pending users */
+  setInterval(function(){
+    if(getLocalSub()){applyGate(true);return;}
+    if(isPending())checkCloudSub().then(function(c){if(c)applyGate(true);});
+  },60000);
+}
+
+/* ---------- payment flow ---------- */
+function openModal(id){var m=$(id);if(m)m.classList.add('open');}
+function closeModal(id){var m=$(id);if(m)m.classList.remove('open');}
+function showMsg(id,cls,txt){var m=$(id);if(!m)return;m.className='sub-msg '+cls;m.innerHTML=txt;}
+
+function wirePay(){
+  var upiLink='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('HSC 2027 Tracker')+'&am='+PRICE+'&cu=INR&tn='+encodeURIComponent('HSC2027 Premium Monthly');
+  var payBtn=$('subPayBtn');
+  if(payBtn)payBtn.addEventListener('click',function(){
+    window.location.href=upiLink;
+    setTimeout(function(){openModal('subPaidModal');},900);
+  });
+  var upiCode=$('subUpiId');
+  if(upiCode)upiCode.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(UPI_ID);upiCode.textContent='Copied!';setTimeout(function(){upiCode.textContent=UPI_ID;},1500);}catch(e){}
+  });
+  var paidBtn=$('subPaidBtn');if(paidBtn)paidBtn.addEventListener('click',function(){openModal('subPaidModal');});
+  $('subPaidClose').addEventListener('click',function(){closeModal('subPaidModal');});
+  $('subCodeBtn').addEventListener('click',function(){openModal('subCodeModal');});
+  $('subCodeClose').addEventListener('click',function(){closeModal('subCodeModal');});
+
+  /* UTR submit -> Firestore request queue */
+  $('subUtrSubmit').addEventListener('click',function(){
+    var utr=($('subUtrInput').value||'').trim();
+    if(!/^[A-Za-z0-9]{8,22}$/.test(utr)){showMsg('subPaidMsg','err','Please enter a valid UTR / transaction reference number (8–22 characters).');return;}
+    showMsg('subPaidMsg','info','Submitting…');
+    var done=function(ok,msg){showMsg('subPaidMsg',ok?'ok':'err',msg);if(ok){setPending(true);setTimeout(function(){closeModal('subPaidModal');if(pillEl)pillEl.style.display='block';},1800);}};
+    try{
+      if(typeof firebase==='undefined'||!firebase.firestore){done(false,'Could not reach the server. Please try again when online, or use an unlock code.');return;}
+      firebase.firestore().collection('subscriptionRequests').add({
+        userId:getUserId(),
+        utr:utr.toUpperCase(),
+        amount:PRICE,
+        status:'pending',
+        ts:Date.now()
+      }).then(function(){done(true,'Request submitted! Your payment will be verified within 24 hours. You can close this and check back — access unlocks automatically once approved.');})
+      .catch(function(){done(false,'Could not submit automatically. Note your UTR ('+esc(utr)+') and contact the admin to activate your account.');});
+    }catch(e){done(false,'Could not submit automatically. Note your UTR and contact the admin to activate your account.');}
+  });
+
+  /* Unlock code */
+  $('subCodeSubmit').addEventListener('click',function(){
+    var code=($('subCodeInput').value||'').trim().toUpperCase();
+    if(!code){showMsg('subCodeMsg','err','Please enter your unlock code.');return;}
+    showMsg('subCodeMsg','info','Checking code…');
+    var fail=function(){showMsg('subCodeMsg','err','Invalid or already-used code. Contact the admin for a new one.');};
+    try{
+      if(typeof firebase==='undefined'||!firebase.firestore){fail();return;}
+      var db=firebase.firestore();
+      var ref=db.collection('unlockCodes').doc(code);
+      ref.get().then(function(doc){
+        if(!doc||!doc.exists||doc.data().used){fail();return;}
+        var d=doc.data();
+        var exp=setLocalSub(d.days||30);
+        ref.update({used:true,usedBy:getUserId(),usedAt:Date.now()}).catch(function(){});
+        showMsg('subCodeMsg','ok','Premium activated! Enjoy full access.');
+        setTimeout(function(){closeModal('subCodeModal');applyGate(true);},1200);
+      }).catch(fail);
+    }catch(e){fail();}
+  });
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){initGate();wirePay();});}
+else{initGate();wirePay();}
+})();
+</script>
+<!-- ===== END SUBSCRIPTION PAYWALL ===== -->
+
 </body>
 </html>
