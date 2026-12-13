@@ -2667,5 +2667,131 @@ else boot();
 
 })();
 </script>
+<!-- ===== ADMIN SUBSCRIPTION MANAGER (₹29/month, UPI: 7048596598@ybl) ===== -->
+<style>
+.adm-sub-btn{position:fixed;bottom:20px;right:20px;z-index:9500;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#0b0e14;font-weight:800;font-size:14px;padding:13px 18px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:inherit}
+.adm-sub-btn .adm-count{background:#0b0e14;color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.adm-sub-modal{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+.adm-sub-modal.open{display:flex}
+.adm-sub-box{width:100%;max-width:640px;max-height:85vh;overflow-y:auto;background:var(--panel,#202633);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:24px;color:#E7EAF0}
+.adm-sub-box h3{margin:0 0 4px;font-size:18px}
+.adm-sub-box .adm-dim{font-size:13px;color:#9AA3B5;margin-bottom:16px}
+.adm-sub-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.adm-sub-row .adm-info{flex:1;min-width:160px}
+.adm-sub-row .adm-info b{display:block;font-size:14px}
+.adm-sub-row .adm-info span{font-size:12px;color:#9AA3B5;font-family:monospace}
+.adm-sub-row .adm-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.adm-sub-row .adm-status.pending{background:rgba(251,191,36,0.15);color:#FBBF24}
+.adm-sub-row .adm-status.done{background:rgba(74,222,128,0.15);color:#4ADE80}
+.adm-act-btn{border:none;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.adm-act-btn.approve{background:linear-gradient(135deg,#A78BFA,#60A5FA);color:#0b0e14}
+.adm-act-btn.code{background:rgba(45,212,191,0.15);color:#2DD4BF;border:1px solid rgba(45,212,191,0.3)}
+.adm-act-btn.deny{background:rgba(248,113,113,0.12);color:#F87171;border:1px solid rgba(248,113,113,0.25)}
+.adm-sub-close{width:100%;margin-top:14px;background:rgba(255,255,255,0.07);color:#E7EAF0;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.adm-sub-msg{font-size:13px;padding:10px 12px;border-radius:10px;margin-top:10px;display:none}
+.adm-sub-msg.ok{display:block;background:rgba(74,222,128,0.12);color:#4ADE80}
+.adm-sub-msg.err{display:block;background:rgba(248,113,113,0.12);color:#F87171}
+.adm-code-out{display:none;margin-top:10px;background:rgba(167,139,250,0.12);border:1px dashed rgba(167,139,250,0.5);border-radius:12px;padding:14px;text-align:center}
+.adm-code-out b{font-size:24px;letter-spacing:2px;color:#A78BFA;font-family:monospace}
+.adm-code-out span{display:block;font-size:12px;color:#9AA3B5;margin-top:4px}
+.adm-empty{text-align:center;color:#697089;font-size:13px;padding:24px 0}
+</style>
+
+<button class="adm-sub-btn" id="admSubBtn"><i class="fas fa-crown"></i> Subscriptions <span class="adm-count" id="admSubCount">0</span></button>
+
+<div class="adm-sub-modal" id="admSubModal">
+  <div class="adm-sub-box">
+    <h3><i class="fas fa-crown" style="color:#A78BFA"></i> Subscription Manager</h3>
+    <p class="adm-dim">Price: ₹29/month • UPI: <b>7048596598@ybl</b>. Verify UPI payments, then approve users below. Approved users unlock automatically on their device within ~60 seconds.</p>
+    <div id="admSubList"><div class="adm-empty">Loading requests…</div></div>
+    <div class="adm-sub-msg" id="admSubMsg"></div>
+    <div class="adm-code-out" id="admCodeOut"><b id="admCodeVal"></b><span>Share this code with the user — they enter it in "I have an unlock code". Valid 30 days, one-time use.</span></div>
+    <button class="adm-sub-close" id="admSubClose">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function getDb(){try{if(typeof firebase!=='undefined'&&firebase.firestore)return firebase.firestore();}catch(e){}return null;}
+function msg(cls,txt){var m=$('admSubMsg');if(!m)return;m.className='adm-sub-msg '+cls;m.innerHTML=txt;}
+function fmtTs(ts){try{var d=new Date(ts);return d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return '';} }
+
+var btn=$('admSubBtn'),modal=$('admSubModal');
+if(!btn)return;
+btn.addEventListener('click',function(){modal.classList.add('open');loadRequests();});
+$('admSubClose').addEventListener('click',function(){modal.classList.remove('open');});
+
+function refreshBadge(){
+  var db=getDb();if(!db)return;
+  db.collection('subscriptionRequests').where('status','==','pending').get().then(function(s){
+    var el=$('admSubCount');if(el)el.textContent=s?s.size:0;
+  }).catch(function(){});
+}
+refreshBadge();
+setInterval(refreshBadge,30000);
+
+function loadRequests(){
+  var db=getDb(),list=$('admSubList');
+  if(!db){list.innerHTML='<div class="adm-empty">Firebase not available.</div>';return;}
+  db.collection('subscriptionRequests').orderBy('ts','desc').limit(50).get().then(function(snap){
+    if(!snap||!snap.size){list.innerHTML='<div class="adm-empty">No payment requests yet. When a student pays ₹29 and submits their UTR, it appears here.</div>';return;}
+    var html='';
+    snap.forEach(function(doc){
+      var d=doc.data()||{};
+      var st=d.status||'pending';
+      var actions='';
+      if(st==='pending'){
+        actions='<button class="adm-act-btn approve" data-act="approve" data-id="'+doc.id+'" data-user="'+esc(d.userId)+'"><i class="fas fa-check"></i> Approve 30 days</button> '+
+                '<button class="adm-act-btn deny" data-act="deny" data-id="'+doc.id+'"><i class="fas fa-xmark"></i> Reject</button>';
+      }else if(st==='approved'){
+        actions='<span class="adm-status done">Approved</span>';
+      }else{
+        actions='<span class="adm-status" style="background:rgba(248,113,113,0.12);color:#F87171">Rejected</span>';
+      }
+      html+='<div class="adm-sub-row"><div class="adm-info"><b>User: '+esc(d.userId)+'</b>'+
+        '<span>UTR: '+esc(d.utr||'—')+' • ₹'+(d.amount||29)+' • '+fmtTs(d.ts)+'</span></div>'+
+        '<span class="adm-status '+st+'">'+st+'</span>'+actions+'</div>';
+    });
+    /* code generator row */
+    html+='<div class="adm-sub-row"><div class="adm-info"><b>Generate unlock code</b><span>For offline / manual payments — one-time use, 30 days</span></div>'+
+      '<button class="adm-act-btn code" data-act="code"><i class="fas fa-key"></i> Generate code</button></div>';
+    list.innerHTML=html;
+
+    list.querySelectorAll('button[data-act]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var act=b.getAttribute('data-act'),id=b.getAttribute('data-id'),uid=b.getAttribute('data-user');
+        var db2=getDb();if(!db2){msg('err','Firebase not available.');return;}
+        if(act==='approve'){
+          b.disabled=true;b.textContent='Approving…';
+          var exp=Date.now()+30*24*60*60*1000;
+          db2.collection('subscriptions').doc(uid).set({exp:exp,plan:'monthly',approvedAt:Date.now(),amount:29})
+            .then(function(){return db2.collection('subscriptionRequests').doc(id).update({status:'approved',approvedAt:Date.now()});})
+            .then(function(){msg('ok','User <b>'+esc(uid)+'</b> approved for 30 days. Their app unlocks within ~60 seconds.');loadRequests();refreshBadge();})
+            .catch(function(e){b.disabled=false;msg('err','Approval failed: '+esc(e.message||e));});
+        }else if(act==='deny'){
+          db2.collection('subscriptionRequests').doc(id).update({status:'rejected'}).then(loadRequests).catch(function(e){msg('err','Failed: '+esc(e.message||e));});
+        }else if(act==='code'){
+          var code='HSC7-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+          db2.collection('unlockCodes').doc(code).set({days:30,used:false,createdAt:Date.now()})
+            .then(function(){
+              var out=$('admCodeOut');out.style.display='block';
+              $('admCodeVal').textContent=code;
+              msg('ok','Code created.');
+            })
+            .catch(function(e){msg('err','Failed: '+esc(e.message||e));});
+        }
+      });
+    });
+  }).catch(function(e){
+    list.innerHTML='<div class="adm-empty">Could not load requests: '+esc(e.message||e)+'</div>';
+  });
+}
+})();
+</script>
+<!-- ===== END ADMIN SUBSCRIPTION MANAGER ===== -->
+
 </body>
 </html>
